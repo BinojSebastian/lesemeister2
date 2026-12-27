@@ -1,8 +1,8 @@
 // Service Worker des Lese-Meisters (Tiere) – damit die App auf dem iPad auch ohne Internet startet.
 //
 // Was im Speicher des Geräts liegt:
-//   index.html, icon-180.png und alle Dateien im Ordner daten/ (Wörter, Texte, Silben, Bilder,
-//   stimmen.json und die Stimme stimme-eva.bin).
+//   index.html, icon-180.png, alle Dateien im Ordner daten/ (Wörter, Texte, Silben, Zeichnungen,
+//   Weltreisen, stimmen.json und die Stimme stimme-eva.bin) und die Naturfotos im Ordner bilder/.
 //
 // Wie er arbeitet:
 //   - App und Daten: zuerst aus dem Internet (so kommen Änderungen auf GitHub wie bisher nach
@@ -10,13 +10,16 @@
 //     die gespeicherte Fassung.
 //   - Stimme (4 MB): aus dem Speicher. Eine neue Aufnahme hat in stimmen.json eine neue
 //     Versionsnummer und wird dann einmal neu geladen; die alte wird gelöscht.
+//   - Naturfotos (3 MB): Nach dem ersten Start holt er alle Fotos aus daten/fotos.js im
+//     Hintergrund. Danach kommen sie aus dem Speicher; online wird nebenbei geprüft, ob es
+//     ein neues Foto gibt (erscheint dann beim nächsten Mal).
 //
 // Die Weltall-App unter derselben Adresse (github.io) bleibt unberührt: Dieser Service Worker
 // gilt nur für den Ordner der Tier-App und löscht nur seine eigenen Speicher.
 'use strict';
 
 const PREFIX = 'lese-meister-tiere-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const NETZ_WARTEZEIT = 4000;   // ms – danach die gespeicherte Fassung zeigen
 const APP_DATEIEN = [
     'index.html',
@@ -26,9 +29,12 @@ const APP_DATEIEN = [
     'daten/tier-texte.js',
     'daten/silben-texte.js',
     'daten/bilder.js',
+    'daten/fotos.js',
+    'daten/reisen.js',
     'daten/stimmen.json'
 ];
 const STIMME_RE = /^daten\/stimme-[^/]+\.bin$/;
+const FOTO_RE = /^bilder\/(?:klein\/)?[a-z0-9-]+\.jpg$/;
 
 function adresse(pfad) { return new URL(pfad, self.registration.scope).href; }
 // Hintergrundarbeit anmelden (manche Browser erlauben das nur, solange die Antwort noch läuft)
@@ -76,6 +82,29 @@ async function alteFassungenLoeschen(cache, url) {
         if (alt.pathname === neu.pathname && alt.search !== neu.search) await cache.delete(req);
     }
 }
+
+// Alle Fotos aus daten/fotos.js speichern (groß und als kleines Stempelbild), soweit noch nicht da
+let fotosLaufen = null;
+function fotosSpeichern() {
+    fotosLaufen = fotosLaufen || (async () => {
+        const cache = await caches.open(CACHE);
+        const liste = await cache.match(adresse('daten/fotos.js')) || await holeUndSpeichere(cache, 'daten/fotos.js');
+        const gross = [...new Set((await liste.clone().text()).match(/bilder\/[a-z0-9-]+\.jpg/g) || [])];
+        const alle = gross.map(pfad => pfad.replace('bilder/', 'bilder/klein/')).concat(gross);
+        // immer vier auf einmal, damit das WLAN nicht verstopft
+        while (alle.length) {
+            await Promise.all(alle.splice(0, 4).map(async pfad => {
+                try {
+                    if (!(await cache.match(adresse(pfad)))) await holeUndSpeichere(cache, pfad);
+                } catch (e) { /* offline – beim nächsten Mal */ }
+            }));
+        }
+    })().catch(() => {}).then(() => { fotosLaufen = null; });
+    return fotosLaufen;
+}
+self.addEventListener('message', event => {
+    if (event.data === 'fotos-speichern') nebenbei(event, fotosSpeichern());
+});
 
 self.addEventListener('install', event => {
     event.waitUntil((async () => {
@@ -141,6 +170,15 @@ async function stimmeAusSpeicher(event) {
     }
 }
 
+// Foto: aus dem Speicher, online nebenbei auffrischen
+async function fotoAusSpeicher(event, pfad) {
+    const cache = await caches.open(CACHE);
+    const gespeichert = await cache.match(adresse(pfad));
+    const netz = holeUndSpeichere(cache, pfad).catch(() => null);
+    if (gespeichert) { nebenbei(event, netz); return gespeichert; }
+    return await netz || new Response('', { status: 503 });
+}
+
 self.addEventListener('fetch', event => {
     const req = event.request;
     if (req.method !== 'GET') return;
@@ -151,6 +189,8 @@ self.addEventListener('fetch', event => {
 
     if (STIMME_RE.test(pfad)) {
         event.respondWith(stimmeAusSpeicher(event));
+    } else if (FOTO_RE.test(pfad)) {
+        event.respondWith(fotoAusSpeicher(event, pfad));
     } else if (req.mode === 'navigate' || pfad === '' || pfad === 'index.html') {
         event.respondWith(netzZuerst(event, 'index.html'));
     } else if (pfad === 'icon-180.png' || pfad.startsWith('daten/')) {

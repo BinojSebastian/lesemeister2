@@ -41,6 +41,8 @@
 		<script src="daten/tier-texte.js" onerror="datenFehlt('daten/tier-texte.js')"></script>
 		<script src="daten/silben-texte.js" onerror="datenFehlt('daten/silben-texte.js')"></script>
 		<script src="daten/bilder.js" onerror="datenFehlt('daten/bilder.js')"></script>
+		<script src="daten/fotos.js" onerror="datenFehlt('daten/fotos.js')"></script>
+		<script src="daten/reisen.js" onerror="datenFehlt('daten/reisen.js')"></script>
 		<style>
 			body {
 			    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
@@ -1250,6 +1252,202 @@
 			@keyframes kikoBob { 0% { translate: 0 0; } 40% { translate: 0 4px; } 100% { translate: 0 0; } }
 			@media (prefers-reduced-motion: reduce) { #kiko { transition: none; } #kiko.flying .kiko-wing, #kiko.landed svg { animation: none; } }
 			.game-switch { margin-top: 26px; }
+			/* =====================================================================
+			   VERSION 3 – LESETRAINER
+			   ===================================================================== */
+			/* Vier Spiele im Menü: zwei Reihen mit je zwei Knöpfen */
+			.game-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+			.game-btn { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; }
+			.game-btn .gi { font-size: 1.5em; }
+
+			/* ---------- Lesen: Der Text bekommt den Platz, die Knöpfe liegen immer darunter (nie über dem Text) ---------- */
+			#screen-text { display: flex; flex-direction: column; overflow: hidden; }
+			#screen-text > * { flex: 0 0 auto; }
+			#screen-text > .phase { flex: 0 1 auto; min-height: 0; }
+			#screen-text.reading { height: 1180px; }          /* gleich hoch auf jeder Seite: der Knopf springt nicht (max-height begrenzt) */
+			#screen-text.reading > .phase { flex: 1 1 auto; }
+			.phase.scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
+			#text-reading { display: flex; flex-direction: column; position: relative; }
+			.read-area { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; --pic: 1; --fs: 1; }
+			.read-area .col-a, .read-area .col-b { display: contents; }
+			.read-area > * > * { flex: 0 0 auto; }
+			.read-area .page-title { order: 1; }
+			.read-area .text-pic { order: 2; }
+			.read-area .text-body { order: 3; }
+			.read-area .text-bubble { order: 4; margin-top: auto; padding-bottom: 14px; }      /* Platz für den Namen unter der Figur */
+			.text-nav { position: static; margin-top: 0; padding: 8px 0 8px; }
+			.pic-frame { width: calc(100% * var(--pic, 1)); }
+			.pic-pair { display: flex; gap: 12px; align-items: stretch; justify-content: center; }
+			.pic-pair .pic-frame { margin: 0; flex: 1 1 0; width: auto; min-width: 0; max-width: calc(50% * var(--pic, 1)); }
+			.pic-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+			.pic-frame.foto { position: relative; background: #dfe8d8; }
+			.foto-tag {
+			    position: absolute; left: 8px; bottom: 8px; background: rgba(20,50,35,0.78); color: #fff; border-radius: 8px;
+			    padding: 2px 8px; font-size: clamp(11px, 2.6vw, 14px); line-height: 1.4; font-family: Verdana, Geneva, Arial, sans-serif;
+			}
+			.text-body { min-height: 0; }
+			.text-body.size-m { font-size: calc(clamp(21px, 5.4vw, 30px) * var(--fs, 1)); }
+			.text-body.size-l { font-size: calc(clamp(24px, 6.4vw, 36px) * var(--fs, 1)); }
+			.text-body.size-xl { font-size: calc(clamp(28px, 7.4vw, 42px) * var(--fs, 1)); }
+			/* Letzte Reserve, bevor geblättert werden muss: Zeilen etwas enger */
+			.read-area.eng .text-body { line-height: 1.4; }
+			.read-area.eng .text-line { margin-bottom: 0.24em; }
+			.read-area.eng .para-gap { height: 0.35em; }
+			.read-area.eng .fact-box { margin-top: 14px; padding-top: 20px; padding-bottom: 4px; }
+			.look-hint {
+			    background: #fff6dc; border: 2px solid var(--sonne); color: #5a4300; border-radius: 12px; font-weight: bold;
+			    padding: 8px 12px; margin: 0 0 10px; font-size: clamp(15px, 3.6vw, 19px);
+			}
+			.nav-more { background-color: var(--wald-hell) !important; box-shadow: 0 5px 0 #14663f, 0 9px 14px rgba(20,102,63,0.25) !important; }
+
+			/* ---------- Vor dem Lesen: Stufe wählen, schwere Wörter ---------- */
+			.intro-pic { width: min(100%, 420px); margin: 4px auto 12px; }
+			.intro-title { margin: 0 0 8px; color: var(--wald); font-size: clamp(24px, 6vw, 34px); }
+			.intro-state { color: #5c7263; font-size: 1.05em; margin: 0 0 10px; }
+			.stufe-btn {
+			    display: flex; align-items: center; gap: 14px; width: 100%; max-width: 520px; margin: 0 auto 12px; padding: 14px 16px;
+			    border: 4px solid #dfe8d8; border-radius: 18px; background: #fff; color: var(--tinte); text-align: left; cursor: pointer;
+			}
+			.stufe-btn:active { transform: scale(0.98); }
+			.stufe-btn.zuletzt { border-color: var(--mango); background: #fff4df; }
+			.stufe-btn .su-icon { font-size: 2em; line-height: 1; }
+			.stufe-btn .su-main { flex: 1; min-width: 0; }
+			.stufe-btn strong { display: block; font-size: 1.35em; }
+			.stufe-btn small { color: #5c7263; font-size: 0.92em; }
+			.stufe-btn .su-arrow { color: var(--mango-dunkel); font-size: 1.3em; }
+			.words-lead { font-size: clamp(17px, 4.2vw, 22px); margin: 0 0 14px; color: var(--tinte); }
+			.word-chips { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 0 14px; }
+			.word-chip {
+			    font-family: Verdana, Geneva, Arial, sans-serif; font-weight: bold; font-size: clamp(25px, 6.4vw, 38px); line-height: 1.25;
+			    background: #fff; border: 3px solid #dfe8d8; border-radius: 16px; padding: 8px 20px; color: #111; cursor: pointer;
+			    letter-spacing: 0.02em; min-width: 55%; max-width: 100%; overflow-wrap: anywhere;
+			}
+			.word-chip:active { transform: scale(0.98); }
+			.word-chip.gehoert { border-color: var(--sonne); background: #fffbea; }
+			.knack-card { border: 4px solid #7b3fa0; border-radius: 22px; background: #fbf7fd; padding: 18px 12px; margin: 6px 0 14px; }
+			.knack-word { font-family: Verdana, Geneva, Arial, sans-serif; font-weight: bold; font-size: clamp(34px, 9vw, 64px); line-height: 1.25; color: #111; overflow-wrap: anywhere; }
+			.knack-count2 { color: #7b3fa0; font-weight: bold; margin: 0 0 6px; }
+			.knack-buttons { display: flex; gap: 12px; margin-top: 4px; }
+			.knack-buttons .main-btn { margin: 0; flex: 1; font-size: 1.15em; padding: 16px 6px; }
+			.btn-hear { background-color: #3f7fb5 !important; box-shadow: 0 5px 0 #2d5f8a !important; }
+			.btn-no { background-color: #a9b3a6 !important; box-shadow: 0 5px 0 #87917f !important; }
+			.btn-yes { background-color: #27ae60 !important; box-shadow: 0 5px 0 #1e8449 !important; }
+
+			/* ---------- Quiz ---------- */
+			.quiz-kind { color: var(--wald-hell); font-weight: bold; font-size: clamp(15px, 3.6vw, 19px); margin: 0 0 8px; }
+			.quiz-stars { color: #d35400; white-space: nowrap; font-size: 0.85em; letter-spacing: 1px; }
+			.quiz-animal { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2px 0 12px; font-weight: bold; color: var(--wald); font-size: clamp(18px, 4.6vw, 26px); }
+			.quiz-animal .ch-pic { width: 74px; height: 74px; border-radius: 50%; border: 3px solid var(--wald-hell); font-size: 2em; box-sizing: border-box; }
+			.quiz-animal .ch-pic svg, .quiz-animal .ch-pic img { width: 100%; height: 100%; }
+			.answer-btn.order .ans-nr {
+			    display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin-right: 10px; border-radius: 50%;
+			    border: 2.5px dashed #a9b3a6; color: #fff; font-weight: bold; vertical-align: middle; box-sizing: border-box;
+			}
+			.answer-btn.order.right .ans-nr { background: #27ae60; border: 2.5px solid #27ae60; }
+			.answer-btn.order.shake { animation: shake 0.45s ease; border-color: #e74c3c; }
+			.answer-btn.show { border-color: #27ae60; background: #e8f8ef; }
+			.quiz-help { margin: 14px 0 4px; }
+			.quiz-help .main-btn { margin: 0; font-size: 1.1em; padding: 14px 10px; }
+			.quiz-explain { background: #fff6dc; border: 2.5px solid var(--sonne); border-radius: 14px; padding: 12px 14px; margin: 14px 0 4px; }
+			.quiz-explain p { margin: 0 0 10px; font-family: Verdana, Geneva, Arial, sans-serif; line-height: 1.45; color: #3d2e00; }
+			.quiz-explain p small { display: block; color: #8a6a00; font-weight: bold; margin-bottom: 2px; font-size: 0.72em; }
+			.quiz-explain .row { display: flex; gap: 10px; flex-wrap: wrap; }
+			.quiz-explain .row button { flex: 1 1 150px; margin: 0; font-size: 1.05em; padding: 13px 8px; }
+			.btn-soft { border: none; border-radius: 16px; background: #e9efe4; color: var(--tinte); font-weight: bold; cursor: pointer; }
+			.animal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; margin: 8px 0 6px; }
+			.animal-btn { border: none; background: none; padding: 2px 0; cursor: pointer; font-weight: bold; color: var(--tinte); font-size: 0.78em; min-width: 0; }
+			.animal-btn .ch-pic { width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 4px; border: 3px solid #dfe8d8; box-sizing: border-box; }
+			.animal-btn .ch-pic svg { width: 100%; height: 100%; }
+			.animal-btn:active { transform: scale(0.96); }
+			.animal-btn span.an { display: block; overflow-wrap: anywhere; }
+
+			/* ---------- Kapitel-Liste: Pfoten, Goldrand, „Neu“ ---------- */
+			.ch-state { text-align: right; line-height: 1.5; }
+			.ch-state .paws { display: block; letter-spacing: 1px; }
+			.paw-off { opacity: 0.22; filter: grayscale(1); }
+			.chapter.gold { border-color: #e0a800; background: linear-gradient(135deg, #fffbea, #ffefb8); box-shadow: 0 0 0 2px #ffd75e inset; }
+			.neu-tag { display: inline-block; background: #e8483b; color: #fff; border-radius: 8px; padding: 1px 8px; font-size: 0.82em; font-weight: bold; margin-left: 6px; letter-spacing: 0.3px; }
+
+			/* ---------- Reisepass mit drei Seiten und echten Fotos ---------- */
+			.planet-card.pass { max-width: 660px; }
+			.planet-card.info { max-width: 480px; }
+			.pass-tabs { display: flex; gap: 6px; margin: 0 0 12px; }
+			.pass-tabs button { flex: 1; border: none; border-radius: 12px; padding: 9px 4px; font-weight: bold; font-size: 0.95em; background: #fff; color: #4c6353; cursor: pointer; }
+			.pass-tabs button.active { background: var(--wald-hell); color: #fff; }
+			.pass-tabs button small { display: block; font-weight: normal; font-size: 0.8em; }
+			.stamp-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+			.stamp-tier { font-size: 0.72em; color: #5a4a3a; font-weight: bold; max-width: 10em; line-height: 1.2; }
+			.planet-card.pass { flex-direction: column; }
+			#planet-modal:not(.hidden) .planet-card.pass { display: flex; }
+			.planet-card.pass > * { flex: 0 0 auto; }
+			.planet-card.pass #planet-title { order: -2; margin-top: 0; }
+			.planet-card.pass .planet-sub { order: -1; margin-bottom: 10px !important; }
+			.stamp-foto { border-radius: 12px; overflow: hidden; position: relative; aspect-ratio: 3 / 2; background: #dfe8d8; }
+			.stamp-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+			.stamp-foto .stempel {
+			    position: absolute; right: 10px; top: 10px; transform: rotate(10deg); border: 3px solid #c0392b; outline: 2px dashed #c0392b; outline-offset: 2px;
+			    background: rgba(255,250,240,0.9); color: #c0392b; border-radius: 10px; padding: 3px 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.6px;
+			    font-size: 0.95em; animation: stempelRein 0.45s cubic-bezier(.2,1.6,.4,1) both;
+			}
+			@keyframes stempelRein { from { transform: rotate(10deg) scale(2.2); opacity: 0; } to { transform: rotate(10deg) scale(1); opacity: 1; } }
+			.foto-von { font-size: 0.72em !important; font-weight: normal !important; color: #7c8a80 !important; margin: 5px 0 0 !important; }
+			.planet-facts li { font-size: 1.05em; }
+			.planet-facts li::before { content: "🐾"; }
+			.space-svg image { pointer-events: none; }
+			.credit-list { list-style: none; margin: 0; padding: 0; text-align: left; }
+			.credit-list li { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid #e3eaf1; font-size: 0.86em; color: #2c3e50; }
+			.credit-list img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; background: #dfe8d8; }
+			.credit-list a { color: #1f6b9a; }
+			.credit-list small { color: #6c7a89; display: block; }
+
+			/* Kapitel und Seitenpunkte stehen beim Lesen mit in der obersten Zeile – das gibt dem Text mehr Platz */
+			@media (min-width: 600px) {
+			    #screen-text.reading { padding-top: 14px; padding-bottom: 12px; }
+			    #screen-text.reading .text-topbar { min-height: 46px; margin-bottom: 8px; }
+			    #screen-text.reading .chapter-head { position: absolute; left: 150px; right: 150px; top: 15px; margin: 0; pointer-events: none; }
+			    #screen-text.reading .page-dots { position: absolute; left: 150px; right: 150px; top: 45px; margin: 0; pointer-events: none; }
+			    #screen-text.reading .tap-hint { margin: 2px 0 0; }
+			}
+			@media (min-width: 600px) {
+			    .pass-grid { grid-template-columns: repeat(5, 1fr); }
+			    .planet-card { max-width: 420px; }
+			    .stamp-pic { width: 76px; height: 76px; }
+			    #screen-start { max-width: 460px; }
+			}
+			/* Querformat (iPad): Bild links, Text rechts */
+			@media (orientation: landscape) and (min-width: 860px) and (min-height: 501px) {
+			    #screen-text.reading { max-width: 1160px; }
+			    #screen-text.reading .read-area { display: grid; grid-template-columns: 43% minmax(0, 1fr); column-gap: 26px; overflow: hidden; }
+			    .read-area .col-a { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+			    .read-area .text-pic { margin-top: auto; }
+			    .read-area .col-b { display: block; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+			    .read-area .text-bubble { margin-top: 6px; margin-bottom: auto; }
+			    .pic-pair { flex-direction: column; align-items: center; }
+			    .pic-pair .pic-frame { width: calc(100% * var(--pic, 1)); max-width: none; flex: 0 0 auto; }
+			    .page-title { font-size: 29px; }
+			    .text-body.size-m { font-size: calc(27px * var(--fs, 1)); }
+			    .text-body.size-l { font-size: calc(31px * var(--fs, 1)); }
+			    .text-body.size-xl { font-size: calc(36px * var(--fs, 1)); }
+			    #screen-text.reading .text-nav .main-btn { padding: 13px 10px; }
+			    #screen-text.reading .page-title { margin-bottom: 6px; }
+			    #screen-text.reading .fact-box { margin-top: 18px; }
+			    .word-chips { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+			    .word-chip { min-width: 0; font-size: 32px; }
+			    .intro-pic { width: 300px; }
+			}
+			@media (max-height: 500px) {
+			    .text-nav { margin-top: 0; padding: 6px 0 0; }
+			    .read-area .text-pic { display: none; }
+			    .text-body.size-m { font-size: calc(21px * var(--fs, 1)); }
+			    .text-body.size-l { font-size: calc(24px * var(--fs, 1)); }
+			    .text-body.size-xl { font-size: calc(27px * var(--fs, 1)); }
+			    .page-title { font-size: 21px; margin-bottom: 2px; }
+			    #screen-text.reading .text-nav .main-btn { padding: 8px; font-size: 1.1em; }
+			    .word-chips { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+			    .word-chip { min-width: 0; font-size: 23px; padding: 5px 14px; }
+			    .intro-pic { display: none; }
+			    .quiz-animal .ch-pic { width: 44px; height: 44px; }
+			}
 		</style>
 	</head>
 	<body>
@@ -1287,6 +1485,9 @@
 				</button>
 				<button class="game-btn" id="game-texte" onclick="setGame('texte')">
 					<span class="gi">🦁</span><span class="gl">Tiere</span>
+				</button>
+				<button class="game-btn" id="game-quiz" onclick="setGame('quiz')">
+					<span class="gi">🦉</span><span class="gl">Tier-Quiz</span>
 				</button>
 			</div>
 			<p class="game-desc" id="game-desc"></p>
@@ -1343,6 +1544,14 @@
 			<div id="start-texts" class="hidden">
 				<p class="section-label">Wähle ein Kapitel:</p>
 				<div class="chapter-list" id="chapter-list"></div>
+			</div>
+
+			<!-- Tier-Quiz -->
+			<div id="start-quiz" class="hidden">
+				<button class="main-btn start-btn" id="quiz-start-btn" onclick="startTierQuiz()">Los geht's! 🌟</button>
+				<p class="level-hint" id="quiz-start-hint"></p>
+				<p class="section-label">Oder nur ein Tier:</p>
+				<div class="animal-grid" id="animal-grid"></div>
 			</div>
 		</div>
 
@@ -1510,29 +1719,47 @@
 			<div class="chapter-head" id="text-chapter"></div>
 			<div class="page-dots" id="page-dots"></div>
 
-			<div id="text-reading">
-				<h2 class="page-title" id="page-title"></h2>
-				<figure class="text-pic" id="text-pic"></figure>
-				<div class="text-body" id="text-body"></div>
+			<!-- Stufe wählen, schwere Wörter, Knackwörter (wird per JavaScript gezeichnet) -->
+			<div id="text-panel" class="phase scroll hidden"></div>
+
+			<!-- Eine Seite: Hochformat untereinander, Querformat Bild links und Text rechts -->
+			<div id="text-reading" class="phase">
+				<p class="look-hint hidden" id="look-hint">🔎 Auf dieser Seite steht die Antwort. Lies noch einmal nach!</p>
+				<div class="read-area" id="read-area">
+					<div class="col-a" id="read-side">
+						<figure class="text-pic" id="text-pic"></figure>
+						<div class="text-bubble" id="text-bubble"></div>
+					</div>
+					<div class="col-b" id="read-text">
+						<h2 class="page-title" id="page-title"></h2>
+						<div class="text-body" id="text-body"></div>
+					</div>
+				</div>
 				<div class="text-nav">
 					<button class="nav-back" id="btn-page-back" onclick="prevPage()" aria-label="Seite zurück">◀</button>
 					<button class="main-btn" id="btn-page-next" onclick="nextPage()">Weiter ▶</button>
 				</div>
 			</div>
 
-			<div id="text-quiz" class="hidden">
+			<!-- Lesequiz und Tier-Quiz -->
+			<div id="text-quiz" class="phase scroll hidden">
 				<div class="quiz-host" id="quiz-host"></div>
+				<div class="quiz-animal hidden" id="quiz-animal"></div>
 				<div class="quiz-card">
 					<div class="quiz-card-title">
-						<span>Bens und Linas Lesequiz</span>
-						<span class="quiz-fuel" id="quiz-fuel"></span>
+						<span id="quiz-card-name">Bens und Linas Lesequiz</span>
+						<span class="quiz-stars" id="quiz-stars"></span>
 					</div>
+					<p class="quiz-kind hidden" id="quiz-kind"></p>
 					<div class="quiz-q">
 						<span class="q-num" id="quiz-num">1</span>
 						<div class="quiz-question" id="quiz-question"></div>
 					</div>
 					<div class="quiz-answers" id="quiz-answers"></div>
-					<p class="quiz-progress" id="quiz-title"></p>
+					<div class="quiz-help hidden" id="quiz-help">
+						<button class="main-btn btn-hear" onclick="lookUp()">🔎 Im Text nachschauen</button>
+					</div>
+					<div class="quiz-explain hidden" id="quiz-explain"></div>
 				</div>
 			</div>
 
@@ -1556,13 +1783,14 @@
 			/>
 		</div>
 
-		<!-- PLANETEN-WISSEN (öffnet sich bei Ankunft auf einem neuen Planeten) -->
+		<!-- REISEPASS UND TIER-FENSTER (öffnet sich bei der Ankunft in einem Land) -->
 		<div class="modal-backdrop hidden" id="planet-modal" onclick="if (event.target === this) closePlanetInfo()">
 			<div class="modal planet-card" role="dialog" aria-labelledby="planet-title">
 				<div class="planet-pic" id="planet-pic"></div>
 				<h2 id="planet-title"></h2>
-				<p class="planet-sub" id="planet-sub">Wusstest du schon?</p>
+				<p class="planet-sub" id="planet-sub"></p>
 				<ul class="planet-facts" id="planet-facts"></ul>
+				<p class="foto-von" id="planet-credit"></p>
 				<button class="modal-btn no planet-ok" id="planet-ok" onclick="confirmPlanetInfo()">OK</button>
 			</div>
 		</div>
@@ -1592,7 +1820,9 @@
 			    silben: 'daten/silben.js',
 			    tierTexte: 'daten/tier-texte.js',
 			    silbenAusnahmen: 'daten/silben-texte.js',
-			    bilder: 'daten/bilder.js'
+			    bilder: 'daten/bilder.js',
+			    fotos: 'daten/fotos.js',
+			    reisen: 'daten/reisen.js'
 			};
 			// Fehlt etwas, ohne dass ein Fehler gemeldet wurde (z. B. beim Öffnen als Datei), trotzdem melden
 			Object.entries(DATA_FILES).forEach(([name, file]) => {
@@ -1632,42 +1862,59 @@
 			// =====================================================================
 			// EINSTELLUNGEN & KONSTANTEN
 			// =====================================================================
-			const APP_VERSION = 'Version 10. November 2026';
+			const APP_VERSION = 'Version 3.0 · 27. Dezember 2026';
 			const ALL_LEVELS = ['leicht', 'mittel', 'schwer', 'profi'];  // Profi gibt es nur bei Silben
 			const WORDS_PER_ROUND = 10;
 			const MIN_WORDS = 10;                  // so viele Wörter braucht jede Stufe mindestens
 			const MASTER_STREAK = 3;               // so oft hintereinander richtig = kein Knackwort mehr
 			const TIMER_OPTIONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20]; // 0 = Aus
-			const FUEL_PER_STATION = 4;            // Treibstoff bis zur nächsten Station
-			// Lesequiz: 1 Feuer je Frage, die beim ersten Versuch richtig ist, 0 nach einem Fehlversuch.
-			// So bringt ein Kapitel höchstens 4 Feuer – genau eine Station.
-			const QUIZ_FUEL_FIRST = 1;
-			const QUIZ_FUEL_LATER = 0;
+			// ---------- Feuer für den Ballon ----------
+			const FUEL_PER_STATION = 4;            // Feuer bis zum nächsten Land (15 × 4 = 60 für eine Weltreise)
+			const FUEL_READ = 3;                   // Kapitel gelesen (alle Seiten offen)
+			const FUEL_QUIZ_ALL = 2;               // Lesequiz: alle Fragen beim ersten Versuch richtig
+			const FUEL_QUIZ_HALF = 1;              // Lesequiz: mindestens die Hälfte
+			const FUEL_ROUND = 1;                  // eine Runde Sichtwörter oder Silben
+			const FUEL_TIER_QUIZ = 1;              // ein Tier-Quiz
+			// ---------- Tier-Texte ----------
 			const TEXT_SIZES = { m: 'Normal', l: 'Groß', xl: 'Sehr groß' };
+			const STUFEN = { kurz: 'Kurz', ganz: 'Ganz' };
+			const QUIZ_COUNT = 4;                  // Fragen je Lesequiz (aus acht je Kapitel)
+			const TIER_QUIZ_COUNT = 10;            // Fragen je Tier-Quiz
+			const HARD_WORDS = 6;                  // schwere Wörter vor dem Lesen
+			const KNACK_COUNT = 3;                 // Knackwörter nach dem Quiz
+			const LESE_KNACK_MAX = 60;             // so viele Lese-Knackwörter merkt sich die App höchstens
+			const PAWS_GOLD = 3;                   // ab so vielen Pfoten hat ein Kapitel einen Goldrand
+			// Frage-Arten im Quiz und die kurze Zeile darüber
+			const QUIZ_ARTEN = {
+			    auswahl: '',
+			    stimmt: '🤔 Stimmt das?',
+			    satz: '✏️ Wie geht der Satz weiter?',
+			    reihenfolge: '🔢 Tippe in der richtigen Reihenfolge!',
+			    wer: '🕵️ Rate das Tier!'
+			};
+			const FOTOS = dataLists('fotos');
 
 			// Die Weltreise im Heißluftballon: In jedem Land gibt es einen Stempel in den Reisepass.
-			// 15 Stationen: zuerst nach Deutschland, dann ostwärts einmal um die Welt.
-			// Eine neue Reise beginnt vor Station 1 mit 0 Stempeln. Jede Station – auch Deutschland –
-			// kostet 4 Feuer, die ganze Reise also 15 × 4 = 60 Feuer.
-			// "tier" steht im Satz „Hier lebt …“ – alle Angaben sind wahr (das Tier lebt wirklich dort).
-			const STATIONS = [
-			    { name: 'Deutschland', emoji: '🐺', bild: 'Wolf', tier: 'der Wolf', start: true },
-			    { name: 'Kenia',       emoji: '🐘', bild: 'Elefant', tier: 'der Elefant' },
-			    { name: 'Tansania',    emoji: '🦒', tier: 'die Giraffe' },
-			    { name: 'Madagaskar',  emoji: '🦎', bild: 'Chamäleon', tier: 'das Chamäleon' },
-			    { name: 'Indien',      emoji: '🐅', bild: 'Tiger', tier: 'der Tiger' },
-			    { name: 'China',       emoji: '🐼', bild: 'Panda', tier: 'der Große Panda' },
-			    { name: 'Japan',       emoji: '🐵', bild: 'Schneeaffe', tier: 'der Schneeaffe' },
-			    { name: 'Thailand',    emoji: '🐒', tier: 'der Gibbon' },
-			    { name: 'Australien',  emoji: '🦘', bild: 'Känguru', tier: 'das Känguru' },
-			    { name: 'Neuseeland',  emoji: '🐥', bild: 'Kiwi am Tag', tier: 'der Kiwi' },
-			    { name: 'Antarktis',   emoji: '🐧', tier: 'der Kaiserpinguin' },
-			    { name: 'Brasilien',   emoji: '', bild: 'Tukan', tier: 'der Tukan' },
-			    { name: 'Peru',        emoji: '🦥', bild: 'Faultier', tier: 'das Faultier' },
-			    { name: 'Kanada',      emoji: '🦫', bild: 'Biber', tier: 'der Biber' },
-			    { name: 'Grönland',    emoji: '🐻‍❄️', bild: 'Eisbär', tier: 'der Eisbär' }
-			];
-			STATIONS.forEach(st => { st.fact = (st.start ? 'Hier startet deine Reise. ' : '') + 'Hier lebt ' + st.tier + '.'; });
+			// 15 Stationen: zuerst nach Deutschland, dann ostwärts einmal um die Welt. Eine neue Reise beginnt
+			// vor Station 1 mit 0 Stempeln. Es gibt drei Reisen mit jeweils anderen Tieren (daten/reisen.js),
+			// danach beginnt es wieder mit den Tieren der ersten Reise.
+			const TRIPS = 3;
+			const STATIONS = ['Deutschland', 'Kenia', 'Tansania', 'Madagaskar', 'Indien', 'China', 'Japan', 'Thailand',
+			    'Australien', 'Neuseeland', 'Antarktis', 'Brasilien', 'Peru', 'Kanada', 'Grönland'].map((name, i) => {
+			    const land = Array.isArray(DATA.reisen) && isPlainObject(DATA.reisen[i]) ? DATA.reisen[i] : {};
+			    const tiere = (Array.isArray(land.tiere) ? land.tiere : []).filter(isPlainObject).map(t => ({
+			        name: str(t.name) || 'Tier',
+			        tier: str(t.tier) || str(t.name) || 'ein Tier',
+			        emoji: str(t.emoji) || '🐾',
+			        foto: str(t.foto),
+			        fakten: validList(t.fakten)
+			    }));
+			    return { name: str(land.land) || name, tiere: tiere.length ? tiere : [{ name: 'Tier', tier: 'ein Tier', emoji: '🐾', foto: '', fakten: [] }] };
+			});
+			function tripIndex(trip) { return Math.max(0, trip) % TRIPS; }
+			// Auf welcher Reise ist der Ballon gerade? (0 = erste Reise; am Ziel zählt noch die geschaffte)
+			function currentTrip() { return journey.fuel >= JOURNEY_MAX ? Math.max(0, journey.trips - 1) : journey.trips; }
+			function stationTier(i, trip) { return STATIONS[i].tiere[tripIndex(trip)] || STATIONS[i].tiere[0]; }
 			const JOURNEY_MAX = STATIONS.length * FUEL_PER_STATION;
 			// Bis Oktober 2026 stand der Ballon zu Beginn schon in Deutschland (Feuer 0 = 1 Stempel).
 			// Ältere Spielstände werden beim Laden um eine Station verschoben, damit kein Stempel verloren geht.
@@ -1682,13 +1929,16 @@
 			    journey: 'sichtwoerterReise',
 			    options: 'sichtwoerterOptionen',
 			    game: 'leseMeisterSpiel',            // zuletzt gewähltes Wörter-Spiel (sicht/silben)
-			    view: 'leseMeisterAuswahl',          // was im Menü gewählt ist (sicht/silben/texte)
-			    textProgress: 'weltallFortschritt',  // gelesene Kapitel und Sterne
-			    bookmark: 'weltallLesezeichen'       // Seite, auf der zuletzt gelesen wurde
+			    view: 'leseMeisterAuswahl',          // was im Menü gewählt ist (sicht/silben/texte/quiz)
+			    textProgress: 'weltallFortschritt',  // gelesene Kapitel, Sterne und Pfoten
+			    bookmark: 'weltallLesezeichen',      // Seite, auf der zuletzt gelesen wurde
+			    stufe: 'tierStufe',                  // zuletzt gewählt: kurz oder ganz
+			    leseKnack: 'tierKnackwoerter',       // beim Lesen angetippte Wörter
+			    fragen: 'tierFragen'                 // schon gestellte Quizfragen
 			};
 
 			// Die beiden Wörter-Spiele: jedes hat eigene Wörter, Knackwörter, Bestenliste, Stufe und Zeit pro Wort.
-			// Die Weltreise ist gemeinsam – jede Runde und jedes Lesequiz bringt Treibstoff.
+			// Die Weltreise ist gemeinsam – jede Runde, jedes Kapitel und jedes Quiz bringt Feuer.
 			// (Das dritte Spiel, die Tier-Texte, steht weiter unten unter TIER-TEXTE.)
 			const GAMES = {
 			    sicht: {
@@ -1832,13 +2082,13 @@
 			// ZUSTAND
 			// =====================================================================
 			let currentGame = 'sicht';      // Wörter-Spiel: sicht oder silben
-			let currentView = 'sicht';      // im Menü gewählt: sicht, silben oder texte
+			let currentView = 'sicht';      // im Menü gewählt: sicht, silben, texte oder quiz
 			let activePool = {};
 			let currentDifficulty = 'leicht';
 			let currentMode = 'normal';
 			let wordStats = {};
 			let timerSeconds = 0;
-			let journey = { fuel: 0, trips: 0, v: JOURNEY_VERSION };
+			let journey = { fuel: 0, trips: 0, rest: 0, v: JOURNEY_VERSION };
 			let options = {};
 
 			// Stufe, Knackwort-Daten und Zeit pro Wort des aktuellen Spiels laden
@@ -1865,7 +2115,7 @@
 			        currentDifficulty = 'leicht';
 			        wordStats = {};
 			        timerSeconds = 0;
-			        journey = { fuel: 0, trips: 0, v: JOURNEY_VERSION };
+			        journey = { fuel: 0, trips: 0, rest: 0, v: JOURNEY_VERSION };
 			        options = { sound: true, listen: false, autoWrong: true, tts: true, sylColors: true, textSize: 'm', tapRead: true };
 			        try { loadWords(); } catch (e2) { activePool = {}; }
 			    }
@@ -1874,14 +2124,14 @@
 			    currentGame = readJSON(KEYS.game, 'sicht');
 			    if (!own(GAMES, currentGame)) currentGame = 'sicht';
 			    currentView = readJSON(KEYS.view, currentGame);
-			    if (!own(GAMES, currentView) && currentView !== 'texte') currentView = currentGame;
+			    if (!own(GAMES, currentView) && !['texte', 'quiz'].includes(currentView)) currentView = currentGame;
 			    loadGameState();
 			    loadWords();
 
 			    const savedJourney = readJSON(KEYS.journey, {});
 			    journey = isPlainObject(savedJourney)
-			        ? { fuel: safeCount(savedJourney.fuel, JOURNEY_MAX), trips: safeCount(savedJourney.trips), v: JOURNEY_VERSION }
-			        : { fuel: 0, trips: 0, v: JOURNEY_VERSION };
+			        ? { fuel: safeCount(savedJourney.fuel, JOURNEY_MAX), trips: safeCount(savedJourney.trips), rest: safeCount(savedJourney.rest, JOURNEY_MAX), v: JOURNEY_VERSION }
+			        : { fuel: 0, trips: 0, rest: 0, v: JOURNEY_VERSION };
 			    // Alter Spielstand (Deutschland war schon bei 0 Feuer gestempelt): eine Station dazurechnen.
 			    // Bei 0 Feuer hat die Reise noch nicht begonnen – dann gibt es auch keinen Stempel.
 			    if (isPlainObject(savedJourney) && own(savedJourney, 'fuel') && savedJourney.v !== JOURNEY_VERSION) {
@@ -2152,7 +2402,7 @@
 			    renderStartView();
 			}
 
-			// Im Menü: Sichtwörter, Silben oder Tier-Texte
+			// Im Menü: Sichtwörter, Silben, Tier-Texte oder Tier-Quiz
 			// ---------- Kiko fliegt zu dem Knopf, der gerade gewählt wurde ----------
 			let kikoX = null, kikoTimer = null, kikoTarget = null;
 			function kikoFlyTo(el, instant) {
@@ -2184,13 +2434,13 @@
 			    setTimeout(() => { action(); }, 520);
 			}
 			function kikoHome(instant) {
-			    const diffActive = currentView !== 'texte' && kikoTarget && kikoTarget.classList && kikoTarget.classList.contains('diff-btn') && kikoTarget.classList.contains('active');
+			    const diffActive = own(GAMES, currentView) && kikoTarget && kikoTarget.classList && kikoTarget.classList.contains('diff-btn') && kikoTarget.classList.contains('active');
 			    kikoFlyTo(diffActive ? kikoTarget : $('game-' + currentView), instant);
 			}
 			window.addEventListener('resize', () => kikoHome(true));
 
 			function setGame(name) {
-			    if (name !== 'texte' && !GAMES[name]) return;
+			    if (!['texte', 'quiz'].includes(name) && !own(GAMES, name)) return;
 			    currentView = name;
 			    writeJSON(KEYS.view, name);
 			    if (GAMES[name] && name !== currentGame) {
@@ -2203,15 +2453,20 @@
 			    kikoFlyTo($('game-' + name));
 			}
 			function renderStartView() {
-			    ['sicht', 'silben', 'texte'].forEach(name => {
+			    ['sicht', 'silben', 'texte', 'quiz'].forEach(name => {
 			        $('game-' + name).classList.toggle('active', name === currentView);
 			    });
-			    const isTexts = currentView === 'texte';
-			    $('game-desc').textContent = isTexts ? 'Sachtexte über Tiere aus aller Welt lesen – mit Lesequiz' : game().desc;
-			    $('start-words').classList.toggle('hidden', isTexts);
-			    $('start-texts').classList.toggle('hidden', !isTexts);
-			    if (isTexts) {
+			    const words = own(GAMES, currentView);
+			    $('game-desc').textContent = words ? game().desc
+			        : currentView === 'quiz' ? 'Rate mit Kiko – aus allen Tier-Kapiteln'
+			        : 'Sachtexte über Tiere aus aller Welt lesen – mit Lesequiz';
+			    $('start-words').classList.toggle('hidden', !words);
+			    $('start-texts').classList.toggle('hidden', currentView !== 'texte');
+			    $('start-quiz').classList.toggle('hidden', currentView !== 'quiz');
+			    if (currentView === 'texte') {
 			        renderChapterList();
+			    } else if (currentView === 'quiz') {
+			        renderQuizStart();
 			    } else {
 			        setDifficulty(currentDifficulty);
 			        updateStartStatus();
@@ -2307,7 +2562,8 @@
 			    { id: 'sprache', icon: '🎤', title: 'Sprache & Töne', text: 'Spracherkennung, Vorlesen, Töne' },
 			    { id: 'bibliothek', icon: '📚', title: 'Bibliothek', text: 'Sichtwörter, Silbenwörter und Tier-Texte' },
 			    { id: 'fortschritt', icon: '🎈', title: 'Fortschritt', text: 'Weltreise, Knackwörter, Bestenlisten, gelesene Kapitel' },
-			    { id: 'sichern', icon: '💾', title: 'Sichern', text: 'Sicherung speichern und laden' }
+			    { id: 'sichern', icon: '💾', title: 'Sichern', text: 'Sicherung speichern und laden' },
+			    { id: 'bilder', icon: '📷', title: 'Bildnachweise', text: 'Wer die Naturfotos gemacht hat' }
 			];
 			let settingsPage = 'start';
 
@@ -2338,6 +2594,7 @@
 			    if (page === 'bibliothek') return settingsLibrary(box);
 			    if (page === 'fortschritt') return settingsProgress(box);
 			    if (page === 'sichern') return settingsBackup(box);
+			    if (page === 'bilder') return settingsCredits(box);
 			    settingsPage = 'start';
 			    const error = dataErrorInner();
 			    box.innerHTML = (error ? `<div class="data-error">${error}</div>` : '') +
@@ -2683,7 +2940,7 @@
 			function renderLibTexts(body) {
 			    const rows = TEXTS.map(t => `
 			        <tr><td>${t.nr}. ${escapeHTML(t.titel)}</td>
-			        <td class="num">${t.words} Wörter</td>
+			        <td class="num">${t.kurzWords ? t.kurzWords + ' / ' : ''}${t.words} Wörter</td>
 			        <td class="num">${t.seiten.length} S. · ${t.raetsel.length} 🧩</td></tr>`).join('');
 			    const warnings = TEXT_WARNINGS.length
 			        ? `<div class="data-error"><strong>⚠️ Hinweise zu ${escapeHTML(DATA_FILES.tierTexte)}</strong>${TEXT_WARNINGS.map(w => '• ' + escapeHTML(w)).join('<br>')}</div>`
@@ -2697,7 +2954,7 @@
 			    ${sylNote}
 			    <div class="settings-section">
 			        <h3>🦜 ${TEXTS.length} ${TEXTS.length === 1 ? 'Kapitel' : 'Kapitel'}</h3>
-			        ${TEXTS.length ? `<table class="text-table">${rows}</table>` : '<p class="info">Keine Texte gefunden.</p>'}
+			        ${TEXTS.length ? `<p class="info">Wörter in „Kurz“ / „Ganz“, Seiten und Quizfragen (vier kommen je Lesequiz dran)</p><table class="text-table">${rows}</table>` : '<p class="info">Keine Texte gefunden.</p>'}
 			    </div>
 			    <div class="settings-section">
 			        <h3>ℹ️ Texte ändern oder ergänzen</h3>
@@ -2720,20 +2977,24 @@
 			    const stamps = stampsFor(journey.fuel);
 			    const journeyText = finished
 			        ? 'Einmal um die Welt! 🌍'
-			        : `Gerade unterwegs zu: ${STATIONS[stamps].name} (🔥 ${journey.fuel % FUEL_PER_STATION} / ${FUEL_PER_STATION})`;
+			        : `Reise ${tripIndex(currentTrip()) + 1}, gerade unterwegs zu: ${STATIONS[stamps].name} (🔥 ${journey.fuel % FUEL_PER_STATION} / ${FUEL_PER_STATION}${journey.rest ? `, ${journey.rest} gespart` : ''})`;
 			    const progress = readTextProgress();
 			    const read = TEXTS.filter(t => own(progress, t.id));
-			    const stars = read.reduce((sum, t) => sum + Math.min(progress[t.id].sterne, t.raetsel.length), 0);
+			    const stars = read.reduce((sum, t) => sum + progress[t.id].sterne, 0);
+			    const paws = read.reduce((sum, t) => sum + progress[t.id].pfoten, 0);
+			    const gold = read.filter(t => progress[t.id].pfoten >= PAWS_GOLD).length;
 			    box.innerHTML = `
 			    <div class="settings-section">
 			        <h3>🎈 Weltreise im Ballon</h3>
 			        <p class="info">${journeyText}${journey.trips ? ` · ${journey.trips}× geschafft` : ''}</p>
-			        <p class="info">Feuer 🔥 für den Ballon gibt es für jede Runde Sichtwörter oder Silben und für jede Frage im Lesequiz, die beim ersten Versuch richtig ist. In jedem Land gibt es einen Stempel in den Reisepass.</p>
+			        <p class="info">Feuer 🔥 für den Ballon: ${FUEL_READ} für ein gelesenes Kapitel, dazu bis zu ${FUEL_QUIZ_ALL} fürs Lesequiz,
+			        ${FUEL_ROUND} für eine Runde Sichtwörter oder Silben und ${FUEL_TIER_QUIZ} fürs Tier-Quiz. Alle ${FUEL_PER_STATION} Feuer erreicht der Ballon ein neues Land;
+			        pro Runde geht es höchstens ein Land weiter, übriges Feuer wird gespart. Drei Weltreisen lang wartet in jedem Land ein neues Tier.</p>
 			        <button class="small-btn" onclick="resetJourney()">Weltreise neu starten</button>
 			    </div>
 			    <div class="settings-section">
 			        <h3>🧠 Knackwörter</h3>
-			        <p class="info">Ein Wort ist kein Knackwort mehr, sobald es ${MASTER_STREAK}-mal hintereinander richtig gelesen wurde.</p>
+			        <p class="info">Ein Wort ist kein Knackwort mehr, sobald es ${MASTER_STREAK}-mal hintereinander richtig gelesen wurde. Das gilt auch für Wörter, die beim Lesen angetippt wurden.</p>
 			        ${['sicht', 'silben'].map(name => `
 			        <p class="knack-block"><strong>${GAMES[name].icon} ${GAMES[name].name}:</strong> ${knackListHTML(name)}</p>
 			        <button class="small-btn" onclick="resetStats('${name}')">Knackwörter ${GAMES[name].name} löschen</button>`).join('')}
@@ -2745,9 +3006,25 @@
 			    </div>
 			    <div class="settings-section">
 			        <h3>📖 Tier-Texte</h3>
-			        <p class="info">${read.length} von ${TEXTS.length} Kapiteln gelesen · ${stars} ⭐</p>
+			        <p class="info">${read.length} von ${TEXTS.length} Kapiteln gelesen · ${paws} 🐾 · ${stars} ⭐${gold ? ` · ${gold}× Goldrand` : ''}</p>
+			        <p class="info">Eine Pfote gibt es für jedes Mal selbst lesen, höchstens eine am Tag je Kapitel. Ab ${PAWS_GOLD} Pfoten bekommt das Kapitel einen goldenen Rand.</p>
+			        <p class="knack-block"><strong>🧠 Beim Lesen angetippt:</strong> ${leseKnackHTML()}</p>
+			        <button class="small-btn" onclick="resetLeseKnack()">Angetippte Wörter löschen</button>
 			        <button class="small-btn" onclick="resetTextProgress()">Gelesene Kapitel zurücksetzen</button>
 			    </div>`;
+			}
+			function leseKnackHTML() {
+			    const store = readLeseKnack();
+			    const words = Object.keys(store).sort((a, b) => store[b].t - store[a].t);
+			    if (!words.length) return 'keine 🎉';
+			    return words.map(key => `${escapeHTML(store[key].w)} <span class="knack-count">(${store[key].t}×)</span>`).join(', ');
+			}
+			function resetLeseKnack() {
+			    showConfirm('Alle beim Lesen angetippten Wörter löschen?', 'Ja, löschen', 'Abbrechen', () => {
+			        storage.remove(KEYS.leseKnack);
+			        renderSettings('fortschritt');
+			        toast('✓ Wörter gelöscht');
+			    });
 			}
 			function resetStats(name) {
 			    const g = GAMES[name];
@@ -2772,16 +3049,17 @@
 			}
 			function resetJourney() {
 			    showConfirm('Die Weltreise wieder in Deutschland starten? Die Stempel im Pass und „× geschafft“ werden gelöscht.', 'Ja, neu starten', 'Abbrechen', () => {
-			        journey = { fuel: 0, trips: 0, v: JOURNEY_VERSION };
+			        journey = { fuel: 0, trips: 0, rest: 0, v: JOURNEY_VERSION };
 			        writeJSON(KEYS.journey, journey);
 			        renderSettings('fortschritt');
 			        toast('✓ Reise neu gestartet');
 			    });
 			}
 			function resetTextProgress() {
-			    showConfirm('Sterne und Lesezeichen aller Tier-Kapitel löschen?', 'Ja, löschen', 'Abbrechen', () => {
+			    showConfirm('Pfoten, Sterne und Lesezeichen aller Tier-Kapitel löschen?', 'Ja, löschen', 'Abbrechen', () => {
 			        storage.remove(KEYS.textProgress);
 			        storage.remove(KEYS.bookmark);
+			        storage.remove(KEYS.fragen);
 			        renderSettings('fortschritt');
 			        toast('✓ Zurückgesetzt');
 			    });
@@ -2789,10 +3067,33 @@
 			// ↺-Knopf direkt an der Reise im Startbildschirm
 			function askResetJourney() {
 			    showConfirm('Die Weltreise wieder in Deutschland starten? Die Stempel im Pass und „× geschafft“ werden gelöscht.', 'Ja, neu starten', 'Abbrechen', () => {
-			        journey = { fuel: 0, trips: 0, v: JOURNEY_VERSION };
+			        journey = { fuel: 0, trips: 0, rest: 0, v: JOURNEY_VERSION };
 			        writeJSON(KEYS.journey, journey);
 			        renderJourney($('journey-start'), journey.fuel, 0);
 			    });
+			}
+
+			// ---------- Bildnachweise ----------
+			// Fotografen und Lizenzen der Naturfotos (daten/fotos.js) und der Vorlagen für die Zeichnungen
+			function creditHTML(f, bild) {
+			    const link = (url, text) => /^https:\/\//.test(str(url)) ? `<a href="${escapeHTML(str(url))}" target="_blank" rel="noopener noreferrer">${escapeHTML(text)}</a>` : escapeHTML(text);
+			    return `<li>${bild ? `<img src="${escapeHTML(bild)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span><strong>${escapeHTML(str(f.tier))}</strong>
+			        <small>${escapeHTML(str(f.von))} · ${link(f.quelle, 'Quelle')} · ${link(f.lizenzUrl, str(f.lizenz))}${str(f.hinweis) ? '<br>' + escapeHTML(str(f.hinweis)) : ''}</small></span></li>`;
+			}
+			function settingsCredits(box) {
+			    const fotos = Object.values(FOTOS).filter(isPlainObject).sort((a, b) => str(a.tier).localeCompare(str(b.tier), 'de'));
+			    const vorlagen = (Array.isArray(DATA.vorlagen) ? DATA.vorlagen : []).filter(isPlainObject);
+			    box.innerHTML = `
+			    <div class="settings-section">
+			        <h3>📷 ${fotos.length} Naturfotos</h3>
+			        <p class="info">Alle Fotos dürfen frei benutzt werden: gemeinfrei, CC0 oder CC BY. Sie wurden für die App zugeschnitten und verkleinert.</p>
+			        <ul class="credit-list">${fotos.map(f => creditHTML(f, str(f.datei).replace(/^bilder\//, 'bilder/klein/'))).join('')}</ul>
+			    </div>
+			    ${vorlagen.length ? `<div class="settings-section">
+			        <h3>✏️ Vorlagen der Zeichnungen</h3>
+			        <p class="info">Die Tiere in den Zeichnungen sind nach diesen Fotos gezeichnet (Formen und Farben vereinfacht, Umgebung neu).</p>
+			        <ul class="credit-list">${vorlagen.map(f => creditHTML(f)).join('')}</ul>
+			    </div>` : ''}`;
 			}
 
 			// ---------- Sichern ----------
@@ -3997,10 +4298,10 @@
 			    showEndLayout('words');
 			    showScreen('screen-end');
 			    renderBoard(boardTitle, result);
-			    advanceJourney(fuelForRound(extra));
+			    advanceJourney(FUEL_ROUND);
 			}
 
-			// Der Endbildschirm dient für Wörter-Runden und für gelesene Kapitel
+			// Der Endbildschirm dient für Wörter-Runden, gelesene Kapitel und das Tier-Quiz
 			function showEndLayout(kind) {
 			    const words = kind === 'words';
 			    $('end-word-stats').classList.toggle('hidden', !words);
@@ -4100,12 +4401,18 @@
 			const MAP_END = 346;
 			const STATION_STEP = (MAP_END - MAP_START) / STATIONS.length;
 			function stationX(i) { return Math.round((MAP_START + (i + 1) * STATION_STEP) * 10) / 10; }
-			function stationMini(st, x) {
-			    // Kleiner Tukan für Brasilien (es gibt kein Tukan-Emoji), sonst das Tier-Emoji
-			    const inner = st.bild === 'Tukan'
-			        ? `<circle cx="${x - 1.5}" cy="62.5" r="4" fill="#1c1c1c"/><circle cx="${x - 0.5}" cy="64" r="2" fill="#fff"/><path d="M${x + 1} 59.5 C${x + 5} 58.5 ${x + 8} 60 ${x + 8.5} 63.5 C${x + 6} 62.5 ${x + 3.5} 62.5 ${x + 1} 62.5 Z" fill="#f7941d"/>`
-			        : `<text x="${x}" y="62.5" font-size="9.5" text-anchor="middle" dominant-baseline="central">${st.emoji}</text>`;
-			    return `<g class="planet"><circle cx="${x}" cy="62" r="9.3" fill="#fffaf0" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="2.2 1.6"/>${inner}</g>`;
+			// Ein Land auf der Karte: Tier der jeweiligen Reise als kleines Foto (darunter als Ersatz das Emoji).
+			// Neue Tiere auf Reise 2 und 3 bleiben eine Überraschung, bis der Ballon dort landet.
+			function stationMini(i, trip, reached, prefix) {
+			    const x = stationX(i);
+			    const tier = stationTier(i, trip);
+			    const secret = !reached && trip > 0 && trip < TRIPS;
+			    const f = photo(tier.foto);
+			    const inner = secret
+			        ? `<text x="${x}" y="62.5" font-size="10" font-weight="bold" fill="#8a9a86" text-anchor="middle" dominant-baseline="central">?</text>`
+			        : `<text x="${x}" y="62.5" font-size="9.5" text-anchor="middle" dominant-baseline="central">${escapeHTML(tier.emoji)}</text>` +
+			          (f ? `<clipPath id="${prefix}-c${i}"><circle cx="${x}" cy="62" r="8.6"/></clipPath><image href="${escapeHTML(f.datei.replace(/^bilder\//, 'bilder/klein/'))}" x="${x - 8.6}" y="53.4" width="17.2" height="17.2" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}-c${i})"/>` : '');
+			    return `<g class="planet${reached ? ' stamped' : ''}" style="opacity: ${reached || secret ? 1 : 0.5}"><circle cx="${x}" cy="62" r="9.3" fill="${secret ? '#ffffff' : '#fffaf0'}" stroke="${reached ? '#c0392b' : '#8fa58a'}" stroke-width="1.6" stroke-dasharray="${reached ? 'none' : '2.2 1.6'}"/>${inner}</g>`;
 			}
 			function journeySVG(prefix) {
 			    return `
@@ -4121,7 +4428,7 @@
 			        <path d="M0 80 C60 70 120 84 180 76 C240 68 300 84 360 76 L360 84 L0 84 Z" fill="#3f9d63"/>
 			        <line x1="${MAP_START}" y1="62" x2="${MAP_END}" y2="62" stroke="rgba(31,107,69,0.45)" stroke-width="2" stroke-dasharray="4 5"/>
 			        <rect class="trail" x="${MAP_START}" y="60.5" width="${MAP_END - MAP_START}" height="3" rx="1.5" fill="#f7941d"/>
-			        ${STATIONS.map((st, i) => stationMini(st, stationX(i))).join('')}
+			        <g class="stations"></g>
 			        <g class="rocket">
 			            <path d="M-9 -4 C-9 -17 9 -17 9 -4 C9 3 4 7 2.5 10 L-2.5 10 C-4 7 -9 3 -9 -4 Z" fill="#e8483b"/>
 			            <path d="M-3.2 -13.6 C-5.5 -8 -5 2 -2.5 10 L2.5 10 C5 2 5.5 -8 3.2 -13.6 C1 -14.2 -1 -14.2 -3.2 -13.6 Z" fill="#ffc93c"/>
@@ -4145,6 +4452,7 @@
 			        <div class="fuel-track"><div class="fuel-bar"></div></div>`;
 			}
 
+			// trips = so oft ganz um die Welt; trip = Reise, auf der der Ballon gerade ist
 			function renderJourney(panel, fuel, gain, trips = journey.trips) {
 			    const clamped = Math.max(0, Math.min(fuel, JOURNEY_MAX));
 			    const position = clamped / FUEL_PER_STATION;
@@ -4154,25 +4462,19 @@
 
 			    panel.querySelector('.rocket').style.transform = `translate(${x}px, 30px) scale(1.25)`;
 			    panel.querySelector('.trail').style.transform = `scaleX(${(x - MAP_START) / (MAP_END - MAP_START)})`;
-			    panel.querySelectorAll('.planet').forEach((planet, i) => {
-			        planet.style.opacity = (i < stamps || trips > 0) ? '1' : '0.45';
-			        planet.classList.toggle('stamped', i < stamps || trips > 0);
-			    });
+			    const trip = finished && trips === journey.trips ? Math.max(0, trips - 1) : trips;
+			    panel.querySelector('.stations').innerHTML = STATIONS.map((st, i) => stationMini(i, trip, i < stamps, panel.id)).join('');
 
 			    panel.querySelector('.space-gain').textContent = gain ? `+${gain} 🔥` : '';
 			    panel.querySelector('.space-trips').textContent = trips > 0 ? `${trips}× geschafft` : '';
+			    const rest = journey.rest ? ` · ${journey.rest} gespart` : '';
 			    panel.querySelector('.space-next').textContent = finished
 			        ? 'Einmal um die Welt! 🌍'
 			        : `Nächstes Ziel: ${STATIONS[stamps].name}`;
 			    panel.querySelector('.space-fuel').textContent = finished
-			        ? 'Neue Reise nächste Runde'
-			        : `🔥 ${clamped % FUEL_PER_STATION} / ${FUEL_PER_STATION}`;
+			        ? 'Neue Reise nächste Runde' + rest
+			        : `🔥 ${clamped % FUEL_PER_STATION} / ${FUEL_PER_STATION}${rest}`;
 			    panel.querySelector('.fuel-bar').style.width = (finished ? 100 : (clamped % FUEL_PER_STATION) / FUEL_PER_STATION * 100) + '%';
-			}
-
-			// Treibstoff pro Runde: 1 fürs Schaffen, +1 bei höchstens 2 Fehlern, +1 bei Perfekt
-			function fuelForRound(extra) {
-			    return 1 + (extra <= 2 ? 1 : 0) + (extra <= 0 ? 1 : 0);
 			}
 
 			// Laufende Reise-Animationen abbrechen (z. B. wenn schnell "Nochmal" gedrückt wird),
@@ -4185,7 +4487,7 @@
 			    journeyTimers.push(setTimeout(fn, ms));
 			}
 
-			// Treibstoff tanken und die Rakete auf der Karte im Endbildschirm fliegen lassen
+			// Feuer sammeln und den Ballon auf der Karte im Endbildschirm fliegen lassen
 			function advanceJourney(gain) {
 			    clearJourneyTimers();
 			    if (journey.fuel >= JOURNEY_MAX) journey.fuel = 0; // neue Reise beginnt
@@ -4193,10 +4495,12 @@
 			    const oldFuel = journey.fuel;
 			    const tripsBefore = journey.trips;
 			    const oldStamps = stampsFor(oldFuel);
-			    // Etappen-Sperre: pro Runde höchstens eine Station weiter. Übriges Feuer zählt nur bis kurz
-			    // vor die übernächste Station – so wird nie eine Zwischenstation übersprungen.
-			    const stageLimit = (oldStamps + 2) * FUEL_PER_STATION - 1;
-			    const newFuel = Math.min(oldFuel + Math.max(0, gain), stageLimit, JOURNEY_MAX);
+			    // Pro Runde höchstens ein Land weiter. Was darüber hinausgeht, wird gespart (journey.rest)
+			    // und kommt in der nächsten Runde dazu – es geht kein Feuer verloren.
+			    const stageLimit = Math.min((oldStamps + 2) * FUEL_PER_STATION - 1, JOURNEY_MAX);
+			    const wish = oldFuel + Math.max(0, gain) + journey.rest;
+			    const newFuel = Math.min(wish, stageLimit);
+			    journey.rest = wish - newFuel;
 			    const newStamps = stampsFor(newFuel);
 			    const arrived = newStamps > oldStamps;
 			    const newStation = newStamps - 1;        // Index der Station, auf der der Ballon jetzt landet
@@ -4230,21 +4534,21 @@
 			            }
 			            renderJourney(panel, newFuel, gain);
 			            const station = STATIONS[newStation];
-			            banner.innerHTML = `🎉 <strong>Gelandet: ${station.name}!</strong><br>${station.fact} Du bekommst einen Stempel in deinen Pass.`;
+			            banner.innerHTML = `🎉 <strong>Gelandet: ${escapeHTML(station.name)}!</strong><br>Hier lebt ${escapeHTML(stationTier(newStation, tripsBefore).tier)}. Du bekommst einen Stempel in deinen Pass.`;
 			            banner.classList.remove('hidden');
 			            playArrival();
-			            // Fenster mit Planeten-Wissen – bei jeder Reise andere Fakten
+			            // Fenster mit Foto und Fakten – auf jeder Reise ein anderes Tier
 			            journeyLater(() => showPlanetInfo(newStation, tripsBefore), 900);
 			        }, 1700);
 			    }, 700);
 			}
 
 			// =====================================================================
-			// TIER-TEXTE (drittes Spiel)
+			// TIER-TEXTE UND TIER-QUIZ
 			// =====================================================================
-			// Die Kapitel kommen aus daten/tier-texte.js. Ein Kapitel hat mehrere Seiten (jeder Satz
-			// in einer eigenen Zeile) und ein Lesequiz. Im Lesequiz ist die erste Antwort immer die
-			// richtige – die App mischt die Antworten. Richtige Antworten bringen Treibstoff für die Reise.
+			// Die Kapitel kommen aus daten/tier-texte.js. Ein Kapitel hat mehrere Seiten – jede in zwei
+			// Längen („Ganz“ und „Kurz“) – und acht Quizfragen, von denen vier drankommen. In der Datei ist
+			// die erste Antwort immer die richtige, die App mischt. Wie die Datei aufgebaut ist, steht dort oben.
 			let TEXTS = [];
 			let TEXT_WARNINGS = [];
 
@@ -4280,16 +4584,19 @@
 			function str(value) { return typeof value === 'string' ? value.trim() : (typeof value === 'number' ? String(value) : ''); }
 			function normalizePage(page) {
 			    if (!page || typeof page !== 'object' || Array.isArray(page)) {
-			        return { bild: '', ueberschrift: '', bildtext: '', lines: textLines(page), box: [], blase: null };
+			        return { bild: '', foto: '', ueberschrift: '', bildtext: '', lines: textLines(page), box: [], kurz: [], kurzBox: [], blase: null };
 			    }
 			    const blase = page.sprechblase && typeof page.sprechblase === 'object' && str(page.sprechblase.text)
 			        ? { wer: str(page.sprechblase.wer), text: str(page.sprechblase.text) } : null;
 			    return {
 			        bild: str(page.bild),
+			        foto: str(page.foto),
 			        ueberschrift: str(page.ueberschrift),
 			        bildtext: str(page.bildtext),
 			        lines: textLines(page.text),
 			        box: textLines(page.hastDuGewusst),
+			        kurz: textLines(page.kurz),
+			        kurzBox: textLines(page.kurzGewusst),
 			        blase
 			    };
 			}
@@ -4330,17 +4637,31 @@
 			        const raetsel = [];
 			        const quiz = Array.isArray(chapter.lesequiz) ? chapter.lesequiz : (Array.isArray(chapter.raetsel) ? chapter.raetsel : []);
 			        quiz.forEach((q, qi) => {
-			            const frage = textLines(q && q.frage).filter(Boolean);
-			            const antworten = (q && Array.isArray(q.antworten) ? q.antworten : []).map(str).filter(Boolean);
-			            if (!frage.length || antworten.length < 2) {
-			                TEXT_WARNINGS.push(`Kapitel ${nr} („${titel}“), Lesequiz-Frage ${qi + 1}: Es braucht eine Frage und mindestens 2 Antworten.`);
+			            const wo = `Kapitel ${nr} („${titel}“), Lesequiz-Frage ${qi + 1}`;
+			            if (!isPlainObject(q)) { TEXT_WARNINGS.push(`${wo}: Das ist keine gültige Frage { … }.`); return; }
+			            const art = own(QUIZ_ARTEN, str(q.art)) ? str(q.art) : 'auswahl';
+			            if (str(q.art) && art !== str(q.art)) TEXT_WARNINGS.push(`${wo}: Die Art „${str(q.art)}“ gibt es nicht.`);
+			            const frage = textLines(q.frage).filter(Boolean);
+			            const antworten = (Array.isArray(q.antworten) ? q.antworten : []).map(str).filter(Boolean);
+			            if (!frage.length || (art === 'stimmt' ? typeof q.stimmt !== 'boolean' : antworten.length < 2)) {
+			                TEXT_WARNINGS.push(`${wo}: Es braucht eine Frage und ${art === 'stimmt' ? 'stimmt: true oder false' : 'mindestens 2 Antworten'}.`);
 			                return;
 			            }
-			            raetsel.push({ frage, antworten });
+			            const seite = Number.isInteger(q.seite) ? q.seite : 0;
+			            if (seite < 1 || seite > seiten.length) TEXT_WARNINGS.push(`${wo}: Die Seite mit der Antwort fehlt (seite: 1 bis ${seiten.length}).`);
+			            raetsel.push({
+			                nr: qi, art, frage, antworten, stimmt: q.stimmt === true, satz: str(q.satz), nurGanz: q.nurGanz === true,
+			                seite: Math.max(1, Math.min(seite, seiten.length)) - 1
+			            });
 			        });
+			        const mitKurz = seiten.every(page => page.kurz.length || page.kurzBox.length);
+			        const bild = str(chapter.bild);
 			        TEXTS.push({
-			            id, titel, seiten, raetsel,
-			            bild: str(chapter.bild),
+			            id, titel, seiten, raetsel, bild,
+			            neu: chapter.neu === true,
+			            // kurzer Name fürs Tier-Quiz: der Bildname („Panda“), sonst der Titel ohne Artikel
+			            kurzname: /^[A-Za-zÄÖÜäöüß ]+$/.test(bild) ? bild : titel.replace(/^(Der|Die|Das) /, ''),
+			            kurzWords: mitKurz ? countWords(seiten.flatMap(page => page.kurz.concat(page.kurzBox))) : 0,
 			            land: str(chapter.land),
 			            nr: TEXTS.length + 1,
 			            words: countWords(seiten.flatMap(page => page.lines.concat(page.box)))
@@ -4419,7 +4740,7 @@
 			function missingSyllableWords() {
 			    const missing = new Set();
 			    const scan = line => { let m; const re = new RegExp(WORD_RE.source, 'g'); while ((m = re.exec(String(line)))) { const w = m[0]; if (!/^[0-9]/.test(w) && !w.includes('-') && !SYL_EXCEPTIONS.has(w.toLowerCase())) missing.add(w); } };
-			    TEXTS.forEach(t => { scan(t.titel); t.seiten.forEach(p => { [p.ueberschrift, p.bildtext, p.blase && p.blase.text].concat(p.lines, p.box).filter(Boolean).forEach(scan); }); t.raetsel.forEach(q => q.frage.concat(q.antworten).forEach(scan)); });
+			    TEXTS.forEach(t => { scan(t.titel); t.seiten.forEach(p => { [p.ueberschrift, p.bildtext, p.blase && p.blase.text].concat(p.lines, p.box, p.kurz, p.kurzBox).filter(Boolean).forEach(scan); }); t.raetsel.forEach(q => q.frage.concat(q.antworten, q.satz).forEach(scan)); });
 			    return [...missing].sort((a, b) => a.localeCompare(b, 'de'));
 			}
 			// Option „Einzelne Selbstlaute abtrennen“ aus: A-bend → Abend, Ei-er bleibt (ei ist kein einzelner Buchstabe)
@@ -4471,17 +4792,15 @@
 			            if (svg) return svg;
 			        } catch (e) {}
 			    }
-			    const key = String(bild || '').trim().toLowerCase();
-			    const planet = Object.keys(PLANET_SHAPES).find(name => name.toLowerCase() === key);
-			    if (planet) return planetPicture(planet);
-			    // Unbekannter Bildname (z. B. Tippfehler oder fehlende Bilder-Datei) → Rakete statt Text
+			    // Unbekannter Bildname (z. B. Tippfehler oder fehlende Bilder-Datei) → Pfote statt Text
 			    const text = String(bild || '').trim();
 			    const emoji = !text || /^[A-Za-zÄÖÜäöüß0-9\s-]+$/.test(text) ? '🐾' : text;
 			    return `<span class="pic-emoji">${escapeHTML(emoji)}</span>`;
 			}
 
 			// ---------- Kapitel-Liste im Menü ----------
-			// Gelesene Kapitel: { id: { gelesen, sterne, zuletzt } } – geprüft wie die Knackwörter
+			// Gelesene Kapitel: { id: { gelesen, sterne, pfoten, pfoteAm, zuletzt } } – geprüft wie die Knackwörter.
+			// Pfoten 🐾: für jedes Mal selbst lesen eine, höchstens eine am Tag. Ab drei Pfoten hat das Kapitel einen Goldrand.
 			function readTextProgress() {
 			    const raw = readJSON(KEYS.textProgress, {});
 			    const progress = {};
@@ -4489,15 +4808,35 @@
 			    Object.keys(raw).forEach(id => {
 			        const p = raw[id];
 			        if (!isPlainObject(p)) return;
-			        progress[id] = { gelesen: safeCount(p.gelesen), sterne: safeCount(p.sterne, 10), zuletzt: typeof p.zuletzt === 'string' ? p.zuletzt : '' };
+			        const gelesen = safeCount(p.gelesen);
+			        progress[id] = {
+			            gelesen,
+			            sterne: safeCount(p.sterne, QUIZ_COUNT),
+			            // Spielstände vor Version 3 kennen keine Pfoten: schon gelesene Kapitel starten mit einer
+			            pfoten: own(p, 'pfoten') ? safeCount(p.pfoten) : (gelesen > 0 ? 1 : 0),
+			            pfoteAm: typeof p.pfoteAm === 'string' ? p.pfoteAm : '',
+			            zuletzt: typeof p.zuletzt === 'string' ? p.zuletzt : ''
+			        };
 			    });
 			    return progress;
 			}
+			// Lesezeichen: Kapitel, Seite, Stufe und welche Seiten schon offen waren
 			function readBookmark() {
 			    const mark = readJSON(KEYS.bookmark, null);
-			    return isPlainObject(mark) && typeof mark.id === 'string' && Number.isInteger(mark.seite) && mark.seite >= 0 ? mark : null;
+			    if (!isPlainObject(mark) || typeof mark.id !== 'string' || !Number.isInteger(mark.seite) || mark.seite < 0) return null;
+			    const offen = Array.isArray(mark.offen)
+			        ? mark.offen.filter(n => Number.isInteger(n) && n >= 0)
+			        : Array.from({ length: mark.seite + 1 }, (_, i) => i);   // ältere Lesezeichen: alles bis hierher war offen
+			    return { id: mark.id, seite: mark.seite, stufe: own(STUFEN, mark.stufe) ? mark.stufe : 'ganz', offen };
+			}
+			function writeBookmark(seite) {
+			    writeJSON(KEYS.bookmark, { id: reader.text.id, seite, stufe: reader.stufe, offen: [...reader.offen] });
 			}
 			function starsText(count, max) { return '⭐'.repeat(count) + '☆'.repeat(Math.max(0, max - count)); }
+			function pawsHTML(count) {
+			    if (count > PAWS_GOLD) return `<span class="paws">🐾 × ${count}</span>`;
+			    return `<span class="paws">${'🐾'.repeat(count)}<span class="paw-off">${'🐾'.repeat(PAWS_GOLD - count)}</span></span>`;
+			}
 			function renderChapterList() {
 			    const list = $('chapter-list');
 			    if (!TEXTS.length) {
@@ -4511,19 +4850,58 @@
 			        const marked = mark && mark.id === t.id && mark.seite > 0 && mark.seite < t.seiten.length;
 			        let state = '';
 			        if (marked) state = `<span class="ch-state bookmark">📖 S. ${mark.seite + 1}</span>`;
-			        else if (done) state = `<span class="ch-state">${t.raetsel.length ? starsText(Math.min(done.sterne || 0, t.raetsel.length), t.raetsel.length) : '✓'}</span>`;
-			        return `<button class="chapter${done ? ' done' : ''}" onclick="openChapter(${index})">
+			        else if (done) state = `<span class="ch-state">${pawsHTML(done.pfoten)}${t.raetsel.length ? starsText(done.sterne, QUIZ_COUNT) : ''}</span>`;
+			        const gold = done && done.pfoten >= PAWS_GOLD;
+			        const neu = t.neu && !done ? '<span class="neu-tag">Neu</span>' : '';
+			        return `<button class="chapter${done ? ' done' : ''}${gold ? ' gold' : ''}" onclick="openChapter(${index})">
 			            <span class="ch-pic">${pictureHTML(t.bild, true)}</span>
-			            <span class="ch-main"><span class="ch-nr">Kapitel ${t.nr}${t.land ? " · " + escapeHTML(t.land) : ""}</span><span class="ch-title">${escapeHTML(t.titel)}</span></span>
+			            <span class="ch-main"><span class="ch-nr">Kapitel ${t.nr}${t.land ? ' · ' + escapeHTML(t.land) : ''}${neu}</span><span class="ch-title">${escapeHTML(t.titel)}</span></span>
 			            ${state}
 			        </button>`;
 			    }).join('');
 			}
+			// Tier-Quiz im Menü: alle Tiere gemischt oder nur eines
+			function renderQuizStart() {
+			    const spielbar = TEXTS.filter(t => t.raetsel.length);
+			    $('quiz-start-btn').disabled = !spielbar.length;
+			    $('quiz-start-hint').textContent = spielbar.length
+			        ? `${TIER_QUIZ_COUNT} Fragen aus ${spielbar.length} Kapiteln – ohne Zeitdruck`
+			        : 'Keine Quizfragen gefunden.';
+			    $('animal-grid').innerHTML = TEXTS.map((t, index) => t.raetsel.length ? `
+			        <button class="animal-btn" onclick="startTierQuiz(${index})" aria-label="Quiz nur über ${escapeHTML(t.titel)}">
+			            <span class="ch-pic">${pictureHTML(t.bild, true)}</span><span class="an">${escapeHTML(t.kurzname)}</span>
+			        </button>` : '').join('');
+			}
 
 			// ---------- Lesen ----------
-			const reader = { active: false, text: null, page: 0, phase: 'read', q: 0, tries: 0, fuel: 0, firstTry: 0, busy: false, timers: [] };
+			// Ablauf eines Kapitels (reader.phase):
+			//   intro  = Stufe wählen („Kurz“ oder „Ganz“)      words = schwere Wörter vorher lesen
+			//   read   = Seiten lesen                            quiz  = Lesequiz (auch das Tier-Quiz)
+			//   lookup = nach einem Fehlversuch im Text nachschauen
+			//   knack  = angetippte Wörter noch einmal lesen     danach Belohnung
+			const reader = {
+			    active: false, phase: 'read', text: null, stufe: 'ganz', page: 0, offen: new Set(), sperre: 0,
+			    items: [], i: 0, tries: 0, first: 0, order: 0, busy: false, tier: false, only: null,
+			    getippt: [], knack: [], k: 0, timers: []
+			};
+			const PHASE_SECTION = { read: 'text-reading', lookup: 'text-reading', quiz: 'text-quiz', intro: 'text-panel', words: 'text-panel', knack: 'text-panel' };
+			// Querformat auf dem iPad: Bild links, Text rechts (gleiche Bedingung wie im CSS)
+			const WIDE_LAYOUT = window.matchMedia ? window.matchMedia('(orientation: landscape) and (min-width: 860px) and (min-height: 501px)') : { matches: false };
+
 			function clearReaderTimers() { reader.timers.forEach(clearTimeout); reader.timers = []; }
 			function readerLater(fn, ms) { reader.timers.push(setTimeout(fn, ms)); }
+			function textSizeClass() { return 'size-' + options.textSize; }
+			function lastStufe() {
+			    const stufe = readJSON(KEYS.stufe, 'ganz');
+			    return own(STUFEN, stufe) ? stufe : 'ganz';
+			}
+			// Was auf einer Seite steht – je nach Stufe
+			function pageView(page, stufe) {
+			    const kurz = stufe === 'kurz' && (page.kurz.length || page.kurzBox.length);
+			    return kurz
+			        ? { lines: page.kurz, box: page.kurzBox, bildtext: '' }
+			        : { lines: page.lines, box: page.box, bildtext: page.bildtext };
+			}
 
 			function openChapter(index) {
 			    const text = TEXTS[index];
@@ -4532,42 +4910,145 @@
 			    const mark = readBookmark();
 			    if (mark && mark.id === text.id && mark.seite > 0 && mark.seite < text.seiten.length) {
 			        showConfirm(`Weiterlesen auf Seite ${mark.seite + 1}?`, 'Von vorn', 'Weiterlesen',
-			            () => startReading(text, 0), () => startReading(text, mark.seite), { neutral: true });
+			            () => showIntro(text),
+			            () => { enterReader(text, mark.stufe, mark.offen); reader.page = mark.seite; showPage(); },
+			            { neutral: true });
 			        return;
 			    }
-			    startReading(text, 0);
+			    showIntro(text);
 			}
-			function startReading(text, page) {
+			function enterReader(text, stufe, offen) {
 			    clearJourneyTimers();
 			    clearReaderTimers();
 			    cancelSpeech();
-			    Object.assign(reader, { active: true, text, page, phase: 'read', q: 0, tries: 0, fuel: 0, firstTry: 0, busy: false });
+			    Object.assign(reader, {
+			        active: true, text, stufe, page: 0, offen: new Set(offen), sperre: 0,
+			        items: [], i: 0, tries: 0, first: 0, order: 0, busy: false, tier: false, only: null, getippt: [], knack: [], k: 0
+			    });
 			    requestPersistentStorage();
 			    initAudio();
 			    preloadVoice();
-			    $('text-chapter').textContent = `Kapitel ${text.nr} · ${text.titel}`;
+			    $('text-chapter').textContent = text ? `Kapitel ${text.nr} · ${text.titel}` : '';
 			    showScreen('screen-text');
 			    keepScreenOn();
+			}
+			function showPhase(phase) {
+			    reader.phase = phase;
+			    const section = PHASE_SECTION[phase];
+			    ['text-panel', 'text-reading', 'text-quiz'].forEach(id => $(id).classList.toggle('hidden', id !== section));
+			    $('screen-text').classList.toggle('reading', section === 'text-reading');
+			    $('tap-hint').textContent = '';
+			    $('text-page-count').textContent = '';
+			    renderDots();
+			    $(section).scrollTop = 0;
+			    $('screen-text').scrollTop = 0;
+			}
+			function renderDots() {
+			    const box = $('page-dots');
+			    const phase = reader.phase;
+			    box.classList.toggle('hidden', phase === 'intro' || phase === 'words');
+			    if (reader.tier) {
+			        box.innerHTML = reader.items.map((_, i) => `<span class="${i === reader.i ? 'on' : (i < reader.i ? 'seen' : '')}"></span>`).join('');
+			        return;
+			    }
+			    const t = reader.text;
+			    if (!t) { box.innerHTML = ''; return; }
+			    const reading = phase === 'read';
+			    const dots = t.seiten.map((_, i) => `<span class="${reading && i === reader.page ? 'on' : (!reading || i < reader.page ? 'seen' : '')}"></span>`);
+			    if (t.raetsel.length) dots.push(`<span class="quiz${phase === 'quiz' || phase === 'lookup' ? ' on' : ''}">🧩</span>`);
+			    box.innerHTML = dots.join('');
+			}
+
+			// 1. Stufe wählen: „Kurz“ oder „Ganz“. Vorgeschlagen wird, was zuletzt gewählt wurde.
+			function showIntro(text) {
+			    const zuletzt = lastStufe();
+			    enterReader(text, zuletzt, []);
+			    if (!text.kurzWords) { chooseStufe('ganz'); return; }     // Kapitel ohne Kurztext
+			    const progress = readTextProgress();
+			    const done = own(progress, text.id) ? progress[text.id] : null;
+			    const knopf = (stufe, icon, info) => `
+			        <button class="stufe-btn${stufe === zuletzt ? ' zuletzt' : ''}" onclick="chooseStufe('${stufe}')">
+			            <span class="su-icon">${icon}</span>
+			            <span class="su-main"><strong>${STUFEN[stufe]}</strong><small>${info}</small></span>
+			            <span class="su-arrow">▶</span>
+			        </button>`;
+			    $('text-panel').innerHTML = `
+			        <div class="intro-pic pic-frame">${pictureHTML(text.bild)}</div>
+			        ${done ? `<p class="intro-state">${pawsHTML(done.pfoten)} ${text.raetsel.length ? starsText(done.sterne, QUIZ_COUNT) : ''}</p>` : ''}
+			        <p class="section-label">Wie viel möchtest du lesen?</p>
+			        ${knopf('kurz', '📗', `Kurze Sätze · ${text.kurzWords} Wörter`)}
+			        ${knopf('ganz', '📘', `Alle Einzelheiten · ${text.words} Wörter`)}`;
+			    showPhase('intro');
+			}
+			function chooseStufe(stufe) {
+			    if (!reader.active || modalOpen || !own(STUFEN, stufe)) return;
+			    reader.stufe = stufe;
+			    writeJSON(KEYS.stufe, stufe);
+			    showWords();
+			}
+
+			// 2. Schwere Wörter: 5–6 lange Wörter aus dem Kapitel, zuerst die gemerkten Knackwörter
+			function hardWords(text, stufe) {
+			    const found = new Map();
+			    text.seiten.forEach(page => {
+			        const view = pageView(page, stufe);
+			        const all = view.lines.concat(view.box).filter(Boolean).join(' ');
+			        const re = new RegExp(WORD_RE.source, 'g');
+			        let match;
+			        while ((match = re.exec(all))) {
+			            const w = match[0];
+			            if (/^[0-9]/.test(w) || w.length < 5) continue;
+			            // Am Satzanfang ist jedes Wort großgeschrieben – solche Formen nur nehmen, wenn sie auch mitten im Satz stehen
+			            const davor = all.slice(0, match.index).trimEnd().slice(-1);
+			            if (davor === '' || /[.!?:…„]/.test(davor)) continue;
+			            const key = w.toLowerCase();
+			            if (!found.has(key)) found.set(key, { key, w, silben: textSyllables(w).length });
+			        }
+			    });
+			    const store = readLeseKnack();
+			    const merker = x => (own(store, x.key) ? 1 : 0);
+			    const schwer = x => x.silben * 3 + x.w.length;
+			    const liste = [...found.values()].sort((a, b) => merker(b) - merker(a) || schwer(b) - schwer(a));
+			    const wahl = [];
+			    for (const x of liste) {
+			        if (wahl.length >= HARD_WORDS) break;
+			        if (wahl.some(y => y.key.slice(0, 5) === x.key.slice(0, 5))) continue;   // nicht Schneeaffe und Schneeaffen
+			        wahl.push(x);
+			    }
+			    return wahl.sort((a, b) => a.w.length - b.w.length).map(x => x.w);
+			}
+			function showWords() {
+			    const words = hardWords(reader.text, reader.stufe);
+			    if (!words.length) { beginReading(); return; }
+			    $('text-panel').innerHTML = `
+			        <h2 class="intro-title">💪 Schwere Wörter</h2>
+			        <p class="words-lead">Diese Wörter kommen gleich vor. Lies sie laut vor!</p>
+			        <div class="word-chips">${words.map(w => `<button class="word-chip" data-w="${escapeHTML(w)}" onclick="hearWord(this)">${wordHTML(w, false)}</button>`).join('')}</div>
+			        ${canHear() ? '<p class="tap-hint">👆 Antippen – dann hörst du das Wort.</p>' : ''}
+			        <div class="text-nav"><button class="main-btn" onclick="beginReading()">📖 Jetzt lesen</button></div>`;
+			    showPhase('words');
+			}
+			function canHear() { return options.sound && canSpeak(); }
+			function hearWord(el) {
+			    if (!el || modalOpen) return;
+			    el.classList.add('gehoert');
+			    if (!options.sound) { toast('🔇 Die Töne sind aus'); return; }
+			    if (canSpeak()) speakWord(el.dataset.w, () => {});
+			}
+			function beginReading() {
+			    if (!reader.active || modalOpen) return;
+			    cancelSpeech();
+			    reader.page = 0;
 			    showPage();
 			}
-			function textSizeClass() { return 'size-' + options.textSize; }
-			function renderDots() {
-			    const t = reader.text;
-			    const inQuiz = reader.phase === 'quiz';
-			    const dots = t.seiten.map((_, i) => {
-			        const cls = !inQuiz && i === reader.page ? 'on' : (inQuiz || i < reader.page ? 'seen' : '');
-			        return `<span class="${cls}"></span>`;
-			    });
-			    if (t.raetsel.length) dots.push(`<span class="quiz${inQuiz ? ' on' : ''}">🧩</span>`);
-			    $('page-dots').innerHTML = dots.join('');
-			}
+
+			// 3. Lesen. Eine Seite im Stil der Erstlese-Sachbücher: Überschrift, Bild mit Bildtext, Text in
+			//    Sinnschritten, „Hast du gewusst …?“-Kasten und eine Sprechblase von Ben, Lina oder Kiko
+			const CAPTION_COLORS = ['#1f8a5b', '#d35400', '#2471a3', '#b5462f'];
 			function tapHint() {
 			    if (!options.tapRead || !canSpeak()) return '';
 			    return options.sound ? '👆 Ein Wort antippen – dann wird es vorgelesen.' : '👆 Zum Vorlesen eines Wortes die Töne einschalten.';
 			}
-			// Eine Seite im Stil der Erstlese-Sachbücher: Überschrift, Bild mit Bildtext, Text in Sinnschritten,
-			// „Hast du gewusst …?“-Kasten und eine Sprechblase von Ben, Lina oder Mira
-			const CAPTION_COLORS = ['#1f8a5b', '#d35400', '#2471a3', '#b5462f'];
 			function linesHTML(lines, plain) {
 			    return lines.map(line => line === ''
 			        ? '<div class="para-gap"></div>'
@@ -4580,35 +5061,104 @@
 			        <div class="avatar" style="border-color: ${f.farbe}"><span>${f.emoji}</span><small>${escapeHTML(f.name)}</small></div>
 			    </div>`;
 			}
-			function showPage() {
+			// Echtes Foto aus daten/fotos.js. Ist es (noch) nicht da, verschwindet der Rahmen.
+			function photo(key) { return own(FOTOS, key) && isPlainObject(FOTOS[key]) && str(FOTOS[key].datei) ? FOTOS[key] : null; }
+			function photoHTML(key) {
+			    const f = photo(key);
+			    return f ? `<img src="${escapeHTML(f.datei)}" alt="Foto: ${escapeHTML(str(f.tier))}" decoding="async" onerror="photoMissing(this)">` : '';
+			}
+			function photoMissing(img) {
+			    const box = img.closest('.foto, .stamp-foto');
+			    if (box && box.classList.contains('foto')) { box.remove(); if (reader.active) fitPage(); }
+			    else img.remove();
+			}
+			function showPage(lookup = false) {
 			    const t = reader.text;
-			    const page = t.seiten[reader.page];
-			    reader.phase = 'read';
-			    $('text-reading').classList.remove('hidden');
-			    $('text-quiz').classList.add('hidden');
-			    $('text-page-count').textContent = `Seite ${reader.page + 1} von ${t.seiten.length}`;
-			    const color = CAPTION_COLORS[reader.page % CAPTION_COLORS.length];
+			    const index = lookup ? reader.items[reader.i].q.seite : reader.page;
+			    const page = t.seiten[index];
+			    const view = pageView(page, reader.stufe);
+			    showPhase(lookup ? 'lookup' : 'read');
+			    $('text-page-count').textContent = `Seite ${index + 1} von ${t.seiten.length}`;
+			    $('look-hint').classList.toggle('hidden', !lookup);
+			    const color = CAPTION_COLORS[index % CAPTION_COLORS.length];
 			    const title = $('page-title');
 			    title.innerHTML = page.ueberschrift ? renderLine(page.ueberschrift, true, true) : '';
 			    title.classList.toggle('hidden', !page.ueberschrift);
-			    $('text-pic').innerHTML = `<div class="pic-frame">${pictureHTML(page.bild || t.bild)}</div>` +
-			        (page.bildtext ? `<p class="pic-caption" style="border-color: ${color}; color: ${color}">${renderLine(page.bildtext, true, true)}</p>` : '');
-			    $('text-pic').classList.toggle('with-caption', !!page.bildtext);
+			    const drawing = `<div class="pic-frame">${pictureHTML(page.bild || t.bild)}</div>`;
+			    $('text-pic').innerHTML = (photo(page.foto)
+			        ? `<div class="pic-pair">${drawing}<div class="pic-frame foto">${photoHTML(page.foto)}<span class="foto-tag">📷 echtes Foto</span></div></div>`
+			        : drawing) +
+			        (view.bildtext ? `<p class="pic-caption" style="border-color: ${color}; color: ${color}">${renderLine(view.bildtext, true, true)}</p>` : '');
+			    $('text-pic').classList.toggle('with-caption', !!view.bildtext);
 			    const body = $('text-body');
 			    body.className = 'text-body ' + textSizeClass();
-			    body.innerHTML = linesHTML(page.lines, false) +
-			        (page.box.length ? `<div class="fact-box"><span class="fact-tab">Hast du gewusst …</span>${linesHTML(page.box, false)}</div>` : '') +
-			        (page.blase ? bubbleHTML(page.blase) : '');
-			    $('btn-page-back').classList.toggle('invisible', reader.page === 0);
-			    const last = reader.page === t.seiten.length - 1;
-			    $('btn-page-next').textContent = last ? (t.raetsel.length ? '🧩 Zum Lesequiz' : '✓ Fertig gelesen') : 'Weiter ▶';
-			    $('tap-hint').textContent = tapHint();
-			    renderDots();
-			    $('screen-text').scrollTop = 0;
-			    writeJSON(KEYS.bookmark, { id: t.id, seite: reader.page });
+			    body.innerHTML = linesHTML(view.lines, false) +
+			        (view.box.length ? `<div class="fact-box"><span class="fact-tab">Hast du gewusst …</span>${linesHTML(view.box, false)}</div>` : '');
+			    $('text-bubble').innerHTML = page.blase ? bubbleHTML(page.blase) : '';
+			    $('tap-hint').textContent = index === 0 && !lookup ? tapHint() : '';
+			    $('read-area').scrollTop = 0;
+			    $('read-text').scrollTop = 0;
+			    fitPage();
+			    if (!lookup) {
+			        reader.offen.add(index);
+			        reader.sperre = Date.now() + 700;      // schützt vor Doppeltippen: sonst wäre eine Seite übersprungen
+			        writeBookmark(index);
+			    }
+			}
+			// Alles soll ohne Scrollen passen: erst wird das Bild kleiner, dann die Schrift ein wenig.
+			// Reicht das nicht (große Schrift, kleines Gerät), blättert der grüne Knopf innerhalb der Seite.
+			function scrollBox() { return WIDE_LAYOUT.matches ? $('read-text') : $('read-area'); }
+			function fitPage() {
+			    const area = $('read-area');
+			    if (PHASE_SECTION[reader.phase] !== 'text-reading' || $('screen-text').classList.contains('hidden')) return;
+			    const box = scrollBox();
+			    const tooLong = () => box.scrollHeight > box.clientHeight + 1;
+			    const set = (name, value) => area.style.setProperty(name, value.toFixed(3));
+			    set('--pic', 1);
+			    set('--fs', 1);
+			    area.classList.remove('eng');
+			    if (WIDE_LAYOUT.matches) {
+			        const side = $('read-side');
+			        for (let p = 1; p > 0.5 && side.scrollHeight > side.clientHeight + 1; p -= 0.05) set('--pic', p);
+			    } else {
+			        const smallest = window.innerWidth < 600 ? 0.6 : 0.46;
+			        for (let p = 0.95; p >= smallest && tooLong(); p -= 0.05) set('--pic', p);
+			    }
+			    const smallestFont = window.innerWidth < 600 ? 0.9 : 0.8;
+			    for (let f = 0.97; f >= smallestFont && tooLong(); f -= 0.03) set('--fs', f);
+			    if (tooLong()) area.classList.add('eng');
+			    updateNextButton();
+			}
+			function moreBelow() {
+			    const box = scrollBox();
+			    return box.scrollHeight - box.clientHeight - box.scrollTop > 10;
+			}
+			function updateNextButton() {
+			    if (PHASE_SECTION[reader.phase] !== 'text-reading') return;
+			    const lookup = reader.phase === 'lookup';
+			    const more = moreBelow();
+			    const next = $('btn-page-next');
+			    const back = $('btn-page-back');
+			    const last = reader.page === reader.text.seiten.length - 1;
+			    next.classList.toggle('nav-more', more && !lookup);
+			    next.textContent = lookup ? '◀ Zurück zur Frage'
+			        : more ? '▼ Weiterlesen'
+			        : !last ? 'Weiter ▶'
+			        : reader.text.raetsel.length ? '🧩 Zum Lesequiz' : '✓ Fertig gelesen';
+			    back.textContent = lookup ? '▼' : '◀';
+			    back.setAttribute('aria-label', lookup ? 'Weiter nach unten' : 'Seite zurück');
+			    back.classList.toggle('invisible', lookup ? !more : reader.page === 0);
+			}
+			function scrollPage() {
+			    const box = scrollBox();
+			    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			    box.scrollBy({ top: Math.max(80, box.clientHeight * 0.75), behavior: still ? 'auto' : 'smooth' });
 			}
 			function nextPage() {
-			    if (!reader.active || reader.phase !== 'read' || modalOpen) return;
+			    if (!reader.active || modalOpen) return;
+			    if (reader.phase === 'lookup') { backToQuestion(); return; }
+			    if (reader.phase !== 'read' || Date.now() < reader.sperre) return;
+			    if (moreBelow()) { scrollPage(); return; }
 			    cancelSpeech();
 			    if (reader.page < reader.text.seiten.length - 1) {
 			        reader.page++;
@@ -4616,22 +5166,26 @@
 			    } else if (reader.text.raetsel.length) {
 			        startQuiz();
 			    } else {
-			        finishText();
+			        startKnack();
 			    }
 			}
 			function prevPage() {
-			    if (!reader.active || reader.phase !== 'read' || modalOpen || reader.page === 0) return;
+			    if (!reader.active || modalOpen) return;
+			    if (reader.phase === 'lookup') { scrollPage(); return; }
+			    if (reader.phase !== 'read' || reader.page === 0) return;
 			    cancelSpeech();
 			    reader.page--;
 			    showPage();
 			}
-			// Wort antippen = vorlesen (im Text, in Überschrift, Bildtext, Sprechblase und Quizfrage)
+			// Wort antippen = vorlesen (im Text, in Überschrift, Bildtext, Sprechblase und Quizfrage).
+			// Beim Lesen merkt sich die App das Wort als Lese-Knackwort.
 			function onTextTap(event) {
 			    const el = event.target.closest('.tw');
-			    if (!el || !reader.active || modalOpen) return;
+			    if (!el || !reader.active || modalOpen || !options.tapRead) return;
 			    el.classList.add('tapped');
 			    setTimeout(() => el.classList.remove('tapped'), 900);
-			    if (!options.tapRead || !canSpeak()) return;
+			    if (PHASE_SECTION[reader.phase] === 'text-reading') rememberWord(el.dataset.w);
+			    if (!canSpeak()) return;
 			    if (!options.sound) { toast('🔇 Die Töne sind aus'); return; }
 			    speakWord(el.dataset.w, () => {});
 			}
@@ -4639,9 +5193,14 @@
 			    if (!reader.active) { goToMenu(); return; }
 			    if (modalOpen) return;
 			    cancelSpeech();
-			    const quiz = reader.phase === 'quiz';
+			    const phase = reader.phase;
+			    if (phase === 'intro' || phase === 'words') { stopReading(); goToMenu(); return; }
+			    if (phase === 'knack') { finishText(); return; }            // Lesen und Quiz sind geschafft
+			    const quiz = phase !== 'read';
 			    showConfirm(
-			        quiz ? 'Lesequiz abbrechen und zurück zum Menü?' : `Lesen beenden? Das Lesezeichen merkt sich Seite ${reader.page + 1}.`,
+			        reader.tier ? 'Tier-Quiz abbrechen und zurück zum Menü?'
+			            : quiz ? 'Lesequiz abbrechen und zurück zum Menü?'
+			            : `Lesen beenden? Das Lesezeichen merkt sich Seite ${reader.page + 1}.`,
 			        'Ja, zum Menü', quiz ? 'Weiterrätseln' : 'Weiterlesen',
 			        () => { stopReading(); goToMenu(); }
 			    );
@@ -4653,70 +5212,327 @@
 			    cancelSpeech();
 			}
 
-			// ---------- Lesequiz ----------
+			// ---------- Lese-Knackwörter ----------
+			// Beim Lesen angetippte Wörter: { wort: { w, k: [Kapitel], t: wie oft angetippt, s: richtig in Folge, z: zuletzt } }
+			// Nach drei richtigen Malen hintereinander verschwindet das Wort aus der Liste.
+			function readLeseKnack() {
+			    const raw = readJSON(KEYS.leseKnack, {});
+			    const store = {};
+			    if (!isPlainObject(raw)) return store;
+			    Object.keys(raw).forEach(key => {
+			        const e = raw[key];
+			        if (!isPlainObject(e) || typeof e.w !== 'string' || e.w.toLowerCase() !== key || e.w.length > 40) return;
+			        store[key] = {
+			            w: e.w,
+			            k: Array.isArray(e.k) ? e.k.filter(id => typeof id === 'string').slice(0, 20) : [],
+			            t: safeCount(e.t), s: safeCount(e.s, MASTER_STREAK), z: typeof e.z === 'string' ? e.z : ''
+			        };
+			    });
+			    return store;
+			}
+			function rememberWord(word) {
+			    const w = String(word || '');
+			    if (w.length < 3 || /^[0-9]/.test(w)) return;
+			    const key = w.toLowerCase();
+			    const store = readLeseKnack();
+			    const old = own(store, key) ? store[key] : { w, k: [], t: 0 };
+			    const id = reader.text.id;
+			    store[key] = { w: old.w, k: old.k.includes(id) ? old.k : old.k.concat(id), t: old.t + 1, s: 0, z: new Date().toISOString() };
+			    // Liste kurz halten: die ältesten Wörter fallen heraus
+			    Object.keys(store).sort((a, b) => (store[a].z < store[b].z ? 1 : -1)).slice(LESE_KNACK_MAX).forEach(k => { delete store[k]; });
+			    writeJSON(KEYS.leseKnack, store);
+			    if (!reader.getippt.includes(key)) reader.getippt.push(key);
+			}
+			// 5. Bis zu drei Wörter noch einmal: zuerst die gerade angetippten, dann ältere
+			function startKnack() {
+			    const store = readLeseKnack();
+			    const id = reader.text.id;
+			    const oft = (a, b) => store[b].t - store[a].t || store[b].w.length - store[a].w.length;
+			    const neu = reader.getippt.filter(key => own(store, key)).sort(oft);
+			    const alt = Object.keys(store).filter(key => !neu.includes(key))
+			        .sort((a, b) => (store[b].k.includes(id) ? 1 : 0) - (store[a].k.includes(id) ? 1 : 0) || (store[a].z < store[b].z ? -1 : 1));
+			    reader.knack = neu.concat(alt).slice(0, KNACK_COUNT).map(key => store[key].w);
+			    reader.k = 0;
+			    if (!reader.knack.length) { finishText(); return; }
+			    showKnack();
+			}
+			function showKnack() {
+			    const word = reader.knack[reader.k];
+			    reader.busy = false;
+			    $('text-panel').innerHTML = `
+			        <h2 class="intro-title">🧠 Deine Knackwörter</h2>
+			        <p class="words-lead">Lies das Wort laut vor!</p>
+			        <div class="knack-card">
+			            <p class="knack-count2">Wort ${reader.k + 1} von ${reader.knack.length}</p>
+			            <div class="knack-word" data-w="${escapeHTML(word)}">${wordHTML(word, false)}</div>
+			        </div>
+			        ${canHear() ? '<button class="main-btn btn-hear" id="knack-hear" onclick="hearWord(document.querySelector(\'.knack-word\'))">🔊 Anhören</button>' : ''}
+			        <div class="knack-buttons">
+			            <button class="main-btn btn-no" id="knack-no" onclick="answerKnack(false)">😕 Noch schwer</button>
+			            <button class="main-btn btn-yes" id="knack-yes" onclick="answerKnack(true)">😀 Kann ich!</button>
+			        </div>`;
+			    showPhase('knack');
+			}
+			function answerKnack(ok) {
+			    if (!reader.active || reader.phase !== 'knack' || reader.busy || modalOpen) return;
+			    reader.busy = true;
+			    cancelSpeech();
+			    const word = reader.knack[reader.k];
+			    const key = word.toLowerCase();
+			    const store = readLeseKnack();
+			    if (own(store, key)) {
+			        store[key].s = ok ? store[key].s + 1 : 0;
+			        store[key].z = new Date().toISOString();
+			        if (store[key].s >= MASTER_STREAK) {
+			            delete store[key];
+			            toast(`🌟 „${word}“ ist geknackt!`);
+			        }
+			        writeJSON(KEYS.leseKnack, store);
+			    }
+			    if (ok) playDing();
+			    readerLater(() => {
+			        reader.k++;
+			        if (reader.k < reader.knack.length) showKnack();
+			        else finishText();
+			    }, ok ? 500 : 150);
+			}
+
+			// ---------- Quizfragen auswählen ----------
+			// Gestellte Fragen: { lesen: ["wolf:0", …], quiz: [ … ] }. Eine Frage kommt erst wieder dran,
+			// wenn alle anderen dran waren (im Lesequiz je Kapitel, im Tier-Quiz über alle Kapitel).
+			function readFragen() {
+			    const raw = readJSON(KEYS.fragen, {});
+			    const liste = name => new Set((isPlainObject(raw) && Array.isArray(raw[name]) ? raw[name] : []).filter(k => typeof k === 'string').slice(0, 2000));
+			    return { lesen: liste('lesen'), quiz: liste('quiz') };
+			}
+			function questionItems(text, stufe) {
+			    return text.raetsel.filter(q => stufe !== 'kurz' || !q.nurGanz).map(q => ({ t: text, q, key: text.id + ':' + q.nr }));
+			}
+			// Frage als gestellt merken; sind dann alle aus dem Vorrat dran gewesen, beginnt es von vorn
+			function markAsked(name, item, pool) {
+			    const fragen = readFragen();
+			    fragen[name].add(item.key);
+			    if (pool.every(x => fragen[name].has(x.key))) pool.forEach(x => { if (x !== item) fragen[name].delete(x.key); });
+			    writeJSON(KEYS.fragen, { lesen: [...fragen.lesen], quiz: [...fragen.quiz] });
+			}
+			// Wählt Fragen in mehreren Durchgängen: [Liste, wie viele der gleichen Sorte höchstens]
+			function pickItems(durchgaenge, count, sorte) {
+			    const wahl = [];
+			    const zahl = new Map();
+			    durchgaenge.forEach(([liste, max]) => shuffleArray(liste.slice()).forEach(x => {
+			        if (wahl.length >= count || wahl.includes(x) || (zahl.get(sorte(x)) || 0) >= max) return;
+			        wahl.push(x);
+			        zahl.set(sorte(x), (zahl.get(sorte(x)) || 0) + 1);
+			    }));
+			    return wahl;
+			}
+			// Vier Fragen zum Kapitel: zuerst noch nicht gestellte, möglichst vier verschiedene Arten
+			function lesequizItems(text, stufe) {
+			    const pool = questionItems(text, stufe);
+			    const gestellt = readFragen().lesen;
+			    const frisch = pool.filter(x => !gestellt.has(x.key));
+			    const alt = pool.filter(x => gestellt.has(x.key));
+			    return shuffleArray(pickItems([[frisch, 1], [frisch, Infinity], [alt, 1], [alt, Infinity]], QUIZ_COUNT, x => x.q.art));
+			}
+			// Zehn Fragen: zuerst aus gelesenen Kapiteln, dann über neue Tiere, höchstens zwei je Tier,
+			// solange es genug gibt. Schon gestellte Fragen kommen erst ganz zum Schluss.
+			function tierQuizItems(only) {
+			    const pool = (only ? [only] : TEXTS).flatMap(t => questionItems(t, 'ganz'));
+			    const gestellt = readFragen().quiz;
+			    const progress = readTextProgress();
+			    const frisch = pool.filter(x => !gestellt.has(x.key));
+			    const alt = pool.filter(x => gestellt.has(x.key));
+			    const gelesen = x => own(progress, x.t.id);
+			    return pickItems([
+			        [frisch.filter(gelesen), 2], [frisch.filter(x => !gelesen(x)), 2], [frisch, Infinity], [alt, 2], [alt, Infinity]
+			    ], TIER_QUIZ_COUNT, x => x.t.id);
+			}
+
+			// ---------- 4. Lesequiz (vier Fragen, mit Nachschauen) und Tier-Quiz ----------
+			const HOST_LINES = ['Alles gelesen? Dann ab zum Lesequiz!', 'Weiter geht es!', 'Das ist knifflig!', 'Und noch eine Frage!'];
 			function startQuiz() {
-			    reader.phase = 'quiz';
-			    reader.q = 0;
-			    reader.fuel = 0;
-			    reader.firstTry = 0;
-			    writeJSON(KEYS.bookmark, { id: reader.text.id, seite: reader.text.seiten.length - 1 });
-			    $('text-reading').classList.add('hidden');
-			    $('text-quiz').classList.remove('hidden');
-			    $('text-page-count').textContent = '🧩 Lesequiz';
-			    $('quiz-host').innerHTML =
-			        `<div class="bubble">${renderLine('Alles gelesen? Dann ab zum Lesequiz!', true, true)}</div>` +
-			        ['ben', 'lina'].map(k => `<div class="avatar" style="border-color: ${FIGUREN[k].farbe}"><span>${FIGUREN[k].emoji}</span><small>${FIGUREN[k].name}</small></div>`).join('');
+			    reader.items = lesequizItems(reader.text, reader.stufe);
+			    if (!reader.items.length) { startKnack(); return; }
+			    Object.assign(reader, { tier: false, i: 0, first: 0 });
+			    writeBookmark(reader.text.seiten.length - 1);
+			    showPhase('quiz');
 			    showQuestion();
 			}
+			function startTierQuiz(index) {
+			    if (modalOpen) return;
+			    const only = Number.isInteger(index) ? TEXTS[index] : null;
+			    const items = tierQuizItems(only);
+			    if (!items.length) return;
+			    enterReader(null, 'ganz', []);
+			    Object.assign(reader, { tier: true, only, items });
+			    $('text-chapter').textContent = only ? `🦉 Tier-Quiz · ${only.titel}` : '🦉 Tier-Quiz';
+			    showPhase('quiz');
+			    showQuestion();
+			}
+			function quizLabel() {
+			    if (reader.tier) return `✓ ${reader.first}`;
+			    return starsText(reader.first, reader.items.length);
+			}
 			function showQuestion() {
-			    const t = reader.text;
-			    const q = t.raetsel[reader.q];
-			    reader.tries = 0;
-			    reader.busy = false;
+			    const { t, q } = reader.items[reader.i];
+			    Object.assign(reader, { tries: 0, order: 0, busy: false });
+			    markAsked(reader.tier ? 'quiz' : 'lesen', reader.items[reader.i],
+			        reader.tier ? TEXTS.flatMap(x => questionItems(x, 'ganz')) : questionItems(t, reader.stufe));
 			    renderDots();
-			    $('quiz-num').textContent = reader.q + 1;
-			    $('quiz-title').textContent = `Frage ${reader.q + 1} von ${t.raetsel.length}`;
-			    $('quiz-fuel').textContent = reader.fuel ? `🔥 +${reader.fuel}` : '';
+			    $('text-page-count').textContent = `Frage ${reader.i + 1} von ${reader.items.length}`;
+			    $('quiz-card-name').textContent = reader.tier ? 'Kikos Tier-Quiz' : 'Bens und Linas Lesequiz';
+			    // Lesequiz: Ben und Lina fragen. Tier-Quiz: Bild des Tieres – außer bei „Wer bin ich?“
+			    const geheim = q.art === 'wer';
+			    $('quiz-host').classList.toggle('hidden', reader.tier);
+			    $('quiz-animal').classList.toggle('hidden', !reader.tier);
+			    if (reader.tier) {
+			        $('quiz-animal').innerHTML = `<span class="ch-pic">${geheim ? '❓' : pictureHTML(t.bild, true)}</span><span>${geheim ? 'Welches Tier ist das?' : escapeHTML(t.titel)}</span>`;
+			    } else {
+			        $('quiz-host').innerHTML = `<div class="bubble">${renderLine(HOST_LINES[reader.i % HOST_LINES.length], true, true)}</div>` +
+			            ['ben', 'lina'].map(k => `<div class="avatar" style="border-color: ${FIGUREN[k].farbe}"><span>${FIGUREN[k].emoji}</span><small>${FIGUREN[k].name}</small></div>`).join('');
+			    }
+			    $('quiz-num').textContent = reader.i + 1;
+			    $('quiz-stars').textContent = quizLabel();
+			    $('quiz-kind').textContent = QUIZ_ARTEN[q.art];
+			    $('quiz-kind').classList.toggle('hidden', !QUIZ_ARTEN[q.art]);
 			    const question = $('quiz-question');
 			    question.className = 'quiz-question ' + textSizeClass();
 			    question.innerHTML = q.frage.map(line => `<p class="text-line">${renderLine(line)}</p>`).join('');
 			    const box = $('quiz-answers');
 			    box.className = 'quiz-answers ' + textSizeClass();
 			    box.innerHTML = '';
-			    shuffleArray(q.antworten.map((text, i) => ({ text, right: i === 0 }))).forEach((answer, i) => {
+			    const add = (html, cls, onclick) => {
 			        const btn = document.createElement('button');
-			        btn.className = 'answer-btn';
-			        btn.innerHTML = `<span class="ans-letter">${'abcdefgh'[i] || ''})</span><span class="ans-text">${renderLine(answer.text, false)}</span>`;
-			        btn.onclick = () => chooseAnswer(btn, answer.right);
+			        btn.className = 'answer-btn' + (cls ? ' ' + cls : '');
+			        btn.innerHTML = html;
+			        btn.onclick = () => onclick(btn);
 			        box.appendChild(btn);
-			    });
-			    $('tap-hint').textContent = options.tapRead && canSpeak() && options.sound ? '👆 Wörter in der Frage kann man antippen.' : '';
-			    $('screen-text').scrollTop = 0;
+			        return btn;
+			    };
+			    if (q.art === 'stimmt') {
+			        [[true, '👍', 'Ja, das stimmt.'], [false, '👎', 'Nein, das stimmt nicht.']].forEach(([ja, icon, text]) => {
+			            add(`<span class="ans-letter">${icon}</span><span class="ans-text">${escapeHTML(text)}</span>`, '', btn => chooseAnswer(btn, ja === q.stimmt))
+			                .dataset.right = ja === q.stimmt ? '1' : '';
+			        });
+			    } else if (q.art === 'reihenfolge') {
+			        shuffledOrder(q.antworten).forEach(({ text, pos }) => {
+			            add(`<span class="ans-nr"></span><span class="ans-text">${renderLine(text, false)}</span>`, 'order', btn => tapOrder(btn, pos)).dataset.pos = pos;
+			        });
+			    } else {
+			        shuffleArray(q.antworten.map((text, i) => ({ text, right: i === 0 }))).forEach((answer, i) => {
+			            add(`<span class="ans-letter">${'abcdefgh'[i] || ''})</span><span class="ans-text">${renderLine(answer.text, false)}</span>`, '', btn => chooseAnswer(btn, answer.right))
+			                .dataset.right = answer.right ? '1' : '';
+			        });
+			    }
+			    $('quiz-help').classList.add('hidden');
+			    $('quiz-explain').classList.add('hidden');
+			    $('tap-hint').textContent = options.tapRead && canHear() ? '👆 Wörter in der Frage kann man antippen.' : '';
+			    $('text-quiz').scrollTop = 0;
 			}
+			// Bei „Reihenfolge“ stehen die Teile nie schon richtig da
+			function shuffledOrder(list) {
+			    const teile = list.map((text, pos) => ({ text, pos }));
+			    for (let n = 0; n < 20; n++) {
+			        shuffleArray(teile);
+			        if (teile.length < 2 || teile.some((x, i) => x.pos !== i)) break;
+			    }
+			    return teile;
+			}
+			function quizReady(btn) { return reader.active && reader.phase === 'quiz' && !reader.busy && !modalOpen && !btn.disabled; }
 			function chooseAnswer(btn, right) {
-			    if (!reader.active || reader.busy || modalOpen || btn.disabled) return;
+			    if (!quizReady(btn)) return;
 			    initAudio();
 			    cancelSpeech();
 			    if (right) {
-			        reader.busy = true;
-			        const gain = reader.tries === 0 ? QUIZ_FUEL_FIRST : QUIZ_FUEL_LATER;
-			        if (reader.tries === 0) reader.firstTry++;
-			        reader.fuel += gain;
 			        btn.classList.add('right');
-			        playDing();
-			        $('quiz-fuel').textContent = reader.fuel ? `🔥 +${reader.fuel}` : '';
-			        if (gain) fuelPop(`+${gain} 🔥`);
-			        readerLater(() => {
-			            reader.q++;
-			            if (reader.q < reader.text.raetsel.length) showQuestion();
-			            else finishText();
-			        }, 1300);
-			    } else {
-			        reader.tries++;
-			        btn.classList.add('wrong');
-			        btn.disabled = true;
-			        playTimeout();
+			        questionSolved();
+			        return;
 			    }
+			    btn.classList.add('wrong');
+			    btn.disabled = true;
+			    questionMissed();
+			}
+			function tapOrder(btn, pos) {
+			    if (!quizReady(btn)) return;
+			    initAudio();
+			    cancelSpeech();
+			    if (pos === reader.order) {
+			        btn.classList.add('right');
+			        btn.disabled = true;
+			        btn.querySelector('.ans-nr').textContent = pos + 1;
+			        reader.order++;
+			        if (reader.order === document.querySelectorAll('#quiz-answers .answer-btn').length) questionSolved();
+			        else playTone(660, 'sine', 0.2, 0.25);
+			        return;
+			    }
+			    btn.classList.remove('shake');
+			    void btn.offsetWidth;
+			    btn.classList.add('shake');
+			    questionMissed();
+			}
+			function questionSolved() {
+			    reader.busy = true;
+			    playDing();
+			    if (reader.tries === 0) {
+			        reader.first++;
+			        fuelPop(reader.tier ? '✓ Richtig!' : '+1 ⭐');
+			    }
+			    $('quiz-stars').textContent = quizLabel();
+			    readerLater(nextQuestion, 1300);
+			}
+			function questionMissed() {
+			    reader.tries++;
+			    playTimeout();
+			    if (!reader.tier) {
+			        $('quiz-help').classList.remove('hidden');
+			        keepVisible($('quiz-help'));
+			        return;
+			    }
+			    // Tier-Quiz: richtige Antwort und den passenden Satz aus dem Kapitel zeigen
+			    reader.busy = true;
+			    const { t, q } = reader.items[reader.i];
+			    document.querySelectorAll('#quiz-answers .answer-btn').forEach(btn => {
+			        btn.disabled = true;
+			        if (btn.dataset.right === '1') btn.classList.add('show');
+			        if (btn.classList.contains('order')) {
+			            btn.classList.add('right');
+			            btn.querySelector('.ans-nr').textContent = Number(btn.dataset.pos) + 1;
+			        }
+			    });
+			    $('quiz-explain').innerHTML = `
+			        <p>${q.satz ? `<small>Im Kapitel „${escapeHTML(t.titel)}“ steht:</small>${renderLine(q.satz)}` : escapeHTML(t.titel)}</p>
+			        <div class="row">
+			            <button class="btn-soft" onclick="readFromQuiz()">📖 Kapitel lesen</button>
+			            <button class="main-btn" id="btn-quiz-next" onclick="nextQuestion()">Weiter ▶</button>
+			        </div>`;
+			    $('quiz-explain').classList.remove('hidden');
+			    keepVisible($('quiz-explain'));
+			}
+			function keepVisible(el) { setTimeout(() => { if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60); }
+			function nextQuestion() {
+			    if (!reader.active || reader.phase !== 'quiz' || modalOpen) return;
+			    clearReaderTimers();
+			    cancelSpeech();
+			    reader.i++;
+			    if (reader.i < reader.items.length) showQuestion();
+			    else if (reader.tier) finishTierQuiz();
+			    else startKnack();
+			}
+			// Nach einem Fehlversuch: Seite mit der Antwort öffnen, danach geht es bei derselben Frage weiter
+			function lookUp() {
+			    if (!reader.active || reader.phase !== 'quiz' || reader.tier || reader.busy || modalOpen) return;
+			    cancelSpeech();
+			    showPage(true);
+			}
+			function backToQuestion() {
+			    cancelSpeech();
+			    showPhase('quiz');
+			    $('text-page-count').textContent = `Frage ${reader.i + 1} von ${reader.items.length}`;
+			}
+			function readFromQuiz() {
+			    const { t } = reader.items[reader.i];
+			    showConfirm(`Das Tier-Quiz beenden und „${t.titel}“ lesen?`, 'Kapitel lesen', 'Weiterrätseln',
+			        () => { stopReading(); openChapter(TEXTS.indexOf(t)); }, null, { neutral: true });
 			}
 			function fuelPop(text) {
 			    const el = document.createElement('div');
@@ -4726,36 +5542,61 @@
 			    setTimeout(() => el.remove(), 1100);
 			}
 
-			// ---------- Kapitel geschafft ----------
+			// ---------- 6. Kapitel geschafft ----------
+			function todayKey() {
+			    const d = new Date();
+			    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+			}
+			// Feuer fürs Lesequiz: 2 für alle Fragen beim ersten Versuch, 1 für mindestens die Hälfte
+			function fuelForQuiz(first, total) {
+			    if (!total) return 0;
+			    return first >= total ? FUEL_QUIZ_ALL : (first * 2 >= total ? FUEL_QUIZ_HALF : 0);
+			}
 			function finishText() {
 			    const t = reader.text;
 			    stopReading();
 			    storage.remove(KEYS.bookmark);
+			    const total = reader.items.length;
+			    const first = reader.first;
+			    // Gelesen ist ein Kapitel nur, wenn alle Seiten offen waren
+			    const allOpen = t.seiten.every((_, i) => reader.offen.has(i));
 			    const progress = readTextProgress();
-			    const before = own(progress, t.id) ? progress[t.id] : {};
-			    progress[t.id] = {
-			        gelesen: (before.gelesen || 0) + 1,
-			        sterne: Math.max(before.sterne || 0, reader.firstTry),
-			        zuletzt: new Date().toISOString()
-			    };
-			    writeJSON(KEYS.textProgress, progress);
+			    const before = own(progress, t.id) ? progress[t.id] : { gelesen: 0, sterne: 0, pfoten: 0, pfoteAm: '' };
+			    const newPaw = allOpen && before.pfoteAm !== todayKey();
+			    const paws = before.pfoten + (newPaw ? 1 : 0);
+			    if (allOpen || own(progress, t.id)) {
+			        progress[t.id] = {
+			            gelesen: before.gelesen + (allOpen ? 1 : 0),
+			            sterne: Math.max(before.sterne, first),
+			            pfoten: paws,
+			            pfoteAm: newPaw ? todayKey() : before.pfoteAm,
+			            zuletzt: new Date().toISOString()
+			        };
+			        writeJSON(KEYS.textProgress, progress);
+			    }
+			    const readFuel = allOpen ? FUEL_READ : 0;
+			    const quizFuel = fuelForQuiz(first, total);
 
-			    const total = t.raetsel.length;
-			    const first = reader.firstTry;
 			    let message;
-			    if (!total) message = 'Du hast das ganze Kapitel gelesen!';
+			    if (newPaw && paws === PAWS_GOLD) message = 'Drei Pfoten! Dieses Kapitel hat jetzt einen goldenen Rand!';
+			    else if (!total) message = 'Du hast das ganze Kapitel gelesen!';
 			    else if (first === total) message = 'Super gelesen – und alle Quizfragen beim ersten Mal gewusst!';
 			    else if (first > 0) message = 'Toll gelesen! Das Lesequiz hast du geschafft.';
 			    else message = 'Gut gelesen! Beim nächsten Mal klappt das Lesequiz bestimmt noch besser.';
-			    $('trophy-display').textContent = total && first ? '⭐'.repeat(first) : '📖';
+			    $('trophy-display').textContent = newPaw && paws >= PAWS_GOLD ? '🏅' : (total && first ? '⭐'.repeat(first) : '📖');
 			    $('end-message').textContent = message;
-			    $('end-text-stats').innerHTML = `📖 Kapitel ${t.nr}: <strong>${escapeHTML(t.titel)}</strong>` +
-			        (total ? `<br>🧩 Lesequiz: ${first} von ${total} Fragen beim ersten Versuch richtig<br>🔥 ${reader.fuel} Feuer für den Ballon gesammelt` : '');
+			    const lines = [`📖 Kapitel ${t.nr}: <strong>${escapeHTML(t.titel)}</strong> (${STUFEN[reader.stufe]})`];
+			    lines.push(newPaw
+			        ? `🐾 ${paws === 1 ? 'Deine erste Pfote' : `Pfote Nummer ${paws}`} für dieses Kapitel!`
+			        : '🐾 Für heute hast du die Pfote schon. Morgen gibt es die nächste.');
+			    if (total) lines.push(`🧩 Lesequiz: ${first} von ${total} Fragen beim ersten Versuch richtig`);
+			    lines.push(`🔥 ${readFuel + quizFuel} Feuer für den Ballon: ${readFuel} fürs Lesen${total ? `, ${quizFuel} fürs Quiz` : ''}`);
+			    $('end-text-stats').innerHTML = lines.join('<br>');
 			    showEndLayout('text');
 			    // Nach jedem 3. abgeschlossenen Kapitel an die Sicherung erinnern (Safari löscht sonst irgendwann alles)
 			    const finishedChapters = Object.values(progress).reduce((sum, p) => sum + safeCount(p && p.gelesen), 0);
 			    if (finishedChapters > 0 && finishedChapters % 3 === 0) {
-			        $('backup-hint-text').textContent = `Schon ${finishedChapters} Kapitel geschafft! Jetzt eine Sicherung speichern, damit keine Sterne und Stempel verloren gehen.`;
+			        $('backup-hint-text').textContent = `Schon ${finishedChapters} Kapitel geschafft! Jetzt eine Sicherung speichern, damit keine Pfoten, Sterne und Stempel verloren gehen.`;
 			        $('backup-hint').classList.remove('hidden');
 			    }
 			    const index = TEXTS.indexOf(t);
@@ -4770,169 +5611,127 @@
 			    playTada();
 			    shootConfetti();
 			    showScreen('screen-end');
-			    advanceJourney(reader.fuel);
+			    advanceJourney(readFuel + quizFuel);
+			}
+
+			// ---------- Tier-Quiz geschafft: ein Titel und 1 Feuer ----------
+			const QUIZ_TITEL = [
+			    { ab: 1, titel: 'Tier-Professor', emoji: '🎓', text: 'Alles richtig! Kiko staunt.' },
+			    { ab: 0.8, titel: 'Dschungel-Kenner', emoji: '🌴', text: 'Dir macht so schnell keiner etwas vor!' },
+			    { ab: 0.6, titel: 'Tier-Detektiv', emoji: '🔎', text: 'Gut kombiniert!' },
+			    { ab: 0.4, titel: 'Spuren-Sucher', emoji: '👣', text: 'Du bist auf der richtigen Fährte!' },
+			    { ab: 0, titel: 'Tier-Entdecker', emoji: '🔭', text: 'Jetzt weißt du schon mehr als vorher!' }
+			];
+			function finishTierQuiz() {
+			    const total = reader.items.length;
+			    const first = reader.first;
+			    const only = reader.only;
+			    stopReading();
+			    const rang = QUIZ_TITEL.find(x => first / total >= x.ab) || QUIZ_TITEL[QUIZ_TITEL.length - 1];
+			    $('trophy-display').textContent = rang.emoji;
+			    $('end-message').innerHTML = `Du bist jetzt ${escapeHTML(rang.titel)}!<br><span style="font-size: 0.85em; font-weight: normal;">${escapeHTML(rang.text)}</span>`;
+			    $('end-text-stats').innerHTML = [
+			        `🦉 Tier-Quiz${only ? `: <strong>${escapeHTML(only.titel)}</strong>` : ' über alle Tiere'}`,
+			        `✓ ${first} von ${total} Fragen richtig`,
+			        `🔥 ${FUEL_TIER_QUIZ} Feuer für den Ballon`
+			    ].join('<br>');
+			    showEndLayout('tier');
+			    const again = $('btn-again');
+			    again.textContent = '🦉 Noch ein Quiz';
+			    again.onclick = () => startTierQuiz(only ? TEXTS.indexOf(only) : undefined);
+			    playTada();
+			    shootConfetti();
+			    showScreen('screen-end');
+			    advanceJourney(FUEL_TIER_QUIZ);
 			}
 
 			// =====================================================================
-			// PLANETEN-WISSEN (Fenster bei Ankunft auf einem neuen Planeten)
+			// REISEPASS UND TIER-FENSTER (bei der Ankunft in einem Land)
 			// =====================================================================
-			// Je Land 6 kurze, kindgerechte Fakten. Pro Ankunft werden 3 gezeigt –
-			// bei der nächsten Reise die anderen 3, damit es immer etwas Neues gibt.
-			// (Der Satz im gelben Ankunfts-Kasten steht in STATIONS und kommt hier nicht noch einmal vor.)
-			// Kurze, belegte Fakten zum Tier des Landes (Quellen: LERNINHALTE.md). Pro Ankunft werden 3 gezeigt
-			// (Deutschland: alle 4); ein Tipp auf den Stempel im Pass zeigt immer alle.
-			// Länder ohne Eintrag zeigen nur den Stempel – es wird nichts erfunden.
-			const LAND_INFO = {
-			    Deutschland: [
-			        'Ein Wolf wiegt im Durchschnitt ungefähr 38 Kilo.',
-			        'Auf kurzen Strecken rennt ein Wolf bis zu 60 Kilometer in der Stunde.',
-			        'In Deutschland leben mehr als 1.000 Wölfe.',
-			        'Wölfe spielen gern, zum Beispiel mit Ästen und Knochen.'
-			    ],
-			    Kenia: [
-			        'Die Stoßzähne eines Elefanten können mehr als zwei Meter lang werden.',
-			        'Ein Elefant kann 60 bis 70 Jahre alt werden.',
-			        'Ein Elefant kann bis zu 40 Kilometer in der Stunde schnell laufen.',
-			        'Die Haut eines Elefanten ist ungefähr zwei Zentimeter dick.'
-			    ],
-			    Tansania: [
-			        'Eine Giraffe wird mehr als fünf Meter hoch.',
-			        'Im Hals hat die Giraffe sieben Wirbel – genauso viele wie du.',
-			        'Die Zunge einer Giraffe ist bis zu 50 Zentimeter lang.',
-			        'Die Flecken sind bei jeder Giraffe anders.',
-			        'Ein Giraffenbaby wiegt bei der Geburt ungefähr 50 Kilo.'
-			    ],
-			    Madagaskar: [
-			        'Die Zunge eines Chamäleons wird in einem Augenblick fast 100 Kilometer in der Stunde schnell.',
-			        'Ein Chamäleon wird in der Natur vier bis acht Jahre alt.',
-			        'Chamäleons sind eng mit den Leguanen verwandt.'
-			    ],
-			    Indien: [
-			        'Der größte Tiger ist der Sibirische Tiger. Er kann bis zu 300 Kilo wiegen.',
-			        'Weiße Tiger haben blaue Augen.',
-			        'Bei einer einzigen Mahlzeit kann ein Tiger bis zu 20 Kilo Fleisch fressen.'
-			    ],
-			    China: [
-			        'Ein Panda frisst 12 bis 15 Stunden am Tag.',
-			        'Pandas machen mindestens elf verschiedene Laute.',
-			        'Ein Pandababy ist bei der Geburt nur ungefähr 15 Zentimeter lang.'
-			    ],
-			    Japan: [
-			        'Im Winter fressen manche Schneeaffen auch Insekten, die im Wasser leben.',
-			        'Bei den Schneeaffen bleiben die Weibchen in ihrer Gruppe. Die Männchen wechseln die Gruppe.',
-			        'Schneeaffen fressen vor allem Pflanzen.'
-			    ],
-			    Thailand: [
-			        'Gibbons sind kleine Menschenaffen und haben keinen Schwanz.',
-			        'Ihre Arme sind viel länger als ihre Beine. So schwingen sie von Ast zu Ast.',
-			        'Mit einem Schwung schaffen sie über zehn Meter durch die Baumkronen.',
-			        'Gibbon-Paare singen jeden Morgen hoch im Baum laute Lieder zusammen.'
-			    ],
-			    Australien: [
-			        'Der Schwanz eines Riesenkängurus kann mehr als einen Meter lang werden.',
-			        'Ein Kängurubaby wiegt bei der Geburt weniger als ein Gramm.',
-			        'Mit anderthalb Jahren ist ein Känguru erwachsen.'
-			    ],
-			    Neuseeland: [
-			        'In Neuseeland leben noch ungefähr 68.000 Kiwis.',
-			        'Der Schnabel eines Kiwis ist 7 bis 20 Zentimeter lang.',
-			        'Der Kiwi ist schon seit 1921 geschützt.'
-			    ],
-			    Antarktis: [
-			        'Der Kaiserpinguin ist der größte Pinguin der Welt. Er wird mehr als einen Meter groß.',
-			        'Beim Kaiserpinguin brütet das Männchen. Es trägt das Ei auf den Füßen.',
-			        'Ein Kaiserpinguin ist einmal mehr als 500 Meter tief getaucht.',
-			        'Bei Kälte stehen Kaiserpinguine ganz eng zusammen und wärmen sich.'
-			    ],
-			    Brasilien: [
-			        'Ein Riesentukan wird ungefähr 60 Zentimeter lang.',
-			        'Die Zunge des Riesentukans ist etwa 15 Zentimeter lang.',
-			        'Ein Riesentukan wiegt meistens weniger als ein Kilo.',
-			        'Tukane fressen Früchte. So verteilen sie die Samen der Pflanzen.'
-			    ],
-			    Peru: [
-			        'Ein Faultierbaby wiegt bei der Geburt 300 bis 500 Gramm.',
-			        'Beim Faultier sitzt der Scheitel am Bauch. So läuft der Regen besser ab.',
-			        'Im Fell des Faultiers leben auch Pilze und Insekten.'
-			    ],
-			    Kanada: [
-			        'Ein Biber schwimmt bis zu acht Kilometer in der Stunde schnell.',
-			        'Biber können nicht klettern.',
-			        'Ein Biberdamm kann bis zu anderthalb Meter hoch sein.'
-			    ],
-			    Grönland: [
-			        'Eisbären wälzen sich im Schnee. So machen sie ihr Fell sauber.',
-			        'Ein Eisbär ist einmal 687 Kilometer weit geschwommen. Dafür brauchte er neun Tage.',
-			        'Die meisten Eisbären leben im Norden von Kanada.',
-			        'Die Krallen eines Eisbären sind bis zu fünf Zentimeter lang.'
-			    ]
-			};
-			const PLANET_SHAPES = {};
-			function planetPicture() { return ''; }
-			// tapIndex: Stempel im Pass ist ein Knopf und öffnet das Länder-Fenster dieser Station
-			function stampHTML(st, big, tapIndex) {
-			    const pic = st.bild ? pictureHTML(st.bild, true) : `<span class="stamp-emoji">${st.emoji}</span>`;
-			    const inner = `<div class="stamp-pic">${pic}</div><div class="stamp-name">${escapeHTML(st.name)}</div>`;
-			    if (tapIndex !== undefined) {
-			        return `<button type="button" class="stamp stamp-btn" onclick="showStampInfo(${Number(tapIndex)})" aria-label="${escapeHTML(st.name)} ansehen">${inner}</button>`;
-			    }
-			    return `<div class="stamp${big ? ' big' : ''}">${inner}</div>`;
+			// Drei Weltreisen, auf jeder wartet in jedem Land ein anderes Tier (daten/reisen.js).
+			// Der Pass hat eine Seite je Reise; volle Seiten bleiben sichtbar. Nach der dritten Reise
+			// beginnt es wieder mit den Tieren der ersten – dann mit anderen Fakten.
+			// Stempelbild: kleines Foto (bilder/klein/…), darunter liegt als Ersatz das Emoji
+			function smallPhotoHTML(tier) {
+			    const f = photo(tier.foto);
+			    if (!f) return escapeHTML(tier.emoji);
+			    return `<img src="${escapeHTML(f.datei.replace(/^bilder\//, 'bilder/klein/'))}" alt="" decoding="async" onerror="this.replaceWith(document.createTextNode('${escapeHTML(tier.emoji)}'))">`;
 			}
-
 			let planetOpen = false;
-			let planetFromPass = false;   // Länder-Fenster wurde aus dem Pass geöffnet → „OK“ führt zurück zum Pass
-			// Länder-Fenster mit Stempel und Fakten.
-			// Bei Ankunft: 3 Fakten, bei jeder neuen Reise andere. Ausnahme Deutschland (Start der Reise):
-			// beim ersten Stempel alle 4 Wolf-Fakten. Aus dem Pass (allFacts): immer alle Fakten des Landes.
-			function showPlanetInfo(stationIndex, tripNumber, allFacts = false) {
+			let planetFromPass = false;   // Tier-Fenster wurde aus dem Pass geöffnet → „OK“ führt zurück zum Pass
+			let passPage = 0;
+			function openPlanetModal(kind) {
+			    const card = $('planet-modal').querySelector('.planet-card');
+			    card.classList.toggle('pass', kind === 'pass');
+			    card.classList.toggle('info', kind === 'info');
+			    $('planet-modal').classList.remove('hidden');
+			    card.scrollTop = 0;
+			    planetOpen = true;
+			}
+			// Tier-Fenster mit echtem Foto. Bei der Ankunft drei Fakten, aus dem Pass bis zu fünf.
+			function showPlanetInfo(stationIndex, trip, fromPass = false) {
 			    const station = STATIONS[stationIndex];
 			    if (!station) return;
-			    const all = LAND_INFO[station.name] || [];
-			    const count = (allFacts || station.start) ? all.length : Math.min(3, all.length);
-			    const start = count ? (tripNumber * count) % all.length : 0;
+			    const tier = stationTier(stationIndex, trip);
+			    const all = tier.fakten;
+			    const count = Math.min(fromPass ? 5 : 3, all.length);
+			    const start = count ? (Math.floor(trip / TRIPS) * 3) % all.length : 0;       // bei der 4. Reise andere Fakten als bei der 1.
 			    const facts = Array.from({ length: count }, (_, i) => all[(start + i) % all.length]);
-			    planetFromPass = allFacts;
-			    $('planet-pic').innerHTML = stampHTML(station, true);
-			    $('planet-title').textContent = `Stempel für ${station.name}!`;
-			    $('planet-sub').textContent = facts.length ? 'Wusstest du schon?' : station.fact;
-			    $('planet-facts').innerHTML = facts.map(f => `<li>${escapeHTML(f)}</li>`).join('');
-			    $('planet-ok').textContent = allFacts ? '📕 Zurück zum Pass' : 'OK';
-			    $('planet-modal').classList.remove('hidden');
-			    $('planet-modal').querySelector('.planet-card').scrollTop = 0;
-			    planetOpen = true;
+			    const f = photo(tier.foto);
+			    planetFromPass = fromPass;
+			    $('planet-pic').innerHTML = f
+			        ? `<div class="stamp-foto">${photoHTML(tier.foto)}<span class="stempel">${escapeHTML(station.name)}</span></div>`
+			        : `<div class="stamp big"><div class="stamp-pic">${escapeHTML(tier.emoji)}</div><div class="stamp-name">${escapeHTML(station.name)}</div></div>`;
+			    $('planet-title').textContent = fromPass ? tier.name : `Stempel für ${station.name}!`;
+			    $('planet-sub').textContent = `In ${station.name} lebt ${tier.tier}.`;
+			    $('planet-facts').innerHTML = facts.map(text => `<li>${escapeHTML(text)}</li>`).join('');
+			    $('planet-credit').textContent = f ? `${str(f.hinweis) ? str(f.hinweis) + ' ' : ''}Foto: ${str(f.von)}, ${str(f.lizenz)}` : '';
+			    $('planet-ok').textContent = fromPass ? '📕 Zurück zum Pass' : 'OK';
+			    openPlanetModal('info');
 			}
-			// Der Reisepass: alle Länder, gestempelt sind die schon besuchten.
-			// Jeder Stempel lässt sich antippen und öffnet das Länder-Fenster mit allen Fakten.
-			function showPass() {
+			// Stempel auf einer Pass-Seite: ganz geschaffte Reisen sind voll, die laufende zeigt ihre Stempel
+			function passStamps(page) {
+			    const lauf = currentTrip();
+			    if (lauf > page) return STATIONS.length;
+			    return lauf === page ? stampsFor(journey.fuel) : 0;
+			}
+			function showPass(page) {
 			    if (modalOpen) return;
 			    planetFromPass = false;
-			    const stamps = stampsFor(journey.fuel);
+			    passPage = Number.isInteger(page) ? Math.max(0, Math.min(page, TRIPS - 1)) : tripIndex(currentTrip());
+			    const stamps = passStamps(passPage);
+			    const tabs = Array.from({ length: TRIPS }, (_, i) =>
+			        `<button class="${i === passPage ? 'active' : ''}" onclick="showPass(${i})">Reise ${i + 1}<small>${passStamps(i)} / ${STATIONS.length}</small></button>`).join('');
 			    const cells = STATIONS.map((st, i) => {
-			        const got = journey.trips > 0 || i < stamps;
-			        return got
-			            ? stampHTML(st, false, i)
-			            : `<div class="stamp empty"><div class="stamp-pic">?</div><div class="stamp-name">${escapeHTML(st.name)}</div></div>`;
+			        if (i >= stamps) return `<div class="stamp empty"><div class="stamp-pic">?</div><div class="stamp-name">${escapeHTML(st.name)}</div></div>`;
+			        const tier = stationTier(i, passPage);
+			        return `<button type="button" class="stamp stamp-btn" onclick="showStampInfo(${i})" aria-label="${escapeHTML(st.name)}: ${escapeHTML(tier.name)} ansehen">
+			            <div class="stamp-pic">${smallPhotoHTML(tier)}</div><div class="stamp-name">${escapeHTML(st.name)}</div><div class="stamp-tier">${escapeHTML(tier.name)}</div></button>`;
 			    }).join('');
-			    $('planet-pic').innerHTML = `<div class="pass-grid">${cells}</div>`;
+			    $('planet-pic').innerHTML = `<div class="pass-tabs">${tabs}</div><div class="pass-grid">${cells}</div>`;
 			    $('planet-title').textContent = '📕 Mein Reisepass';
-			    const n = journey.trips > 0 ? STATIONS.length : stamps;
-			    $('planet-sub').textContent = `${n} von ${STATIONS.length} Stempeln` + (journey.trips ? ` · ${journey.trips}× um die Welt` : '');
-			    $('planet-facts').innerHTML = '';
+			    const nochmal = journey.trips >= TRIPS && passPage === tripIndex(currentTrip()) && journey.fuel < JOURNEY_MAX
+			        ? ` · jetzt wieder unterwegs: ${stampsFor(journey.fuel)} von ${STATIONS.length} Ländern` : '';
+			    $('planet-sub').textContent = `Reise ${passPage + 1}: ${stamps} von ${STATIONS.length} Stempeln${nochmal}` +
+			        (journey.trips ? ` · ${journey.trips}× um die Welt` : '');
+			    $('planet-facts').innerHTML = stamps ? '' : '<li>Auf dieser Reise warten 15 neue Tiere auf dich!</li>';
+			    $('planet-credit').textContent = '';
 			    $('planet-ok').textContent = 'OK';
-			    $('planet-modal').classList.remove('hidden');
-			    $('planet-modal').querySelector('.planet-card').scrollTop = 0;
-			    planetOpen = true;
+			    openPlanetModal('pass');
 			}
 			// Tipp auf einen Stempel im Pass
 			function showStampInfo(stationIndex) {
-			    const got = journey.trips > 0 || stationIndex < stampsFor(journey.fuel);
-			    if (!got) return;
-			    showPlanetInfo(stationIndex, journey.trips, true);
+			    if (stationIndex >= passStamps(passPage)) return;
+			    // Reise 1 bis 3 – bei der zweiten Runde (Reise 4 bis 6) die Fakten dieser Runde zeigen
+			    const lauf = currentTrip();
+			    let trip = passPage;
+			    while (lauf > trip + TRIPS || (lauf === trip + TRIPS && stationIndex < stampsFor(journey.fuel))) trip += TRIPS;
+			    showPlanetInfo(stationIndex, trip, true);
 			}
 			// „OK“: schließt das Fenster – kam es aus dem Pass, geht es zurück zum Pass
 			function confirmPlanetInfo() {
-			    if (planetFromPass) showPass();
-			    else closePlanetInfo();
+			    if (planetFromPass) { showPass(passPage); return; }
+			    closePlanetInfo();
 			}
 			function closePlanetInfo() {
 			    $('planet-modal').classList.add('hidden');
@@ -5115,7 +5914,7 @@
 			// =====================================================================
 			// TASTATUR (praktisch am Laptop/Tablet mit Tastatur)
 			// Wörter: → oder R = richtig, ← oder F = falsch, Rücktaste oder Z = rückgängig, Esc = Menü
-			// Texte:  → oder Leertaste = weiter, ← = zurück, 1–3 = Antwort im Lesequiz, Esc = Menü
+			// Texte:  → oder Leertaste = weiter, ← = zurück, 1–3 = Antwort im Quiz, Esc = Menü
 			// =====================================================================
 			document.addEventListener('keydown', (e) => {
 			    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
@@ -5130,7 +5929,13 @@
 			        return;
 			    }
 			    if (!$('screen-text').classList.contains('hidden')) {
-			        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextPage(); }
+			        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+			            if (e.key !== 'ArrowRight' && document.activeElement && document.activeElement.tagName === 'BUTTON' && reader.phase !== 'read') return;
+			            e.preventDefault();
+			            if (reader.phase === 'words') beginReading();
+			            else if (reader.phase === 'quiz' && $('btn-quiz-next') && !$('quiz-explain').classList.contains('hidden')) nextQuestion();
+			            else nextPage();
+			        }
 			        else if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
 			        else if (e.key === 'Escape') { e.preventDefault(); askLeaveText(); }
 			        else if (/^[1-9]$/.test(e.key) && reader.phase === 'quiz') {
@@ -5153,6 +5958,9 @@
 			loadSylExceptions();
 			loadTexts();
 			$('screen-text').addEventListener('click', onTextTap);
+			// Steht noch Text weiter unten, blättert der Knopf erst innerhalb der Seite
+			['read-area', 'read-text'].forEach(id => $(id).addEventListener('scroll', updateNextButton, { passive: true }));
+			window.addEventListener('resize', () => { if (reader.active) fitPage(); });
 			createJourneyPanel($('journey-start'), true);
 			createJourneyPanel($('journey-end'));
 			goToMenu();
@@ -5161,7 +5969,11 @@
 			// Offline-Betrieb: sw.js hält App, Symbol und alle Daten (auch die Stimme) im Speicher des Geräts.
 			// Online holt er immer die neueste Fassung, offline startet die App aus dem Speicher.
 			if ('serviceWorker' in navigator && window.isSecureContext) {
-			    const registerOffline = () => { navigator.serviceWorker.register('sw.js').catch(() => {}); };
+			    const registerOffline = () => {
+			        navigator.serviceWorker.register('sw.js').catch(() => {});
+			        // Fotos holt er danach im Hintergrund, damit sie auch ohne Internet da sind
+			        navigator.serviceWorker.ready.then(reg => { if (reg.active) reg.active.postMessage('fotos-speichern'); }).catch(() => {});
+			    };
 			    if (document.readyState === 'complete') registerOffline();
 			    else window.addEventListener('load', registerOffline);
 			}
