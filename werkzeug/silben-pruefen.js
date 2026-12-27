@@ -8,7 +8,7 @@ const known = new Set(LESE_MEISTER.silbenAusnahmen.map(w => w.replace(/-/g, '').
 const words = new Set();
 const add = s => (String(s).match(/[A-Za-zÄÖÜäöüß]+/g) || []).forEach(w => words.add(w));
 const walk = (o, key) => {
-    if (typeof o === 'string') { if (!['id', 'bild', 'wer', 'land'].includes(key)) add(o); }
+    if (typeof o === 'string') { if (!['id', 'bild', 'wer', 'land', 'art', 'foto'].includes(key)) add(o); }
     else if (Array.isArray(o)) o.forEach(x => walk(x, key));
     else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => walk(v, k));
 };
