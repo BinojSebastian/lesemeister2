@@ -688,7 +688,7 @@ LESE_MEISTER.tierTexte = [
             }
         ],
         lesequiz: [
-            { art: "satz", seite: 2, frage: "Kein Tiger sieht aus wie …", antworten: ["ein anderer.","eine Katze.","mein Onkel."], satz: "Kein Tiger sieht aus wie ein anderer." },
+            { art: "satz", seite: 2, frage: "Die Streifen sind bei jedem Tiger …", antworten: ["anders.","gleich.","kariert."], satz: "Jeder Tiger hat ein anderes Muster." },
             { seite: 3, frage: "Wie leben Tiger?", antworten: ["allein","im Rudel","im Hotel"], satz: "Tiger leben allein." },
             { art: "stimmt", seite: 4, frage: "Tiger können nicht schwimmen.", stimmt: false, satz: "Tiger sind gute Schwimmer." },
             { art: "reihenfolge", seite: 3, frage: "Wie jagt der Tiger?", antworten: ["Er schleicht sich an.","Er rennt los.","Er frisst die Beute."], satz: "Sie schleichen sich leise an." },
@@ -1062,8 +1062,8 @@ LESE_MEISTER.tierTexte = [
                 ],
                 kurz: [
                     "Das Känguru lebt in Australien.",
-                    "Es ist ein Beuteltier.",
                     "Dort ist es heiß und trocken.",
+                    "Es ist ein Beuteltier.",
                     "Die Männchen sind sehr groß."
                 ],
                 sprechblase: { wer: "Lina", text: "Hallo, Känguru!" }
@@ -2076,7 +2076,7 @@ LESE_MEISTER.tierTexte = [
                 kurz: [
                     "Der Pinguin hat viel Fett.",
                     "Seine Federn sind ganz dicht.",
-                    "Wird es kalt, stehen alle zusammen."
+                    "Bei Kälte stehen Kaiserpinguine zusammen."
                 ]
             },
             {

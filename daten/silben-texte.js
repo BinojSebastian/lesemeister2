@@ -182,12 +182,12 @@ LESE_MEISTER.silbenAusnahmen = [
     "Wet-te", "wil-der", "win-zi-gen", "win-zi-ges", "Wo-chen-en-de", "Wo-her", "woh-ne", "wol-len",
     "Wo-mit", "Wüs-te", "Zahn-fee", "Zan-gen", "Zap-fen", "zap-pelt", "Ze-bra-strei-fen", "zei-gen",
     "Zie-gel", "Zu-sam-men-ge-rollt", "zwit-schern",
-    // ---- neu in Version 3.0: eine Silbe (76 Wörter) ----
+    // ---- neu in Version 3.0: eine Silbe (77 Wörter) ----
     "Angst", "Bald", "beißt", "Bett", "Bist", "braun", "bringt", "brüllt", "Bus", "Chor", "darf", "dir",
-    "eng", "fängt", "Feind", "frisch", "Fuchs", "Fuß", "gern", "Haar", "Hai", "Hais", "hin", "hört",
-    "Huhn", "ins", "jagt", "jetzt", "kannst", "kauft", "kaut", "Keks", "Lasst", "mag", "merkt", "mich",
-    "mir", "Nein", "Nest", "nimmt", "nun", "pass", "Pst", "putzt", "Rand", "reißt", "rennt", "rollt",
-    "rot", "rückt", "sagt", "Sand", "scharf", "schlimm", "schluckt", "schlüpft", "schnappt", "See", "Sinn",
-    "spart", "Specht", "spitz", "spürst", "spürt", "stellt", "streckt", "Strom", "Stück", "Tee", "Wand",
-    "wem", "winkt", "Wurm", "Zeit", "zieht", "Zug"
+    "eng", "fängt", "Feind", "frisch", "Fuchs", "Fuß", "gern", "gleich", "Haar", "Hai", "Hais", "hin",
+    "hört", "Huhn", "ins", "jagt", "jetzt", "kannst", "kauft", "kaut", "Keks", "Lasst", "mag", "merkt",
+    "mich", "mir", "Nein", "Nest", "nimmt", "nun", "pass", "Pst", "putzt", "Rand", "reißt", "rennt",
+    "rollt", "rot", "rückt", "sagt", "Sand", "scharf", "schlimm", "schluckt", "schlüpft", "schnappt",
+    "See", "Sinn", "spart", "Specht", "spitz", "spürst", "spürt", "stellt", "streckt", "Strom", "Stück",
+    "Tee", "Wand", "wem", "winkt", "Wurm", "Zeit", "zieht", "Zug"
 ];
