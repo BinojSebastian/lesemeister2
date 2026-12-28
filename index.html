@@ -40,6 +40,7 @@
 		<script src="daten/silben.js" onerror="datenFehlt('daten/silben.js')"></script>
 		<script src="daten/tier-texte.js" onerror="datenFehlt('daten/tier-texte.js')"></script>
 		<script src="daten/silben-texte.js" onerror="datenFehlt('daten/silben-texte.js')"></script>
+		<script src="daten/zeichnungen.js" onerror="datenFehlt('daten/zeichnungen.js')"></script>
 		<script src="daten/bilder.js" onerror="datenFehlt('daten/bilder.js')"></script>
 		<script src="daten/fotos.js" onerror="datenFehlt('daten/fotos.js')"></script>
 		<script src="daten/reisen.js" onerror="datenFehlt('daten/reisen.js')"></script>
@@ -1279,10 +1280,13 @@
 			.pic-frame { width: calc(100% * var(--pic, 1)); }
 			.pic-pair { display: flex; gap: 12px; align-items: stretch; justify-content: center; }
 			.pic-pair .pic-frame { margin: 0; flex: 1 1 0; width: auto; min-width: 0; max-width: calc(50% * var(--pic, 1)); }
+			/* Bildtext überdeckt nur einen schmalen Streifen vom Bild, egal ob er eine oder zwei Zeilen hat */
+			.text-pic.with-caption { margin-bottom: 14px; }
+			.pic-caption { position: relative; left: auto; bottom: auto; transform: none; margin: -13px auto 0; box-sizing: border-box; }
 			.pic-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 			.pic-frame.foto { position: relative; background: #dfe8d8; }
 			.foto-tag {
-			    position: absolute; left: 8px; bottom: 8px; background: rgba(20,50,35,0.78); color: #fff; border-radius: 8px;
+			    position: absolute; left: 8px; top: 8px; background: rgba(20,50,35,0.78); color: #fff; border-radius: 8px;
 			    padding: 2px 8px; font-size: clamp(11px, 2.6vw, 14px); line-height: 1.4; font-family: Verdana, Geneva, Arial, sans-serif;
 			}
 			.text-body { min-height: 0; }
@@ -1390,6 +1394,8 @@
 			    font-size: 0.95em; animation: stempelRein 0.45s cubic-bezier(.2,1.6,.4,1) both;
 			}
 			@keyframes stempelRein { from { transform: rotate(10deg) scale(2.2); opacity: 0; } to { transform: rotate(10deg) scale(1); opacity: 1; } }
+			/* OK bleibt immer sichtbar, auch wenn der Inhalt länger ist als der Bildschirm */
+			.planet-ok { position: sticky; bottom: 0; z-index: 3; margin-top: 10px; box-shadow: 0 0 0 6px var(--papier); }
 			.foto-von { font-size: 0.72em !important; font-weight: normal !important; color: #7c8a80 !important; margin: 5px 0 0 !important; }
 			.planet-facts li { font-size: 1.05em; }
 			.planet-facts li::before { content: "🐾"; }
@@ -1820,6 +1826,7 @@
 			    silben: 'daten/silben.js',
 			    tierTexte: 'daten/tier-texte.js',
 			    silbenAusnahmen: 'daten/silben-texte.js',
+			    zeichnungen: 'daten/zeichnungen.js',
 			    bilder: 'daten/bilder.js',
 			    fotos: 'daten/fotos.js',
 			    reisen: 'daten/reisen.js'
@@ -1862,7 +1869,7 @@
 			// =====================================================================
 			// EINSTELLUNGEN & KONSTANTEN
 			// =====================================================================
-			const APP_VERSION = 'Version 3.0 · 27. Dezember 2026';
+			const APP_VERSION = 'Version 3.0 · 28. Dezember 2026';
 			const ALL_LEVELS = ['leicht', 'mittel', 'schwer', 'profi'];  // Profi gibt es nur bei Silben
 			const WORDS_PER_ROUND = 10;
 			const MIN_WORDS = 10;                  // so viele Wörter braucht jede Stufe mindestens
@@ -2431,7 +2438,7 @@
 			// Erst hinfliegen, dann die Aktion ausführen (z. B. Einstellungen öffnen)
 			function kikoThen(el, action) {
 			    kikoFlyTo(el);
-			    setTimeout(() => { action(); }, 520);
+			    setTimeout(() => { if (!$('screen-start').classList.contains('hidden') && !modalOpen && !planetOpen) action(); }, 520);
 			}
 			function kikoHome(instant) {
 			    const diffActive = own(GAMES, currentView) && kikoTarget && kikoTarget.classList && kikoTarget.classList.contains('diff-btn') && kikoTarget.classList.contains('active');
@@ -2782,7 +2789,7 @@
 			// gemerkt und erst mit "Speichern" übernommen.
 			const lib = { tab: null, level: null, drafts: null, dirty: false };
 			function settingsLibrary(box) {
-			    if (!lib.tab) lib.tab = currentView;
+			    if (!lib.tab) lib.tab = currentView === 'quiz' ? 'texte' : currentView;
 			    box.innerHTML = `
 			    <div class="segmented wide lib-tabs" id="lib-tabs">
 			        <button data-tab="sicht" onclick="switchLibTab('sicht')">👀 Sichtwörter</button>

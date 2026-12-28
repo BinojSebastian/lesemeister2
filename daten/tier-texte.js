@@ -346,7 +346,7 @@ LESE_MEISTER.tierTexte = [
             },
             {
                 ueberschrift: "Schnell getrunken",
-                bild: "Elefant trinkt",
+                bild: "Elefant am Wasserloch",
                 bildtext: "Elefanten trinken sehr viel Wasser.",
                 foto: "elefant",
                 hastDuGewusst: [
@@ -667,7 +667,7 @@ LESE_MEISTER.tierTexte = [
             },
             {
                 ueberschrift: "Tiger brauchen Schutz",
-                bild: "Tiger",
+                bild: "Tiger im Wald",
                 bildtext: "Es gibt nur noch wenige wilde Tiger.",
                 foto: "tiger",
                 hastDuGewusst: [
@@ -847,7 +847,7 @@ LESE_MEISTER.tierTexte = [
             },
             {
                 ueberschrift: "Pandas brauchen Schutz",
-                bild: "Panda",
+                bild: "Panda im Schutzwald",
                 bildtext: "Menschen schützen die Wälder der Pandas.",
                 foto: "panda",
                 hastDuGewusst: [
@@ -960,7 +960,7 @@ LESE_MEISTER.tierTexte = [
             },
             {
                 ueberschrift: "Dick eingepackt",
-                bild: "Schneeaffe",
+                bild: "Dickes Fell",
                 bildtext: "Das dichte Fell hält den Affen warm.",
                 text: [
                     "Ein Schneeaffe wiegt",

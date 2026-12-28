@@ -28,6 +28,7 @@ const APP_DATEIEN = [
     'daten/silben.js',
     'daten/tier-texte.js',
     'daten/silben-texte.js',
+    'daten/zeichnungen.js',
     'daten/bilder.js',
     'daten/fotos.js',
     'daten/reisen.js',
