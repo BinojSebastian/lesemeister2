@@ -22,7 +22,10 @@
    Schuppentierkind, Schuppentier im Wald, Hai, Haizähne, Hai im Dunkeln, Hai springt,
    Hai und Taucher, Fischernetz, Krokodil, Krokodil lauert, Krokodilmaul, Krokodil in der Sonne,
    Krokodilbaby, Krokodil und Huhn, Gecko, Gecko an der Decke, Geckofuß, Geckoschwanz,
-   Gecko in der Nacht, Tokeh ruft
+   Gecko in der Nacht, Tokeh ruft, Ameisenbär, Ameisenbär frisst, Termitenhügel,
+   Ameisenbär schläft, Ameisenbärkind, Ameisenbär steht, Kugelfisch im Riff, Kugelfisch,
+   Kugelfischmaul, Kugelfisch und Barsch, Sandkreis, Taucher am Sandkreis, Glühwürmchen,
+   Leuchten, Weibchen im Gras, Larve und Schnecke, Sommernacht, Garten in der Nacht
 
    Wer ein neues Bild braucht, kann statt eines Namens auch ein Emoji
    eintragen, z. B. bild: "🐘".
@@ -603,6 +606,295 @@ window.LESE_MEISTER = window.LESE_MEISTER || {};   // diese Zeile nicht ändern
     R['Gecko in der Nacht'] = [24, 30, 130];
     S['Tokeh ruft'] = function () { return himmel(['#141f3d', '#24365c', '#33466b']) + sterne(34, 5, 90) + mond(270, 32, 13) + '<rect y="112" width="320" height="74" fill="#4a3324"/>' + strich('M0 128 h320 M0 148 h320 M0 168 h320 M70 112 v16 M210 128 v20 M120 148 v20 M280 148 v20', 'rgba(0,0,0,0.3)', 1.6) + T('g-schraeg', 116, 146, 226, { farben: TOKEH2 }) + ['M232 122 q12 10 2 26', 'M244 114 q20 18 4 42', 'M256 106 q28 26 6 58'].map(function (d) { return strich(d, '#ffd75e', 3, 'opacity="0.85"'); }).join('') + '<g font-family="Verdana, Arial, sans-serif" font-weight="bold" fill="#fff"><text x="206" y="84" font-size="19">Tokeh!</text><text x="252" y="62" font-size="13" opacity="0.8">Tokeh!</text></g>'; };
     R['Tokeh ruft'] = [120, 60, 116];
+
+    // ================================================================ Kapitel 18–20 (Version 3.2)
+
+    // ---------- Der Ameisenbär (Brasilien) ----------
+    // Savanne in Brasilien: gelbes Gras, kleine Bäume, rote Erde
+    function cerrado(abend) {
+        return himmel(abend ? ['#f3a96b', '#f9d29a', '#fdeccb'] : ['#9fd4ec', '#d8eee6', '#fbf0cf']) + (abend ? sonne(64, 60, 16, '#fff0b8') : sonne(276, 30, 11)) + wolke(96, 30, 0.8, 0.7) +
+            huegel(100, 7, abend ? '#b9a06a' : '#b7cd9a', 6) + laubbaum(36, 112, 46, '#7fa35a', '#648a48') + laubbaum(292, 110, 40, '#8bad62', '#6d924e') + laubbaum(250, 108, 26, '#93b56c', '#789a57') +
+            huegel(112, 5, abend ? '#cfa962' : '#d3c67c', 9) + huegel(126, 4, abend ? '#c78f4c' : '#dcb864', 13);
+    }
+    // Termitenhügel: x = Mitte, y = unten, h = Höhe
+    function termiten(x, y, h, loch) {
+        var z = zufall(Math.round(x * 3 + h)), b = h * 0.42, i, out = pfad('M' + r1(x - b) + ' ' + y + ' C' + r1(x - b * 0.92) + ' ' + r1(y - h * 0.34) + ' ' + r1(x - b * 0.66) + ' ' + r1(y - h * 0.52) + ' ' + r1(x - b * 0.5) + ' ' + r1(y - h * 0.8) + ' C' + r1(x - b * 0.4) + ' ' + r1(y - h * 0.98) + ' ' + r1(x - b * 0.1) + ' ' + r1(y - h * 1.04) + ' ' + r1(x + b * 0.08) + ' ' + r1(y - h * 0.96) + ' C' + r1(x + b * 0.3) + ' ' + r1(y - h * 0.88) + ' ' + r1(x + b * 0.34) + ' ' + r1(y - h * 0.7) + ' ' + r1(x + b * 0.56) + ' ' + r1(y - h * 0.56) + ' C' + r1(x + b * 0.84) + ' ' + r1(y - h * 0.38) + ' ' + r1(x + b * 0.94) + ' ' + r1(y - h * 0.2) + ' ' + r1(x + b * 1.02) + ' ' + y + ' Z', '#b5673a');
+        out += pfad('M' + r1(x + b * 0.08) + ' ' + r1(y - h * 0.96) + ' C' + r1(x + b * 0.3) + ' ' + r1(y - h * 0.88) + ' ' + r1(x + b * 0.34) + ' ' + r1(y - h * 0.7) + ' ' + r1(x + b * 0.56) + ' ' + r1(y - h * 0.56) + ' C' + r1(x + b * 0.84) + ' ' + r1(y - h * 0.38) + ' ' + r1(x + b * 0.94) + ' ' + r1(y - h * 0.2) + ' ' + r1(x + b * 1.02) + ' ' + y + ' L' + r1(x + b * 0.3) + ' ' + y + ' C' + r1(x + b * 0.3) + ' ' + r1(y - h * 0.4) + ' ' + r1(x + b * 0.1) + ' ' + r1(y - h * 0.6) + ' ' + r1(x + b * 0.08) + ' ' + r1(y - h * 0.96) + ' Z', 'rgba(80,30,10,0.22)');
+        for (i = 0; i < 9; i++) { var yy = y - h * (0.1 + z() * 0.7), xx = x - h * 0.06 + (z() - 0.5) * b * 1.5 * (1 - 0.72 * (y - yy) / h); out += strich('M' + r1(xx) + ' ' + r1(yy) + ' q' + r1(h * 0.03) + ' ' + r1(-h * 0.03) + ' ' + r1(h * 0.07) + ' 0', 'rgba(90,40,16,0.4)', 1.1); }
+        return out + (loch || '');
+    }
+    function termite(x, y, s, dreh) { return gruppe(x, y, s, strich('M-1 -2 l-2 -2.4 M-1 2 l-2 2.4 M0.6 -2 l0 -2.6 M0.6 2 l0 2.6 M2 -1.8 l1.8 -2.2 M2 1.8 l1.8 2.2', '#a9703a', 0.6) + oval(-2.4, 0, 2.8, 1.9, '#f2dfb4') + kreis(1, 0, 1.4, '#ecd19a') + kreis(3.4, 0, 1.6, '#d9923f'), dreh || 0); }
+    function ameise(x, y, s, dreh) { return gruppe(x, y, s, strich('M-1 -1.6 l-2 -2.4 M-1 1.6 l-2 2.4 M0.6 -1.6 l0 -2.6 M0.6 1.6 l0 2.6 M2 -1.4 l1.8 -2.2 M2 1.4 l1.8 2.2', '#2a1712', 0.6) + oval(-2.6, 0, 2.4, 1.7, '#3a1f18') + kreis(0.8, 0, 1.1, '#4a2a20') + kreis(3, 0, 1.5, '#3a1f18'), dreh || 0); }
+    var BGRAS = ['#c9a64f', '#b8923f', '#d8bb68', '#a98a3c'];
+
+    S['Ameisenbär'] = function () { return cerrado() + termiten(286, 132, 44) + termiten(30, 128, 30) + T('n-ab-geht', 156, 168, 268, { boden: { w: 0.44 } }) + gras(0, 60, 184, 12, 20, BGRAS, 4) + gras(262, 322, 184, 12, 22, BGRAS, 8); };
+    R['Ameisenbär'] = [176, 62, 116];
+    // Zunge mit klebenden Termiten
+    S['Ameisenbär frisst'] = function () {
+        var o = cerrado() + termiten(24, 128, 34) + T('n-ab-rechts', 122, 168, 226, { boden: { w: 0.44 } }) + termiten(292, 172, 96);
+        o += pfad('M262 158 C258 144 262 130 274 126 C286 122 300 128 304 140 C306 152 298 162 284 164 C274 166 264 164 262 158 Z', '#4a2413') + pfad('M268 158 C266 146 270 136 280 133 C290 132 298 138 299 146 C298 156 290 161 280 161 C274 161 270 160 268 158 Z', '#2f150a');
+        o += strich('M230 148 C246 156 262 158 286 150', '#c9556a', 3.4) + strich('M232 147.4 C248 154.6 262 156.6 284 149', '#ef93a2', 1.2);
+        o += termite(250, 153, 1.2, 14) + termite(262, 156, 1.15, 2) + termite(274, 153.6, 1.2, -14) + termite(290, 142, 1.1, 40) + termite(281, 139, 1.0, -30) + termite(256, 169, 1.1, 200) + termite(238, 173, 1.05, 170) + termite(312, 120, 1, 60) + termite(276, 112, 1, -60);
+        return o + gras(0, 40, 184, 9, 18, BGRAS, 4);
+    };
+    R['Ameisenbär frisst'] = [184, 74, 104];
+
+    // Mit den Krallen am Termitenhügel
+    S['Termitenhügel'] = function () {
+        var o = cerrado() + termiten(26, 126, 30) + pfad('M140 178 C158 156 176 142 198 130 C220 116 226 74 246 54 C258 42 274 44 282 60 C294 84 298 112 312 128 C318 136 324 140 330 142 L330 190 L140 190 Z', '#b5673a') + pfad('M262 47 C272 46 278 52 282 60 C294 84 298 112 312 128 C318 136 324 140 330 142 L330 190 L286 190 C292 150 280 90 262 47 Z', 'rgba(80,30,10,0.22)');
+        o += strich('M244 78 q4 -4 9 0 M256 96 q4 -4 9 0 M232 108 q4 -4 9 0 M272 118 q4 -4 9 0 M288 140 q4 -4 9 0 M262 66 q4 -4 9 0', 'rgba(90,40,16,0.4)', 1.3);
+        o += pfad('M200 160 C198 144 212 132 232 130 C252 129 268 138 268 154 C268 168 250 174 232 174 C214 174 202 170 200 160 Z', '#4a2413') + pfad('M208 159 C208 147 218 138 233 137 C249 136 260 143 260 154 C259 165 247 169 233 169 C218 169 209 167 208 159 Z', '#2f150a');
+        o += termite(252, 146, 1.1, 30) + termite(222, 144, 1, -40) + termite(250, 160, 1, 170) + termite(274, 132, 1.1, -50) + termite(282, 150, 1, 60) + termite(240, 120, 1, -100);
+        o += T('n-ab-geht', 122, 172, 240, { boden: { w: 0.32, x: -40 } });
+        o += pfad('M192 176 C200 166 214 170 222 168 C234 164 250 170 262 167 C276 164 290 172 300 178 L300 190 L186 190 Z', '#a35a31');
+        return o + [[134, 166, 3], [127, 171, 2.4], [121, 163, 2], [140, 172, 2.2], [114, 170, 1.8], [146, 162, 1.7]].map(function (c) { return pfad('M' + (c[0] - c[2]) + ' ' + c[1] + ' l' + c[2] + ' ' + (-c[2]) + ' l' + r1(c[2] * 1.1) + ' ' + r1(c[2] * 0.7) + ' l' + r1(-c[2] * 0.5) + ' ' + r1(c[2] * 1.1) + ' Z', '#b5673a'); }).join('');
+    };
+    R['Termitenhügel'] = [168, 44, 132];
+
+    // Schlafender Ameisenbär: der Schwanz liegt wie eine Decke über dem Körper
+    S['Ameisenbär schläft'] = function () {
+        var z = zufall(12), i, t, x, y, l, f = ['#3b312b', '#4a3c33', '#5e4c3f', '#6f5a4a', '#867059'];
+        var o = himmel(['#5f5a8f', '#c98a9a', '#f3bf95', '#fbe2b8']) + sonne(48, 74, 12, '#ffe0a0') + huegel(100, 7, '#8d7a78', 6) + laubbaum(286, 114, 62, '#5d7353', '#4a5f45') + laubbaum(18, 112, 34, '#6b8059', '#566b49') + huegel(112, 4, '#b08f5e', 9) + huegel(126, 4, '#c39a55', 13) + gras(20, 110, 136, 26, 26, ['#b8924a', '#a17d3c', '#cba75c'], 4) + gras(210, 310, 138, 26, 28, ['#b8924a', '#a17d3c', '#cba75c'], 7);
+        o += '<g transform="translate(0 -8)">' + oval(162, 158, 134, 22, '#9a7440') + oval(162, 160, 122, 17, '#7d5c32');
+        // Körper, Kopf und Vorderpfote
+        o += pfad('M70 154 C64 122 96 92 144 88 C196 84 246 100 262 132 C270 148 262 160 246 164 C196 172 104 172 82 166 C74 164 71 160 70 154 Z', '#3b312b');
+        o += pfad('M104 132 C92 120 78 122 66 132 C50 144 34 152 22 160 C18 164 21 168 27 167 C42 165 58 164 74 164 C90 164 106 158 110 146 Z', '#867059') + pfad('M104 146 C88 152 62 156 40 160 C32 162 24 164 21 164 C22 167 24 167 27 167 C42 165 58 164 74 164 C90 164 106 158 110 146 Z', '#5e4c3f') + oval(25, 163, 2.4, 1.9, '#120e0c') + strich('M70 143 q4.5 4 9 0.6', '#1f1a17', 1.8) + strich('M70 138 q5 -3 10 0', '#b59c7d', 1.2) + oval(93, 129, 3.6, 5.6, '#a48b6e', 30) + oval(93.6, 130, 2, 3.6, '#3b312b', 30);
+        o += pfad('M96 160 C84 158 68 162 58 168 C54 172 58 176 66 176 C80 176 96 174 106 170 Z', '#cdb897') + pfad('M76 161 L84 160 L86 175 L77 176 Z', '#2a211c') + pfad('M60 168 C52 166 44 169 40 174 C48 172 54 174 58 175 Z M62 172 C54 172 47 175 45 179 C52 177 58 178 62 177 Z', '#f3e8cd', 'stroke="#7a6553" stroke-width="0.6"');
+        // Schwanzhaare: von hinten oben über den Körper
+        o += pfad('M112 122 C132 94 176 78 212 86 C244 92 268 112 282 128 C272 130 262 140 260 158 C230 166 150 170 118 162 C106 152 106 134 112 122 Z', '#4a3c33');
+        for (i = 0; i < 300; i++) {
+            t = z(); x = 276 - 166 * t; y = 131 - 47 * Math.sin(Math.PI * (0.06 + 0.76 * t)) + z() * 16; l = 34 + 22 * Math.sin(Math.PI * t) + z() * 18;
+            o += strich('M' + r1(x + 12) + ' ' + r1(y) + ' C' + r1(x) + ' ' + r1(y - 5) + ' ' + r1(x - 11 - z() * 6) + ' ' + r1(y + l * 0.35) + ' ' + r1(x - 9 - z() * 12) + ' ' + r1(Math.min(171 + z() * 3, y + l)), f[Math.floor(z() * 5)], r1(1 + z() * 1.5));
+        }
+        for (i = 0; i < 60; i++) { t = z(); x = 272 - 158 * t; y = 129 - 47 * Math.sin(Math.PI * (0.06 + 0.76 * t)) + z() * 8; o += strich('M' + r1(x + 10) + ' ' + r1(y + 1) + ' C' + r1(x) + ' ' + r1(y - 3) + ' ' + r1(x - 10) + ' ' + r1(y + 12) + ' ' + r1(x - 11) + ' ' + r1(y + 22 + z() * 16), '#a48b6e', 0.9, 'opacity="0.8"'); }
+        return o + '</g>' + gras(60, 320, 186, 34, 20, ['#a17d3c', '#8f6d33', '#b8924a'], 15) + '<g fill="#fff" opacity="0.9" font-family="Verdana, sans-serif" font-weight="bold">' + '<text x="42" y="120" font-size="13">Z</text><text x="54" y="104" font-size="16">Z</text><text x="68" y="84" font-size="20">Z</text></g>';
+    };
+    R['Ameisenbär schläft'] = [30, 60, 120];
+
+    // Mutter mit Jungem auf dem Rücken
+    S['Ameisenbärkind'] = function () {
+        var o = cerrado() + termiten(30, 128, 40) + termiten(298, 130, 30) + T('n-ab-geht', 160, 170, 268, { flip: true, boden: { w: 0.42 } });
+        // das Junge: gleiche Zeichnung, nur Oberkörper, Kopf, Schwanz und ein Vorderbein
+        o += T('n-ab-geht', 170, 107, 132, { flip: true, dreh: 9, farben: ['#2c2420', '#4c3f36', '#74604f', '#9c846a', '#c8b08e', '#efe3c9'], form: 'M-20 -20 L1220 -20 L1220 440 L1130 440 L900 262 L872 300 L866 430 L720 430 L730 300 L700 262 L560 250 L420 280 L330 350 L200 430 L-20 430 Z' });
+        return o + gras(0, 70, 184, 12, 20, BGRAS, 4) + gras(256, 322, 184, 12, 22, BGRAS, 8);
+    };
+    R['Ameisenbärkind'] = [66, 56, 120];
+
+    // Aufrecht auf den Hinterbeinen (ganz von Hand)
+    function stehbaer(x, y, s) {
+        var z = zufall(5), i, a, h = '';
+        var kr = function (px, py, w) { return '<g transform="translate(' + px + ' ' + py + ') rotate(' + w + ') scale(0.86)">' + pfad('M0 -4 C10 -9 20 -6 25 2 C17 -2 9 -1 1 1 Z M1 0 C12 -3 21 1 25 10 C17 5 9 4 1 5 Z M0 4 C10 4 17 9 19 17 C12 11 6 9 -1 8 Z', '#f3e8cd', 'stroke="#7a6553" stroke-width="0.7"') + '</g>'; };
+        // Schwanz als Stütze
+        h += pfad('M-8 -46 C-40 -48 -78 -28 -96 -6 C-102 2 -96 7 -84 5 C-56 6 -26 4 -4 -6 Z', '#3b312b');
+        for (i = 0; i < 40; i++) { a = z(); h += strich('M' + r1(-10 - a * 60) + ' ' + r1(-42 + a * 22 + z() * 14) + ' q' + r1(-14 - z() * 8) + ' ' + r1(8 + z() * 6) + ' ' + r1(-20 - z() * 8) + ' ' + r1(20 + z() * 8), ['#5e4c3f', '#6f5a4a', '#867059', '#4a3c33'][i % 4], r1(1.2 + z())); }
+        // Hinterbeine und Füße
+        h += pfad('M-24 -46 C-32 -30 -32 -12 -28 -2 L-6 -2 C-4 -14 0 -26 2 -38 Z M4 -40 C6 -26 8 -14 8 -2 L30 -2 C34 -14 34 -32 26 -46 Z', '#2a211c') + pfad('M-30 -10 C-20 -14 -8 -12 -6 -4 C-6 2 -14 3 -24 3 C-34 3 -38 0 -36 -4 Z M8 -10 C16 -14 28 -12 32 -6 C36 0 32 3 22 3 C12 3 6 2 6 -3 Z', '#867059') + strich('M-35 1 l-4 1.4 M-30 2.6 l-3.4 1.8 M-24 3 l-2.4 2 M24 3 l2.4 2 M30 2 l3.4 1.6 M33 0 l4 1', '#f3e8cd', 1.8);
+        // Körper
+        h += pfad('M-27 -36 C-34 -62 -28 -94 -10 -108 C4 -116 20 -110 26 -94 C33 -72 32 -48 24 -34 C10 -26 -14 -26 -27 -36 Z', '#2a211c') + pfad('M-27 -36 C-34 -62 -28 -94 -10 -108 C-14 -86 -18 -60 -14 -33 C-19 -33 -24 -34 -27 -36 Z', '#867059') + pfad('M-22 -36 C-28 -60 -23 -90 -10 -104 C-14 -84 -17 -58 -14 -34 Z', '#6f5a4a');
+        for (i = 0; i < 46; i++) { a = z(); h += strich('M' + r1(-12 + z() * 34) + ' ' + r1(-96 + a * 56) + ' q' + r1(-2 + z() * 2) + ' 6 ' + r1(-1 + z() * 2) + ' ' + r1(9 + z() * 5), ['#3b312b', '#43372f', '#1f1a17'][i % 3], r1(0.9 + z() * 0.7)); }
+        h += strich('M-6 -104 C-12 -84 -8 -64 6 -50', '#efe3c9', 2.6) + strich('M14 -100 C10 -84 14 -68 24 -58', '#cdb897', 2, 'opacity="0.7"');
+        // Arme mit Krallen
+        var arm = function (d, d2, bd, px, py, w) { return strich(d, '#a48b6e', 17) + '<g transform="translate(0 -2.6)">' + strich(d, '#cdb897', 11) + '</g>' + strich(d2, '#e3d4b6', 2, 'opacity="0.8"') + strich(bd, '#2a211c', 14, 'style="stroke-linecap:butt"') + kr(px, py, w) + '<g transform="rotate(' + w + ' ' + px + ' ' + py + ')">' + oval(px - 5, py, 9, 7.2, '#867059') + oval(px - 5, py - 2, 6.5, 3.8, '#a48b6e', 0, 0.6) + '</g>'; };
+        h += arm('M-12 -86 C-28 -92 -44 -96 -58 -92 C-66 -92 -70 -98 -73 -105', 'M-22 -94 C-34 -98 -46 -100 -56 -98', 'M-68 -96 L-74 -106', -78, -114, 242);
+        h += arm('M16 -82 C28 -76 40 -66 52 -63 C58 -62 64 -64 69 -67', 'M24 -82 C32 -78 40 -72 48 -69', 'M61 -63 L71 -68', 79, -72, -24);
+        // Kopf
+        h += pfad('M-13 -104 C-14 -120 0 -130 14 -128 C36 -124 60 -112 78 -98 C82 -94 78 -90 73 -92 C54 -100 34 -102 18 -98 C6 -94 -10 -94 -13 -104 Z', '#867059') + pfad('M-13 -104 C-4 -106 8 -108 22 -108 C42 -108 62 -102 78 -98 C82 -94 78 -90 73 -92 C54 -100 34 -102 18 -98 C6 -94 -10 -94 -13 -104 Z', '#5e4c3f') + oval(4, -125, 4.4, 6.6, '#a48b6e', -24) + oval(4.6, -124, 2.4, 4.2, '#3b312b', -24) + kreis(24, -114, 3, '#120d0a') + kreis(23.2, -115, 1, '#fff') + strich('M19 -118 q4 -3 9 0', '#cdb897', 1.4) + oval(76, -95.4, 2, 1.6, '#120e0c');
+        return gruppe(x, y, s, h);
+    }
+    S['Ameisenbär steht'] = function () { return cerrado(true) + termiten(22, 128, 36) + oval(108, 170, 78, 6, '#1c2a14', 0, 0.22) + stehbaer(116, 169, 1.12) + T('n-puma', 270, 170, 96, { flip: true, boden: {} }) + gras(0, 40, 184, 9, 18, BGRAS, 4) + gras(180, 216, 184, 8, 16, BGRAS, 8); };
+    R['Ameisenbär steht'] = [28, 12, 150];
+
+    // ---------- Der Kugelfisch (Japan) ----------
+    var LAGUNE = ['#a5e3e6', '#58bcd2', '#2b8fb8', '#1d6c9a'];
+    function kpunkte(l, f) { return l.map(function (p) { return oval(p[0], p[1], p[2], p[2] * 0.86, f || '#2a2018', p[3] || 0); }).join(''); }
+    function flosse(d, farbe, rand, strahlen) { return pfad(d, farbe, 'stroke="' + rand + '" stroke-width="1" stroke-linejoin="round"') + strich(strahlen, rand, 0.9, 'opacity="0.75"'); }
+    // schwimmender Kugelfisch, schaut nach links (nach einem Foto des Schwarzfleck-Kugelfischs)
+    function kfisch(x, y, s, dreh, ruhig) {
+        var k = neu(), v = verlauf(['#d9b469', ['#f0d999', 0.4], ['#fbf2d6', 0.68], '#ffffff']), d = 'M-80 -7 C-74 -13 -70 -21 -60 -27 C-34 -42 8 -41 38 -26 C54 -18 64 -12 78 -9 L78 9 C64 13 54 19 42 25 C16 39 -28 38 -54 23 C-64 17 -74 10 -80 5 C-83 2 -83 -4 -80 -7 Z';
+        var h = flosse('M74 -10 C88 -20 100 -26 112 -26 C120 -10 120 12 111 28 C99 27 86 20 74 10 Z', '#f3c64f', '#b98426', 'M80 -6 L108 -18 M81 -2 L113 -7 M81 2 L113 6 M80 6 L108 19') + pfad('M112 -26 C120 -10 120 12 111 28 L107 27 C115 12 115 -9 108 -25 Z', '#fffbe8');
+        h += flosse('M36 -26 C40 -44 54 -54 68 -49 C70 -38 64 -24 54 -18 Z', '#7a4a22', '#4d2c12', 'M42 -27 L58 -47 M47 -24 L64 -42 M51 -21 L66 -34') + flosse('M40 24 C42 40 54 50 66 45 C68 34 62 22 54 18 Z', '#e9b444', '#a8741f', 'M45 26 L56 43 M49 24 L62 38 M52 21 L65 31');
+        h += v[0] + '<defs><clipPath id="' + k + '"><path d="' + d + '"/></clipPath></defs>' + pfad(d, v[1]) + '<g clip-path="url(#' + k + ')">' + oval(-52, -14, 17, 14, '#8a5a28', -14, 0.75) + oval(-84, -2, 13, 12, '#7a4a20') + pfad('M-72 -30 C-66 -16 -66 -2 -72 14 L-66 16 C-59 0 -59 -18 -64 -32 Z', '#fffdf2') + oval(-14, 0, 15, 13, '#a4763a', 0, 0.45) + pfad('M-90 8 C-40 44 20 44 80 8 L80 50 L-90 50 Z', 'rgba(120,80,30,0.08)') + '</g>';
+        h += kpunkte([[-30, -28, 2.6], [-6, -20, 3.6], [8, -8, 2.8], [22, -20, 2.2], [32, 2, 3.2], [48, -8, 2.2], [2, 16, 2.4], [-30, 18, 2], [20, 14, 1.8], [-46, 10, 1.6], [60, 2, 1.7]]);
+        h += flosse('M-20 -8 C-8 -18 6 -18 10 -8 C12 4 2 16 -10 18 C-18 12 -22 2 -20 -8 Z', '#f3cf6b', '#b98426', 'M-16 -4 L6 -12 M-16 0 L9 -4 M-15 5 L6 6 M-13 10 L-1 14');
+        h += kreis(-52, -13, 9, '#5a3614') + kreis(-52, -13, 7.4, '#f6e3b4') + kreis(-53, -13, 4.8, '#17100a') + kreis(-54.8, -15, 1.7, '#fff');
+        h += pfad('M-83 -4 L-77 -5 L-77 0 L-83 0 Z M-83 0.8 L-77 0.8 L-77 4.6 L-82 4.4 Z', '#fffef6', 'stroke="#8d8068" stroke-width="0.5"') + strich('M-77 0.4 C-72 1.6 -69 0 -67 -3', '#4d2c12', 1.4);
+        return gruppe(x, y, s, h, dreh || 0);
+    }
+    // aufgeblasen: rund wie ein Ball, Stacheln stehen ab
+    function kball(x, y, s, dreh) {
+        var k = neu(), i, j, a, r, z = zufall(6), v = verlauf(['#cfa355', ['#ecd08a', 0.3], ['#fbf0cf', 0.55], ['#ffffff', 0.8], '#eef3f4']), h = '', d = 'M-50 -26 C-44 -52 -14 -66 14 -60 C44 -54 62 -30 62 0 C62 36 32 62 -4 62 C-40 62 -66 36 -64 4 C-63 -8 -58 -18 -50 -26 Z';
+        h += flosse('M56 -16 C70 -30 84 -36 96 -33 C104 -18 103 4 94 18 C82 16 68 8 58 2 Z', '#f3c64f', '#b98426', 'M64 -14 L91 -27 M66 -9 L98 -14 M66 -4 L98 0 M64 0 L92 12') + pfad('M96 -33 C104 -18 103 4 94 18 L90 17 C98 4 99 -17 92 -33 Z', '#fffbe8') + flosse('M26 -56 C28 -72 40 -80 52 -76 C54 -64 50 -52 42 -44 Z', '#7a4a22', '#4d2c12', 'M31 -57 L43 -74 M36 -53 L50 -68') + flosse('M36 48 C40 62 52 68 62 62 C62 52 56 42 48 36 Z', '#e9b444', '#a8741f', 'M41 48 L52 63 M46 43 L60 55');
+        for (i = 0; i < 46; i++) { a = i / 46 * Math.PI * 2 + 0.05; if (a > 2.95 && a < 3.95) continue; var ex = Math.cos(a), ey = Math.sin(a), R0 = a > 3.9 && a < 4.5 ? 55 + (a - 3.9) * 9 : 60 + (ey > 0.2 ? 1 : 0), l = 7.5 + z() * 3; h += pfad('M' + r1(ex * R0 - ey * 1.7 - 1) + ' ' + r1(ey * R0 + ex * 1.7) + ' L' + r1(ex * (R0 + l) - 1) + ' ' + r1(ey * (R0 + l)) + ' L' + r1(ex * R0 + ey * 1.7 - 1) + ' ' + r1(ey * R0 - ex * 1.7) + ' Z', ey < -0.3 ? '#e8cf95' : '#fffdf4', 'stroke="#b99b5c" stroke-width="0.5"'); }
+        h += v[0] + '<defs><clipPath id="' + k + '"><path d="' + d + '"/></clipPath></defs>' + pfad(d, v[1]) + '<g clip-path="url(#' + k + ')">' + oval(-24, -26, 20, 16, '#8a5a28', -12, 0.7) + oval(-58, -14, 18, 15, '#7a4a20') + pfad('M-50 -44 C-40 -30 -38 -14 -42 2 L-34 2 C-28 -14 -30 -32 -40 -48 Z', '#fffdf2') + oval(14, -12, 18, 15, '#a4763a', 0, 0.4) + '</g>';
+        for (j = 0; j < 7; j++) for (i = 0; i < 12; i++) { a = i / 12 * 6.283 + j * 0.31; r = 14 + j * 6.8; var px = Math.cos(a) * r * 1.02 + 2, py = Math.sin(a) * r + 2; if ((px < -8 && py < 8 && py > -44) || (px > -4 && px < 34 && py > -28 && py < 8)) continue; h += strich('M' + r1(px) + ' ' + r1(py) + ' l' + r1(Math.cos(a) * 3.4) + ' ' + r1(Math.sin(a) * 3.4), py < 6 ? '#9a7434' : '#b7b3a4', 1.1); }
+        h += kpunkte([[2, -46, 3], [26, -40, 3.6], [44, -20, 3], [-6, 30, 2.6], [20, 40, 2.4], [46, 16, 2.6], [-32, 34, 2.2]]);
+        h += flosse('M2 -20 C14 -30 28 -28 31 -18 C32 -6 22 6 10 7 C2 0 -1 -10 2 -20 Z', '#f3cf6b', '#b98426', 'M6 -15 L27 -23 M6 -11 L30 -15 M7 -6 L28 -6 M9 -1 L20 3');
+        h += kreis(-24, -26, 11, '#5a3614') + kreis(-24, -26, 9, '#f6e3b4') + kreis(-25, -26, 5.8, '#17100a') + kreis(-27.4, -28.6, 2.1, '#fff');
+        h += oval(-61, -11, 5.4, 6.4, '#4d2c12') + pfad('M-66 -15 L-58 -15.6 L-58 -11.6 L-66 -11.6 Z M-66 -10.6 L-58 -10.6 L-58 -6.6 L-65 -7 Z', '#fffef6', 'stroke="#8d8068" stroke-width="0.5"') + strich('M-62 -15.4 L-62 -7', '#8d8068', 0.6);
+        return gruppe(x, y, s, h, dreh || 0);
+    }
+    // Korallenriff am Meeresboden
+    function koralle(x, y, h, farbe, dunkel, s) {
+        var z = zufall(s || Math.round(x)), out = '';
+        (function zweig(px, py, w, l, dick) { var nx = px + Math.cos(w) * l, ny = py + Math.sin(w) * l; out += strich('M' + r1(px) + ' ' + r1(py) + ' L' + r1(nx) + ' ' + r1(ny), farbe, r1(dick)); if (l > h * 0.16) { zweig(nx, ny, w - 0.34 - z() * 0.24, l * 0.72, dick * 0.76); zweig(nx, ny, w + 0.34 + z() * 0.24, l * 0.72, dick * 0.76); } else out += kreis(nx, ny, dick * 0.62, 'rgba(255,255,255,0.45)'); })(x, y, -1.57, h * 0.36, h * 0.13);
+        return oval(x, y, h * 0.22, h * 0.07, dunkel) + out;
+    }
+    function hirnkoralle(x, y, b, farbe) { var out = pfad('M' + r1(x - b / 2) + ' ' + y + ' C' + r1(x - b * 0.52) + ' ' + r1(y - b * 0.46) + ' ' + r1(x + b * 0.52) + ' ' + r1(y - b * 0.46) + ' ' + r1(x + b / 2) + ' ' + y + ' Z', farbe), i; for (i = -2; i <= 2; i++) out += strich('M' + r1(x + i * b * 0.17) + ' ' + r1(y - 2) + ' q' + r1(b * 0.05) + ' ' + r1(-b * 0.06) + ' 0 ' + r1(-b * 0.12) + ' t0 ' + r1(-b * 0.1), 'rgba(80,20,40,0.28)', 1.4); return out; }
+    function riff() { return pfad('M-5 158 C40 146 80 160 130 154 C190 146 240 160 325 148 L325 186 L-5 186 Z', '#d9c596') + pfad('M-5 168 C60 160 120 172 190 166 C250 160 290 170 325 164 L325 186 L-5 186 Z', '#e8d9b0'); }
+
+    S['Kugelfisch im Riff'] = function () {
+        return meer(LAGUNE) + '<g opacity="0.45">' + pfad('M-5 140 C30 110 60 122 90 136 C130 120 170 138 210 126 C250 104 290 126 325 112 L325 186 L-5 186 Z', '#3f8fae') + '</g>' + riff() + koralle(34, 160, 62, '#ef7d86', '#c9606c', 3) + koralle(294, 158, 70, '#f2a45c', '#cf8040', 9) + hirnkoralle(86, 168, 46, '#d98ab0') + hirnkoralle(246, 172, 54, '#8fbf8a') + seegras(128, 170, 34, '#3f8f6a') + seegras(200, 172, 28, '#4a9c74') + koralle(268, 172, 30, '#c77fd0', '#9d5aa8', 4) +
+            fisch(268, 44, 16, '#f0c04a', true) + fisch(288, 56, 14, '#f0c04a', true) + fisch(252, 58, 13, '#f0c04a', true) + fisch(44, 36, 15, '#ef7f4a', false) + kfisch(164, 92, 1.06, -3) + blasen([[62, 74, 3], [56, 62, 2.2], [64, 52, 1.7]]);
+    };
+    R['Kugelfisch im Riff'] = [66, 34, 116];
+    S['Kugelfisch'] = function () {
+        return meer(LAGUNE) + riff() + koralle(28, 162, 50, '#ef7d86', '#c9606c', 3) + hirnkoralle(284, 170, 60, '#d98ab0') + koralle(300, 160, 44, '#f2a45c', '#cf8040', 9) + seegras(58, 172, 30, '#3f8f6a') + kball(166, 88, 1.16, 4) + blasen([[70, 62, 3.2], [62, 48, 2.4], [70, 36, 1.8], [54, 76, 2]]);
+    };
+    R['Kugelfisch'] = [82, 6, 164];
+    // Gesicht von vorn: vier Zahnplatten wie ein Schnabel, davor eine geknackte Muschel
+    function muschel(x, y, s, dreh, f) { var i, o = pfad('M-20 6 C-22 -8 -8 -20 4 -19 C16 -18 24 -6 21 6 C10 11 -10 11 -20 6 Z', f || '#3f4a78'); for (i = 0; i < 4; i++) o += strich('M' + (-16 + i * 2.4) + ' ' + (5 - i * 0.4) + ' C' + (-15 + i * 4) + ' ' + (-5 - i * 2.4) + ' ' + (-3 + i * 3) + ' ' + (-14 + i * 1.8) + ' ' + (5 + i * 3) + ' ' + (-14 + i * 3), 'rgba(255,255,255,0.35)', 0.9); return gruppe(x, y, s, o, dreh); }
+    S['Kugelfischmaul'] = function () {
+        var k = neu(), v = verlauf(['#cfa355', ['#ecd08a', 0.35], ['#fbf0cf', 0.62], '#ffffff']), o = meer(LAGUNE) + riff() + koralle(26, 164, 56, '#ef7d86', '#c9606c', 3) + seegras(292, 172, 36, '#3f8f6a') + hirnkoralle(296, 178, 60, '#d98ab0');
+        o += flosse('M150 -2 C146 -20 166 -26 178 -14 C182 -4 180 8 176 18 L146 18 Z', '#7a4a22', '#4d2c12', 'M156 14 L158 -14 M166 14 L170 -14') + flosse('M76 92 C56 68 34 66 24 78 C20 98 32 124 54 136 C68 134 78 116 76 92 Z', '#f3cf6b', '#b98426', 'M68 94 L32 80 M66 102 L28 96 M66 110 L36 114 M68 118 L48 130') + flosse('M244 92 C264 68 286 66 296 78 C300 98 288 124 266 136 C252 134 242 116 244 92 Z', '#f3cf6b', '#b98426', 'M252 94 L288 80 M254 102 L292 96 M254 110 L284 114 M252 118 L272 130');
+        o += v[0] + '<defs><clipPath id="' + k + '"><ellipse cx="160" cy="92" rx="92" ry="82"/></clipPath></defs>' + oval(160, 92, 92, 82, v[1]) + '<g clip-path="url(#' + k + ')">' + oval(110, 62, 33, 28, '#8a5a28', -14, 0.7) + oval(210, 62, 33, 28, '#8a5a28', 14, 0.7) + pfad('M104 84 C130 66 190 66 216 84 C196 92 124 92 104 84 Z', '#fffdf2') + oval(160, 116, 58, 42, '#7a4a20') + '</g>';
+        o += kpunkte([[160, 26, 5], [132, 24, 3.4], [190, 30, 4], [84, 100, 4], [238, 96, 4.4], [92, 134, 3.4], [230, 132, 3.6], [150, 44, 2.6]]);
+        [[112, 60, 1], [208, 60, -1]].forEach(function (a) { o += kreis(a[0], a[1], 19, '#5a3614') + kreis(a[0], a[1], 16, '#f6e3b4') + kreis(a[0] + a[2] * 3, a[1] + 4, 10, '#17100a') + kreis(a[0] + a[2] * 3 - 4, a[1] - 1, 3.6, '#fff'); });
+        // Maul mit vier Zähnen
+        o += pfad('M118 112 C120 92 200 92 202 112 C204 140 184 152 160 152 C136 152 116 140 118 112 Z', '#a8663a') + pfad('M125 113 C128 98 192 98 195 113 C196 134 180 145 160 145 C140 145 124 134 125 113 Z', '#3a1a14') + oval(160, 138, 20, 6, '#c9606c');
+        o += pfad('M122 110 C126 95 146 92 159.4 92 L159.4 130 C148 128 134 124 127 119 C123 116 121 114 122 110 Z M160.6 92 C174 92 194 95 198 110 C199 114 197 116 193 119 C186 124 172 128 160.6 130 Z', '#fffef6', 'stroke="#b9ab8c" stroke-width="1.1" stroke-linejoin="round"') + pfad('M130 136 C138 128 150 131 159.4 133 L159.4 149 C147 149 136 146 130 136 Z M160.6 133 C170 131 182 128 190 136 C184 146 173 149 160.6 149 Z', '#fffef6', 'stroke="#b9ab8c" stroke-width="1.1" stroke-linejoin="round"') + pfad('M122 110 C126 95 146 92 159.4 92 L159.4 98 C146 98 130 101 127 119 C123 116 121 114 122 110 Z M160.6 92 C174 92 194 95 198 110 L197 114 C190 101 174 98 160.6 98 Z', 'rgba(150,120,70,0.18)');
+        o += muschel(232, 148, 1.05, 24) + muschel(268, 156, 0.8, -150, '#4d5a8c') + [[212, 137, 3], [204, 150, 2.2], [252, 136, 2.4], [220, 162, 2]].map(function (c) { return pfad('M' + (c[0] - c[2]) + ' ' + c[1] + ' l' + c[2] + ' ' + (-c[2]) + ' l' + c[2] * 1.2 + ' ' + c[2] * 0.8 + ' l' + (-c[2] * 0.6) + ' ' + c[2] + ' Z', '#3f4a78'); }).join('');
+        return o + blasen([[92, 156, 3], [84, 146, 2.2], [300, 40, 2.6], [308, 28, 1.8]]);
+    };
+    R['Kugelfischmaul'] = [82, 6, 156];
+    S['Kugelfisch und Barsch'] = function () {
+        return meer(['#7fd0dc', '#3fa3c4', '#1f749f', '#154f7a']) + riff() + koralle(300, 162, 54, '#ef7d86', '#c9606c', 3) + hirnkoralle(40, 174, 60, '#8fbf8a') + koralle(164, 166, 34, '#c77fd0', '#9d5aa8', 6) + seegras(118, 172, 30, '#3f8f6a') + T('n-barsch', 90, 134, 168, {}) + kfisch(243, 70, 0.63, -2) + blasen([[186, 58, 2.6], [180, 48, 2], [186, 38, 1.5]]) + fisch(200, 150, 13, '#f0c04a', false) + fisch(218, 158, 12, '#f0c04a', false);
+    };
+    R['Kugelfisch und Barsch'] = [184, 8, 130];
+
+    // Kreis im Sand (Weißpunkt-Kugelfisch vor Japan): zwei Ringe aus Wällen und Tälern, innen feiner Sand
+    function sandkreis(x, y, rx, ry, n) {
+        var i, a, z = zufall(8), out = oval(x, y, rx * 1.05, ry * 1.06, '#c9ad72') + oval(x, y, rx, ry, '#b9985c'), P = function (r, w) { return r1(x + Math.cos(w) * rx * r) + ' ' + r1(y + Math.sin(w) * ry * r); };
+        [[0.36, 0.7, n, 0], [0.7, 1.03, n, 0]].forEach(function (g) {
+            for (i = 0; i < g[2]; i++) {
+                a = (i + 0.5) / g[2] * 6.2832; var w = 3.1416 / g[2] * 0.86, m = (g[0] + g[1]) / 2;
+                out += pfad('M' + P(g[0], a) + ' Q' + P(m, a + w * 1.25) + ' ' + P(g[1], a + w * 0.5) + ' Q' + P(g[1] + 0.035, a) + ' ' + P(g[1], a - w * 0.5) + ' Q' + P(m, a - w * 1.25) + ' ' + P(g[0], a) + ' Z', '#efdcab');
+                out += pfad('M' + P(g[0], a) + ' Q' + P(m, a + w * 1.25) + ' ' + P(g[1], a + w * 0.5) + ' Q' + P(g[1] + 0.02, a + w * 0.2) + ' ' + P(g[1] - 0.02, a) + ' Z', Math.cos(a - 0.9) > 0 ? 'rgba(255,255,255,0.4)' : 'rgba(110,75,30,0.24)');
+                if (g[0] > 0.6 && i % 2) out += oval(x + Math.cos(a) * rx * 0.97, y + Math.sin(a) * ry * 0.97, 1.5, 1.1, '#fffdf4');
+            }
+        });
+        out += oval(x, y, rx * 0.37, ry * 0.37, '#e8d3a0') + oval(x, y, rx * 0.33, ry * 0.33, '#f3e4bd');
+        for (i = 0; i < 26; i++) { a = z() * 6.283; var r = Math.sqrt(z()) * 0.27; out += strich('M' + P(r, a) + ' q' + r1(3 - z() * 6) + ' ' + r1(1.6 - z() * 3.2) + ' ' + r1(5 - z() * 10) + ' ' + r1(1 - z() * 2), '#cdb27a', 0.9); }
+        return out;
+    }
+    // der kleine Baumeister: sandfarben mit weißen Punkten
+    function sandfisch(x, y, s, flip, dreh) {
+        var h = pfad('M22 -2.6 C27 -8 32 -9 36 -8 C38 -2 38 4 35.6 9 C31 9 26 6 22 2.6 Z', '#d9b97c', 'stroke="#5e4420" stroke-width="1"') + pfad('M8 -9 C10 -16 15 -18 20 -15 C20 -10 16 -7 13 -6 Z', '#b8935a', 'stroke="#5e4420" stroke-width="1"') + pfad('M9 8 C10 14 15 17 20 14 C20 9 16 6 13 5 Z', '#d9b97c', 'stroke="#5e4420" stroke-width="1"') + pfad('M-25 -1.6 C-21 -8 -12 -12 0 -11 C10 -10 17 -5 23 -3 L23 3 C16 6 8 10 -2 10.6 C-14 11 -22 6 -25 1.6 Z', '#96703c', 'stroke="#5e4420" stroke-width="1.6"') + pfad('M-25 1 C-16 5 6 5 23 1 L23 3 C16 6 8 10 -2 10.6 C-14 11 -22 6 -25 1.6 Z', '#fdf6e0');
+        h += [[-10, -7], [-4, -8.4], [2, -7.6], [8, -5.8], [-6, -4], [0, -3.6], [6, -2], [13, -3], [-1, 0.4], [12, 0.6], [18, -1]].map(function (p) { return kreis(p[0], p[1], 1.3, '#fffef6'); }).join('') + pfad('M-6 -1 C-1 -5 5 -5 7 -1 C7 4 2 8 -2 8 C-5 6 -6 3 -6 -1 Z', '#d9b97c', 'stroke="#5e4420" stroke-width="0.8"') + kreis(-15.6, -4, 3.9, '#fff') + kreis(-16, -4, 2.5, '#17100a') + kreis(-17, -5, 0.9, '#fff') + strich('M-24.6 1 q3 1.6 5.4 0', '#5e4420', 1.1);
+        return '<g transform="translate(' + x + ' ' + y + ')' + (dreh ? ' rotate(' + dreh + ')' : '') + ' scale(' + (flip ? -s : s) + ' ' + s + ')">' + h + '</g>';
+    }
+    function sandwolke(l) { return l.map(function (c) { return kreis(c[0], c[1], c[2], '#f3e4bd', 0.6); }).join(''); }
+    S['Sandkreis'] = function () {
+        var i, o = meer(['#5fc0d6', '#2f93ba', '#1f74a0']) + pfad('M-5 34 C60 22 120 32 190 26 C250 20 290 30 325 24 L325 186 L-5 186 Z', '#dcc48e');
+        for (i = 0; i < 16; i++) o += strich('M' + (-10 + (i % 4) * 88) + ' ' + (40 + i * 9) + ' q22 -5 44 0 t44 0', 'rgba(150,115,60,0.22)', 1.6);
+        o += sandkreis(168, 106, 134, 62, 28);
+        return o + sandwolke([[70, 130, 6], [63, 126, 4.4], [76, 135, 4.4], [58, 132, 3.4], [66, 138, 3.4]]) + '<ellipse cx="94" cy="136" rx="20" ry="3.4" fill="rgba(70,45,15,0.25)"/>' + sandfisch(94, 124, 0.86, true, -14);
+    };
+    R['Sandkreis'] = [28, 26, 150];
+    S['Taucher am Sandkreis'] = function () {
+        var i, o = meer(['#6ccadb', '#2f93ba', '#17608f', '#0f4672']) + pfad('M-5 112 C60 102 120 110 190 105 C250 100 290 108 325 103 L325 186 L-5 186 Z', '#c9b27c');
+        for (i = 0; i < 9; i++) o += strich('M' + (-10 + (i % 3) * 110) + ' ' + (114 + i * 8) + ' q28 -4 56 0 t56 0', 'rgba(130,100,50,0.22)', 1.5);
+        return o + sandkreis(150, 142, 112, 29, 26) + sandfisch(150, 137, 0.5, false, 0) + taucher(222, 62, 1.12) + fisch(40, 46, 17, '#f0c04a', false) + fisch(62, 56, 15, '#f0c04a', false) + fisch(44, 64, 14, '#f0c04a', false);
+    };
+    R['Taucher am Sandkreis'] = [140, 14, 150];
+
+    // ---------- Das Glühwürmchen (Deutschland) ----------
+    var LICHT = '#d9ff6a';
+    function kopfschild() {
+        return pfad('M-44 0 C-54 3 -56 14 -47 18 C-38 20 -26 15 -23 4 Z', '#2b1d14') + kreis(-42, 9.4, 7, '#f0dcae') + kreis(-42.6, 9.6, 5.6, '#120d0a') + kreis(-44.8, 7.4, 2, '#fff') + pfad('M-52 13 C-55 16 -53 20 -50 19 Z', '#54361e') + strich('M-51 6 C-60 6 -66 0 -70 -10', '#54402f', 1.8) + strich('M-49 3 C-57 -1 -61 -10 -61 -20', '#54402f', 1.8) + kreis(-70, -10, 1.6, '#54402f') + kreis(-61, -20, 1.6, '#54402f') +
+            pfad('M-49 1 C-52 -11 -37 -23 -18 -19 C-13 -14 -12 -4 -15 4 C-26 5 -39 5 -49 1 Z', '#d9b57c') + pfad('M-34 -17 C-28 -20 -22 -20 -18 -19 C-13 -14 -12 -4 -15 4 C-22 4.6 -28 5 -33 4 C-27 -2 -28 -10 -34 -17 Z', '#4a3626') + strich('M-47 -1 C-49 -10 -36 -20.6 -21 -17.8', '#f6e6bd', 1.3);
+    }
+    function kaeferleib(an) {
+        var i, o = pfad('M-16 -2 C-10 14 20 20 44 15 C54 12 58 6 56 -1 Z', '#8f6038') + pfad('M-16 3 C-6 16 22 20 44 15 C50 13 54 10 56 6 C40 11 4 12 -16 3 Z', '#c08a54');
+        for (i = 0; i < 6; i++) o += strich('M' + (-4 + i * 9) + ' 2 q2 7 ' + (0.4 - i * 0.2) + ' ' + (13.6 - Math.abs(i - 3) * 0.6), '#6b4426', 1);
+        return o + (an === 0 ? '' : pfad('M37 1 C40 7 40 12 38 16.6 C46 15.6 58 10 57 0 Z', LICHT) + strich('M47 1 q2 6 -0.4 13', '#a9d63c', 1));
+    }
+    // sitzender Leuchtkäfer (Männchen), schaut nach links; y = Boden unter den Füßen
+    function kaefer(x, y, s, o) {
+        o = o || {};
+        var h = (o.aus ? '' : glanz(LICHT, 48, 8, o.schein || 42, 0.85)) + strich('M-18 8 L-26 17 L-33 25 L-39 25 M6 12 L4 21 L-2 27 L-7 27 M26 13 L36 20 L36 27 L41 27', '#54361e', 2.6) + kaeferleib(o.aus ? 0 : 1) +
+            pfad('M-18 -3 C-12 -23 24 -29 50 -13 C60 -6 63 0 59 4 C40 6 4 6 -16 4 Z', '#3a2a1f') + pfad('M-14 -8 C-4 -21 24 -25 46 -13 C30 -16 6 -15 -14 -8 Z', 'rgba(255,235,200,0.22)') + strich('M-16 3.4 C4 5.4 40 5.4 59 3.4', '#7a5c3c', 1.6) + strich('M-12 -2 C10 -8 36 -8 56 -2', 'rgba(255,235,200,0.16)', 1.2) + kopfschild() + strich('M-24 8 L-34 16 L-42 26 L-48 26 M-2 12 L-8 21 L-14 28 L-20 28 M18 14 L26 21 L24 28 L30 28', '#8f6038', 2.8);
+        return '<g transform="translate(' + r1(x) + ' ' + r1(y - 27 * s) + ')' + (o.dreh ? ' rotate(' + o.dreh + ')' : '') + ' scale(' + (o.flip ? -s : s) + ' ' + s + ')">' + h + '</g>';
+    }
+    // fliegendes Männchen
+    function flieger(x, y, s, o) {
+        o = o || {};
+        var h = glanz(LICHT, 46, 10, o.schein || 40, 0.9) + pfad('M-6 -6 C4 -34 40 -52 66 -44 C64 -26 34 -6 6 0 Z', '#dff0f4', 'opacity="0.55"') + strich('M-2 -6 C14 -22 40 -36 62 -42 M2 -4 C20 -16 40 -24 58 -30', 'rgba(120,150,160,0.6)', 0.9) + pfad('M-14 -8 C-20 -30 -10 -50 6 -60 C16 -44 12 -20 0 -4 Z', '#54402f') + strich('M-22 6 L-30 14 L-26 20 M0 12 L-6 20 L-1 25 M20 14 L18 22 L24 25', '#54361e', 2.4) + kaeferleib(1) + pfad('M-16 -2 C0 -8 40 -8 56 -1 C40 4 4 4 -16 -2 Z', '#5e4630') + pfad('M-16 -6 C-12 -32 6 -48 26 -52 C30 -36 18 -14 0 -2 Z', '#3a2a1f') + strich('M-10 -10 C-4 -28 8 -42 22 -47', 'rgba(255,235,200,0.25)', 1.6) + kopfschild() + pfad('M-4 -4 C12 -30 50 -40 74 -28 C68 -12 36 0 8 2 Z', '#eaf6f8', 'opacity="0.6"') + strich('M2 -4 C22 -16 48 -24 70 -26 M6 -2 C26 -10 46 -14 62 -16', 'rgba(120,150,160,0.6)', 0.9);
+        return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ')' + (o.dreh ? ' rotate(' + o.dreh + ')' : '') + ' scale(' + (o.flip ? -s : s) + ' ' + s + ')">' + h + '</g>';
+    }
+    // Weibchen: sieht aus wie ein kleiner Wurm, keine Flügel, das Hinterteil leuchtet; Kopf links
+    function weibchen(x, y, s, dreh, flip) {
+        var i, h = glanz(LICHT, 50, -6, 50, 0.95) + strich('M-30 8 l-5 8 l-5 1 M-20 10 l-2 9 l-5 1.6 M-10 11 l2 9 l-4 2', '#cbb489', 2.4), kx, ky, w;
+        for (i = 9; i >= 0; i--) {
+            kx = -28 + i * 8.6; ky = i > 5 ? -(i - 5) * (i - 5) * 0.75 : 0; w = -(i > 5 ? (i - 5) * 9 : 0); var b = 8.4 + Math.sin(i / 9 * 3.1) * 3.2 - (i > 7 ? (i - 7) * 1.6 : 0), hell = i > 6;
+            h += oval(kx, ky, 7.2, b, hell ? LICHT : (i < 3 ? '#cf8f82' : '#c3ab84'), w) + oval(kx - 1.1, ky - (hell ? 0 : 0.8), hell ? 5 : 5.7, b - 1.7, hell ? '#efffa8' : (i < 3 ? '#5a4238' : '#54463b'), w) + (hell ? '' : oval(kx - 2, ky - b * 0.42, 3, b * 0.26, 'rgba(255,240,210,0.2)', w));
+        }
+        h += oval(-44, 8, 7.4, 6, '#2b1d14') + kreis(-46, 9, 4.2, '#f0dcae') + kreis(-46.4, 9.1, 3.3, '#120d0a') + kreis(-47.6, 7.9, 1.2, '#fff') + strich('M-50 7 q-6 -1 -9 -7 M-51 9 q-7 1 -11 -3', '#54402f', 1.3) + pfad('M-52 3 C-55 -9 -44 -15 -34 -11 C-29 -8 -28 4 -31 8 C-38 7 -46 6 -52 3 Z', '#4a3a30') + strich('M-52 3 C-55 -9 -44 -15 -34 -11', '#c3ab84', 1.8);
+        return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ')' + (dreh ? ' rotate(' + dreh + ')' : '') + ' scale(' + (flip ? -s : s) + ' ' + s + ')">' + h + '</g>';
+    }
+    function funken(l) { return l.map(function (p) { return glanz(LICHT, p[0], p[1], p[2] * 5, 0.75) + kreis(p[0], p[1], p[2], '#f4ffc0'); }).join(''); }
+    var NACHT = ['#17213f', '#223a5a', '#2f5a63', '#3f7466'], NGRAS = ['#1c4a3c', '#235a46', '#173f35', '#2c6a50'];
+    function nachtwiese() { return himmel(NACHT) + sterne(34, 9, 70) + mond(272, 32, 13) + tannen(116, 14, 54, '#1f4450', 5) + huegel(114, 5, '#1f4f48', 6) + huegel(130, 4, '#1a443d', 9); }
+
+    S['Glühwürmchen'] = function () {
+        return nachtwiese() + gras(0, 320, 186, 60, 62, NGRAS, 6) + funken([[36, 70, 1.8], [70, 96, 1.4], [296, 88, 1.6]]) + pfad('M-10 158 C40 128 150 120 236 134 C280 142 304 156 332 176 C250 176 90 184 -10 158 Z', '#3f8f5c') + pfad('M-10 158 C60 152 200 150 332 176 C250 176 90 184 -10 158 Z', '#2f7349') + strich('M-10 158 C60 150 210 146 330 175', '#6fbf7f', 1.8) + strich('M60 153 L74 136 M104 150 L122 129 M150 149 L170 128 M196 150 L214 132 M240 154 L254 140 M84 153 L92 166 M130 151 L140 170 M180 150 L190 171', 'rgba(150,220,150,0.45)', 1.1) + kaefer(166, 146, 1.7, { schein: 46 });
+    };
+    R['Glühwürmchen'] = [68, 0, 180];
+    // Glühwürmchen und Kerze: kaltes und heißes Licht
+    S['Leuchten'] = function () {
+        var o = himmel(['#1b2140', '#262c52', '#33365f']) + sterne(18, 4, 60) + '<rect x="0" y="126" width="320" height="60" fill="#6b4a34"/>' + '<rect x="0" y="126" width="320" height="5" fill="#8a6246"/>' + strich('M0 146 h320 M0 164 h320 M70 131 v15 M210 146 v18 M130 164 v18', 'rgba(40,22,10,0.35)', 1.3);
+        // Kerze
+        o += glanz('#ffb347', 252, 48, 92, 0.75) + oval(252, 150, 38, 8, '#8f8a94') + oval(252, 147, 34, 6.4, '#c9c5cf') + pfad('M236 82 L268 82 L268 146 C262 149 242 149 236 146 Z', '#f6efdc') + pfad('M258 82 L268 82 L268 146 C265 147.6 262 148 258 148 Z', 'rgba(120,90,60,0.18)') + oval(252, 82, 16, 4.4, '#fffaf0') + pfad('M236 84 C236 96 242 98 242 90 C242 86 246 86 246 92 C247 104 252 104 252 90 Z', '#fffaf0') + strich('M252 82 L252 72', '#3a2a1f', 2) + pfad('M252 34 C264 50 266 62 260 70 C256 75 248 75 244 70 C238 62 242 50 252 34 Z', '#ff9d2e') + pfad('M252 48 C259 58 260 64 257 69 C254 72 250 72 247 69 C244 64 246 58 252 48 Z', '#ffe27a') + strich('M230 30 q-5 -7 0 -14 q5 -7 0 -13 M252 22 q-5 -7 0 -14 M274 30 q-5 -7 0 -14 q5 -7 0 -13', '#ffb870', 2, 'opacity="0.7"');
+        // Blatt mit Käfer
+        o += pfad('M4 156 C30 132 98 126 184 148 C150 170 50 176 4 156 Z', '#3f8f5c') + pfad('M4 156 C50 148 130 142 184 148 C150 170 50 176 4 156 Z', '#2f7349') + strich('M4 156 C60 146 130 142 184 148', '#6fbf7f', 1.6);
+        return o + kaefer(92, 148, 1.12, { schein: 38 });
+    };
+    R['Leuchten'] = [30, 62, 116];
+    S['Weibchen im Gras'] = function () {
+        return nachtwiese() + gras(0, 320, 186, 70, 76, NGRAS, 12) + strich('M112 190 C100 156 92 132 104 122 C122 110 176 108 214 92 C232 84 246 74 256 62', '#4fa35f', 7) + strich('M110 190 C98 156 90 131 103 120 C121 108 175 106 213 90 C231 82 245 72 255 61', 'rgba(200,255,190,0.35)', 1.6) + strich('M40 190 C40 160 30 130 12 112', '#3f8f55', 5) + strich('M286 190 C284 168 292 146 308 132', '#3f8f55', 5) +
+            weibchen(150, 96, 1.62, -16) + flieger(276, 118, 0.52, { schein: 28, dreh: 14 }) + flieger(62, 44, 0.5, { flip: true, schein: 30, dreh: 8 }) + gras(0, 320, 186, 26, 38, ['#123229', '#163b30'], 3);
+    };
+    R['Weibchen im Gras'] = [80, 28, 132];
+    S['Larve und Schnecke'] = function () {
+        return dschungel(true) + huegel(120, 6, '#2c5a3c', 6) + huegel(134, 4, '#3a6a40', 9) + '<rect y="146" width="320" height="40" fill="#4a5a34"/>' + huegel(146, 3, '#55683a', 12) + gras(0, 320, 150, 40, 40, ['#3f7a4a', '#356a40', '#4a8a54'], 5) + '<g opacity="0.8">' + farn(8, 150, 70, -62, '#2f6a44') + farn(312, 150, 76, -118, '#2f6a44') + '</g>' + oval(150, 171, 128, 3.2, 'rgba(230,245,240,0.35)') +
+            T('n-schnecke', 222, 172, 172, { boden: {} }) + T('n-larve', 66, 172, 104, { flip: true, boden: {} }) + gras(0, 320, 186, 34, 13, ['#2f5c38', '#3a6a40'], 19) + blaetter([[118, 182, 34, -12, '#a0622e'], [250, 184, 30, 188, '#8a5226']]);
+    };
+    R['Larve und Schnecke'] = [18, 62, 116];
+    // Waldrand mit Bach an einem warmen Abend im Juni
+    S['Sommernacht'] = function () {
+        var i, z = zufall(3), o = himmel(['#1a2446', '#2b4468', '#4a6f7f', '#7f9f8c']) + sterne(40, 12, 80) + mond(60, 34, 14) + tannen(110, 16, 58, '#27505c', 5) + huegel(108, 5, '#2a5a52', 6) + tannen(122, 7, 92, '#17383c', 17) + huegel(122, 4, '#22504a', 9);
+        o += pfad('M214 118 C196 126 226 134 196 144 C164 156 214 164 180 186 L262 186 C284 166 236 156 250 146 C268 134 226 128 232 118 Z', '#4f86a6') + strich('M214 130 q8 2 14 0 M214 146 q12 3 24 0 M206 164 q14 4 30 0 M222 176 q12 3 24 0', 'rgba(255,255,255,0.55)', 1.2);
+        // Mutter und Kind schauen zu
+        var F = '#0f2429';
+        o += pfad('M97 163 C96 148 99 138 107 136 C115 138 119 149 118 163 Z', F) + strich('M103 160 L102 173 L98 174 M112 160 L113 173 L117 174', F, 4) + kreis(107.5, 129, 6.4, F) + pfad('M101 130 C98 119 117 119 114 132 L116 141 L110 137 Z', F) + pfad('M123 164 C122 156 125 151 130 150 C136 151 138 156 137 164 Z', F) + strich('M127 162 L126 173 L123 174 M133 162 L134 173 L137 174', F, 3.4) + kreis(130, 144.6, 5, F) + strich('M115 146 L124 157', F, 3.4) + strich('M135 154 L145 146', F, 2.8);
+        o += gras(0, 170, 186, 44, 30, ['#17383a', '#1c4440', '#214f48'], 6) + gras(256, 322, 186, 22, 34, ['#17383a', '#1c4440'], 8);
+        var l = [[26, 118, 1.6], [48, 98, 1.3], [74, 112, 1.9], [92, 92, 1.3], [138, 108, 2.1], [152, 134, 1.7], [160, 88, 1.4], [184, 106, 1.7], [172, 152, 1.9], [206, 90, 1.3], [244, 104, 2], [266, 126, 1.7], [284, 92, 1.4], [300, 114, 2.1], [292, 146, 1.6], [40, 146, 1.9], [70, 156, 1.6], [226, 74, 1.1]];
+        return o + funken(l);
+    };
+    R['Sommernacht'] = [84, 40, 140];
+    S['Garten in der Nacht'] = function () {
+        var i, o = himmel(['#17213f', '#243a5c', '#34586c']) + sterne(36, 6, 76) + mond(150, 28, 12) + tannen(106, 13, 40, '#1f4450', 8);
+        // Haus mit dunklen Fenstern
+        o += pfad('M196 122 L196 70 L306 70 L306 122 Z', '#6d7486') + pfad('M186 72 L250 34 L318 72 Z', '#4a3a48') + '<rect x="282" y="36" width="12" height="22" fill="#5a4a58"/>' + [[208, 82], [240, 82], [282, 82]].map(function (f) { return '<rect x="' + f[0] + '" y="' + f[1] + '" width="16" height="18" rx="1" fill="#1d2740" stroke="#a9afbd" stroke-width="1.6"/>' + strich('M' + (f[0] + 8) + ' ' + f[1] + ' v18 M' + f[0] + ' ' + (f[1] + 9) + ' h16', '#a9afbd', 1); }).join('') + '<rect x="262" y="88" width="14" height="34" fill="#3a2d3a"/>' + kreis(273, 106, 1, '#d9c9a0');
+        o += huegel(118, 3, '#21524a', 4);
+        for (i = 0; i < 12; i++) o += pfad('M' + (4 + i * 15) + ' 134 L' + (4 + i * 15) + ' 112 L' + (8.5 + i * 15) + ' 107 L' + (13 + i * 15) + ' 112 L' + (13 + i * 15) + ' 134 Z', '#8a8f98');
+        o += '<rect x="0" y="117" width="184" height="3.6" fill="#767b86"/><rect x="0" y="127" width="184" height="3.6" fill="#767b86"/>' + huegel(134, 3, '#1f4f42', 9) + gras(0, 214, 186, 66, 66, NGRAS, 12);
+        // Haufen aus Laub und Ästen
+        o += pfad('M212 178 C216 152 238 138 262 138 C288 138 308 154 314 178 Z', '#5a3a22') + strich('M218 172 L252 140 M306 170 L268 138 M232 176 L282 146', '#3f2917', 3);
+        var z = zufall(14); for (i = 0; i < 46; i++) { var a = z() * 3.14, r = Math.sqrt(z()), x = 263 + Math.cos(a) * 46 * r, y = 176 - Math.sin(a) * 36 * r; o += blatt(r1(x), r1(y), r1(9 + z() * 6), Math.round(z() * 360), ['#a0622e', '#b87a38', '#8a5226', '#c08d45', '#7a6a34'][i % 5], 0.34); }
+        o += weibchen(58, 128, 0.62, -58) + weibchen(150, 138, 0.6, -40) + funken([[24, 112, 1.6], [104, 118, 1.8], [186, 128, 1.5], [122, 92, 1.2]]) + flieger(104, 82, 0.4, { schein: 30 });
+        return o + gras(0, 322, 186, 34, 24, ['#123229', '#163b30'], 3);
+    };
+    R['Garten in der Nacht'] = [10, 46, 134];
 
     // ---------- Zugriff für die App ----------
     var NAMEN = Object.keys(S), klein = {};

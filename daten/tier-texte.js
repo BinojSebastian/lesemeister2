@@ -2253,6 +2253,408 @@ LESE_MEISTER.tierTexte = [
             { seite: 1, frage: "Wie lang wird der Tokeh?", antworten: ["bis zu 35 Zentimeter","nur zwei Zentimeter","so lang wie ein Zug"], satz: "Er lebt in Asien und wird bis zu 35 Zentimeter lang." },
             { art: "wer", seite: 2, frage: ["Ich laufe an der Wand hoch.","Ich bin eine Echse.","Wer bin ich?"], antworten: ["der Gecko","das Krokodil","der Maler"], satz: "Ein Gecko kann an der Wand laufen." }
         ]
+    },
+
+    // ================================================================ Neu in Version 3.2
+
+    // ---------------------------------------------------------------- Kapitel 18: Der Kugelfisch (Japan)
+    {
+        id: "kugelfisch",
+        titel: "Der Kugelfisch",
+        land: "Japan",
+        bild: "Kugelfisch",
+        neu: true,
+        seiten: [
+            {
+                ueberschrift: "Ein Fisch mit einem Trick",
+                bild: "Kugelfisch im Riff",
+                bildtext: "Der Kugelfisch hat kleine Flossen.",
+                text: [
+                    "Es gibt ungefähr 200 Arten",
+                    "von Kugelfischen.",
+                    "Die meisten leben",
+                    "in warmen Meeren.",
+                    "Ein paar wohnen in Flüssen.",
+                    "",
+                    "Der Kugelfisch hat",
+                    "nur kleine Flossen.",
+                    "Darum schwimmt er langsam.",
+                    "Aber er hat einen Trick!"
+                ],
+                sprechblase: { wer: "Ben", text: "Einen Trick? Zeig mal!" }
+            },
+            {
+                ueberschrift: "Rund wie ein Ball",
+                bild: "Kugelfisch",
+                bildtext: "Bei Gefahr wird er rund wie ein Ball.",
+                text: [
+                    "Kommt ein Feind,",
+                    "schluckt der Kugelfisch Wasser.",
+                    "Sein Bauch wird immer dicker.",
+                    "Bald ist der Fisch",
+                    "so rund wie ein Ball.",
+                    "",
+                    "Viele Arten haben Stacheln.",
+                    "Erst jetzt sieht man sie gut.",
+                    "Sie stehen nach allen Seiten ab.",
+                    "So einen Ball",
+                    "will kaum ein Feind fressen."
+                ],
+                sprechblase: { wer: "Kiko", text: "Vorsicht, nicht platzen!" }
+            },
+            {
+                ueberschrift: "Ein Maul wie ein Schnabel",
+                bild: "Kugelfischmaul",
+                bildtext: "Mit den Zähnen knackt er Muscheln.",
+                text: [
+                    "Der Kugelfisch hat",
+                    "vier breite Zähne.",
+                    "Zusammen sehen sie aus",
+                    "wie ein Schnabel.",
+                    "Damit knackt er Muscheln,",
+                    "Schnecken und Krebse.",
+                    "",
+                    "Die Zähne wachsen",
+                    "immer weiter.",
+                    "Die harten Schalen",
+                    "machen sie wieder kürzer."
+                ],
+                sprechblase: { wer: "Kiko", text: "Fast so schön wie meiner!" }
+            },
+            {
+                ueberschrift: "Vorsicht, giftig!",
+                bild: "Kugelfisch und Barsch",
+                bildtext: "Der große Fisch lässt ihn lieber in Ruhe.",
+                text: [
+                    "Viele Kugelfische sind giftig.",
+                    "Das Gift ist sehr stark.",
+                    "Es sitzt zum Beispiel",
+                    "in der Leber und in der Haut.",
+                    "",
+                    "In Japan essen Menschen",
+                    "trotzdem Kugelfisch.",
+                    "Kochen dürfen ihn dort",
+                    "nur besondere Köche.",
+                    "Sie haben dafür lange gelernt."
+                ],
+                sprechblase: { wer: "Ben", text: "Ich esse lieber Nudeln!" }
+            },
+            {
+                ueberschrift: "Ein Künstler im Sand",
+                bild: "Sandkreis",
+                bildtext: "Ein kleiner Fisch baut den großen Kreis.",
+                text: [
+                    "Vor Japan lebt",
+                    "ein besonderer Kugelfisch.",
+                    "Er ist nur ungefähr",
+                    "zwölf Zentimeter lang.",
+                    "Das Männchen baut im Sand",
+                    "einen Kreis mit Mustern.",
+                    "Der Kreis ist zwei Meter breit.",
+                    "",
+                    "Das Bauen dauert eine Woche.",
+                    "Gefällt der Kreis dem Weibchen,",
+                    "legt es seine Eier in die Mitte."
+                ],
+                sprechblase: { wer: "Lina", text: "So schön! Und ganz ohne Schaufel!" }
+            },
+            {
+                ueberschrift: "Das Rätsel im Meer",
+                bild: "Taucher am Sandkreis",
+                bildtext: "Taucher haben die Kreise entdeckt.",
+                foto: "kugelfisch",
+                hastDuGewusst: [
+                    "… dass die Kreise",
+                    "lange ein Rätsel waren?",
+                    "Taucher fanden sie",
+                    "im Jahr 1995.",
+                    "Keiner wusste,",
+                    "wer sie gemacht hat.",
+                    "Erst 2011 sah man",
+                    "den kleinen Kugelfisch",
+                    "bei der Arbeit."
+                ],
+                sprechblase: { wer: "Ben", text: "Rätsel gelöst!" }
+            }
+        ],
+        lesequiz: [
+            { art: "stimmt", seite: 1, frage: "Der Kugelfisch schwimmt sehr schnell.", stimmt: false, satz: "Darum schwimmt er langsam." },
+            { seite: 2, frage: "Womit macht sich der Kugelfisch so dick?", antworten: ["mit Wasser","mit Muscheln","mit Limonade"], satz: "Kommt ein Feind, schluckt der Kugelfisch Wasser." },
+            { art: "satz", seite: 3, frage: "Die Zähne sehen zusammen aus wie ein …", antworten: ["Schnabel.","Kamm.","Klavier."], satz: "Zusammen sehen sie aus wie ein Schnabel." },
+            { seite: 4, frage: "Wer darf in Japan Kugelfisch kochen?", antworten: ["nur besondere Köche","alle Menschen","nur der Weihnachtsmann"], satz: "Kochen dürfen ihn dort nur besondere Köche." },
+            { seite: 5, frage: "Wozu baut das Männchen den Kreis?", antworten: ["Das Weibchen legt Eier hinein.","Der Fisch versteckt sich darin.","Dort spielen die Fische Fußball."], satz: "Gefällt der Kreis dem Weibchen, legt es seine Eier in die Mitte." },
+            { art: "reihenfolge", seite: 2, frage: "Was passiert bei Gefahr?", antworten: ["Der Fisch schluckt Wasser.","Sein Bauch wird dicker.","Er ist rund wie ein Ball."], satz: "Bald ist der Fisch so rund wie ein Ball." },
+            { seite: 6, frage: "Wer hat die Kreise zuerst gefunden?", antworten: ["Taucher","Piloten","Außerirdische"], satz: "Taucher fanden sie im Jahr 1995." },
+            { art: "wer", seite: 2, frage: ["Ich lebe im Meer.","Bei Gefahr werde ich kugelrund.","Wer bin ich?"], antworten: ["der Kugelfisch","der Weiße Hai","der Luftballon"], satz: "Bald ist der Fisch so rund wie ein Ball." }
+        ]
+    },
+
+    // ---------------------------------------------------------------- Kapitel 19: Das Glühwürmchen (Deutschland)
+    {
+        id: "gluehwuermchen",
+        titel: "Das Glühwürmchen",
+        land: "Deutschland",
+        bild: "Glühwürmchen",
+        neu: true,
+        seiten: [
+            {
+                ueberschrift: "Ein Käfer mit Licht",
+                bild: "Glühwürmchen",
+                bildtext: "Das Glühwürmchen ist ein Käfer.",
+                text: [
+                    "Das Glühwürmchen",
+                    "ist gar kein Wurm.",
+                    "Es ist ein Käfer!",
+                    "Darum heißt es auch",
+                    "Leuchtkäfer.",
+                    "",
+                    "Auf der ganzen Welt gibt es",
+                    "ungefähr 2.000 Arten.",
+                    "Drei davon leben bei uns.",
+                    "Oft sind die Käfer nur",
+                    "einen Zentimeter lang."
+                ],
+                sprechblase: { wer: "Kiko", text: "Kein Wurm? Schade, ich habe Hunger!" }
+            },
+            {
+                ueberschrift: "So geht das Licht an",
+                bild: "Leuchten",
+                bildtext: "Das Licht sitzt am Hinterteil.",
+                text: [
+                    "Das Licht sitzt unten",
+                    "am Hinterteil.",
+                    "Dort mischt der Käfer",
+                    "zwei Stoffe mit Luft.",
+                    "Dann leuchtet er",
+                    "gelb und grün.",
+                    "",
+                    "Eine Kerze ist heiß.",
+                    "Das Licht vom Glühwürmchen",
+                    "ist kalt.",
+                    "Dafür ist die Kerze",
+                    "tausendmal heller."
+                ],
+                sprechblase: { wer: "Lina", text: "Eine Lampe am Po!" }
+            },
+            {
+                ueberschrift: "Hier bin ich!",
+                bild: "Weibchen im Gras",
+                bildtext: "Das Weibchen leuchtet im Gras.",
+                text: [
+                    "Warum leuchten die Käfer?",
+                    "Sie suchen einen Partner.",
+                    "",
+                    "Das Weibchen sieht aus",
+                    "wie ein kleiner Wurm.",
+                    "Es kann nicht fliegen.",
+                    "Es sitzt im Gras und leuchtet.",
+                    "Das Männchen fliegt umher.",
+                    "Es sieht das Licht",
+                    "und landet beim Weibchen."
+                ],
+                sprechblase: { wer: "Ben", text: "Wie ein Leuchtturm im Gras!" }
+            },
+            {
+                ueberschrift: "Hunger auf Schnecken",
+                bild: "Larve und Schnecke",
+                bildtext: "Die Larve jagt eine Schnecke.",
+                text: [
+                    "Aus dem Ei schlüpft",
+                    "zuerst eine Larve.",
+                    "Sie frisst Schnecken.",
+                    "Oft ist die Schnecke",
+                    "viel größer als sie.",
+                    "Aber die Larve",
+                    "hat einen giftigen Biss.",
+                    "",
+                    "So lebt die Larve",
+                    "zwei bis drei Jahre.",
+                    "Dann verwandelt sie sich",
+                    "in einen Käfer."
+                ],
+                sprechblase: { wer: "Lina", text: "So klein und so mutig!" }
+            },
+            {
+                ueberschrift: "Eine Nacht im Juni",
+                bild: "Sommernacht",
+                bildtext: "Im Juni leuchten die Glühwürmchen.",
+                text: [
+                    "Willst du Glühwürmchen sehen?",
+                    "Dann such sie im Juni",
+                    "oder Anfang Juli.",
+                    "Am besten ist",
+                    "eine warme Nacht.",
+                    "Schau am Waldrand, im Park",
+                    "oder an einem Bach.",
+                    "",
+                    "Die Käfer leben nur kurz,",
+                    "oft nur ein paar Tage.",
+                    "Sie fressen dann nichts mehr."
+                ],
+                sprechblase: { wer: "Lina", text: "Dürfen wir lange aufbleiben?" }
+            },
+            {
+                ueberschrift: "Bitte Licht aus!",
+                bild: "Garten in der Nacht",
+                bildtext: "Glühwürmchen mögen hohes Gras.",
+                foto: "gluehwuermchen",
+                hastDuGewusst: [
+                    "… dass Glühwürmchen",
+                    "die Dunkelheit brauchen?",
+                    "Sind die Lampen zu hell,",
+                    "finden sich die Käfer nicht.",
+                    "Im Garten helfen hohes Gras",
+                    "und ein Haufen aus Laub.",
+                    "Gift gegen Schnecken",
+                    "schadet auch den Käfern."
+                ],
+                sprechblase: { wer: "Ben", text: "Ich mache gleich das Licht aus!" }
+            }
+        ],
+        lesequiz: [
+            { art: "stimmt", seite: 1, frage: "Das Glühwürmchen ist ein Wurm.", stimmt: false, satz: "Es ist ein Käfer!" },
+            { seite: 2, frage: "Wo sitzt das Licht?", antworten: ["am Hinterteil","am Kopf","in der Steckdose"], satz: "Das Licht sitzt unten am Hinterteil." },
+            { seite: 3, frage: "Warum leuchten die Käfer?", antworten: ["Sie suchen einen Partner.","Sie suchen ihr Futter.","Sie wollen noch lesen."], satz: "Sie suchen einen Partner." },
+            { art: "satz", seite: 2, frage: "Das Licht vom Glühwürmchen ist …", antworten: ["kalt.","heiß.","lecker."], satz: "Das Licht vom Glühwürmchen ist kalt." },
+            { art: "reihenfolge", seite: 4, frage: "Wie wird aus dem Ei ein Käfer?", antworten: ["Aus dem Ei schlüpft eine Larve.","Die Larve frisst viele Schnecken.","Die Larve wird ein Käfer."], satz: "Dann verwandelt sie sich in einen Käfer." },
+            { seite: 5, frage: "Wann siehst du Glühwürmchen am besten?", antworten: ["in einer warmen Nacht","an einem kalten Morgen","beim Zähneputzen"], satz: "Am besten ist eine warme Nacht." },
+            { seite: 6, frage: "Was hilft den Glühwürmchen im Garten?", antworten: ["hohes Gras","helle Lampen","laute Musik"], satz: "Im Garten helfen hohes Gras und ein Haufen aus Laub." },
+            { art: "wer", seite: 3, frage: ["Ich sitze im Gras.","In der Nacht leuchte ich.","Wer bin ich?"], antworten: ["das Glühwürmchen","der Igel","die Taschenlampe"], satz: "Es sitzt im Gras und leuchtet." }
+        ]
+    },
+
+    // ---------------------------------------------------------------- Kapitel 20: Der Ameisenbär (Brasilien)
+    {
+        id: "ameisenbaer",
+        titel: "Der Ameisenbär",
+        land: "Brasilien",
+        bild: "Ameisenbär",
+        neu: true,
+        seiten: [
+            {
+                ueberschrift: "Ein Bär, der keiner ist",
+                bild: "Ameisenbär",
+                bildtext: "Der Ameisenbär lebt in Südamerika.",
+                text: [
+                    "Der Ameisenbär ist kein Bär.",
+                    "Er ist mit dem Faultier",
+                    "verwandt.",
+                    "",
+                    "Der Große Ameisenbär",
+                    "lebt in Südamerika,",
+                    "zum Beispiel in Brasilien.",
+                    "Mit dem Schwanz",
+                    "ist er zwei Meter lang.",
+                    "Seine Schnauze ist dünn",
+                    "und lang wie ein Rohr."
+                ],
+                sprechblase: { wer: "Lina", text: "Wo ist denn sein Mund?" }
+            },
+            {
+                ueberschrift: "Eine Zunge zum Kleben",
+                bild: "Ameisenbär frisst",
+                bildtext: "Die Termiten bleiben kleben.",
+                text: [
+                    "Der Ameisenbär hat keine Zähne.",
+                    "Dafür ist seine Zunge",
+                    "bis zu 60 Zentimeter lang.",
+                    "Das ist so lang",
+                    "wie zwei Lineale.",
+                    "",
+                    "Die Zunge ist klebrig.",
+                    "Damit holt er sich",
+                    "Ameisen und Termiten.",
+                    "Am Tag frisst er",
+                    "ungefähr 30.000 davon."
+                ],
+                sprechblase: { wer: "Kiko", text: "30.000? Wer zählt denn das?" }
+            },
+            {
+                ueberschrift: "Krallen wie Haken",
+                bild: "Termitenhügel",
+                bildtext: "Mit den Krallen öffnet er den Hügel.",
+                text: [
+                    "Termiten wohnen",
+                    "in harten Hügeln.",
+                    "Der Ameisenbär reißt sie",
+                    "mit seinen Krallen auf.",
+                    "Er frisst nur kurz.",
+                    "Dann geht er",
+                    "zum nächsten Hügel.",
+                    "So bleiben genug Termiten übrig.",
+                    "",
+                    "Beim Laufen klappt er",
+                    "die Krallen ein.",
+                    "So bleiben sie scharf."
+                ],
+                sprechblase: { wer: "Ben", text: "Nur ein kleiner Happen!" }
+            },
+            {
+                ueberschrift: "Eine Decke zum Mitnehmen",
+                bild: "Ameisenbär schläft",
+                bildtext: "Der Schwanz ist seine Decke.",
+                text: [
+                    "Der Schwanz ist lang",
+                    "und buschig.",
+                    "Zum Schlafen legt sich",
+                    "der Ameisenbär in eine Mulde.",
+                    "Dann deckt er sich",
+                    "mit dem Schwanz zu.",
+                    "So bleibt er schön warm.",
+                    "",
+                    "Sehen kann er nicht gut.",
+                    "Aber er riecht sehr gut.",
+                    "So findet er die Ameisen."
+                ],
+                sprechblase: { wer: "Lina", text: "Gute Nacht, Ameisenbär!" }
+            },
+            {
+                ueberschrift: "Der beste Platz",
+                bild: "Ameisenbärkind",
+                bildtext: "Das Junge reitet auf der Mutter.",
+                text: [
+                    "Die Mutter bekommt",
+                    "immer nur ein Junges.",
+                    "Gleich nach der Geburt",
+                    "klettert es auf ihren Rücken.",
+                    "Dort reitet es",
+                    "viele Monate lang.",
+                    "",
+                    "Das Junge hat im Fell",
+                    "das gleiche Muster",
+                    "wie seine Mutter.",
+                    "So sehen Feinde es kaum."
+                ],
+                sprechblase: { wer: "Ben", text: "Mama ist das beste Taxi!" }
+            },
+            {
+                ueberschrift: "Achtung, Krallen!",
+                bild: "Ameisenbär steht",
+                bildtext: "Bei Gefahr steht er auf zwei Beinen.",
+                foto: "ameisenbaer",
+                hastDuGewusst: [
+                    "… dass der Ameisenbär",
+                    "aufrecht stehen kann?",
+                    "Kommt ein Puma,",
+                    "stellt er sich",
+                    "auf die Hinterbeine.",
+                    "Dann zeigt er seine Krallen.",
+                    "Noch gefährlicher sind Autos.",
+                    "Da helfen die Krallen nicht."
+                ],
+                sprechblase: { wer: "Kiko", text: "Ich bin keine Ameise! Ehrlich!" }
+            }
+        ],
+        lesequiz: [
+            { art: "stimmt", seite: 1, frage: "Der Ameisenbär ist ein Bär.", stimmt: false, satz: "Der Ameisenbär ist kein Bär." },
+            { seite: 3, frage: "Womit reißt er den Hügel auf?", antworten: ["mit den Krallen","mit den Zähnen","mit dem Dosenöffner"], satz: "Der Ameisenbär reißt sie mit seinen Krallen auf." },
+            { art: "satz", seite: 2, frage: "Die Zunge ist so lang wie zwei …", antworten: ["Lineale.","Finger.","Elefanten."], satz: "Das ist so lang wie zwei Lineale." },
+            { seite: 4, frage: "Womit deckt sich der Ameisenbär zu?", antworten: ["mit seinem Schwanz","mit großen Blättern","mit einer Kuscheldecke"], satz: "Dann deckt er sich mit dem Schwanz zu." },
+            { art: "reihenfolge", seite: 3, frage: "Was macht der Ameisenbär am Hügel?", antworten: ["Er reißt den Hügel auf.","Er frisst nur kurz.","Er geht zum nächsten Hügel."], satz: "Dann geht er zum nächsten Hügel." },
+            { seite: 5, frage: "Wo sitzt das Junge?", antworten: ["auf dem Rücken der Mutter","in einem Beutel","im Kindersitz"], satz: "Gleich nach der Geburt klettert es auf ihren Rücken." },
+            { seite: 6, frage: "Was macht er, wenn ein Puma kommt?", antworten: ["Er stellt sich auf die Hinterbeine.","Er klettert auf einen Baum.","Er malt ihm ein Bild."], satz: "Kommt ein Puma, stellt er sich auf die Hinterbeine." },
+            { art: "wer", seite: 1, frage: ["Ich fresse Ameisen.","Ich heiße Bär und bin keiner.","Wer bin ich?"], antworten: ["der Ameisenbär","der Eisbär","das Gummibärchen"], satz: "Der Ameisenbär ist kein Bär." }
+        ]
     }
 
     // ---- Neue Kapitel hier einfügen (davor ein Komma nach der letzten Klammer } setzen) ----

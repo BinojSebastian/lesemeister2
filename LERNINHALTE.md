@@ -17,7 +17,7 @@ keine neuen Behauptungen über Tiere. Die Ballon-Reise selbst ist der Spielrahme
 - **Kurze Sätze**: im Schnitt etwa 7 Wörter pro Satz, fast nur Hauptsätze.
 - **Lesbarkeit**: Für jedes Kapitel wird der Lesbarkeitsindex LIX berechnet
   (Wörter pro Satz + Anteil der Wörter mit mehr als 6 Buchstaben). Ziel: höchstens etwa 30
-  (sehr leichte Texte, Kinderbücher). Die 17 Kapitel liegen zwischen 18 und 29.
+  (sehr leichte Texte, Kinderbücher). Die 20 Kapitel liegen zwischen 18 und 30.
 - Fachwörter nur, wenn sie im Text erklärt werden.
 - **Eine Seite = ein Thema.**
 
@@ -40,8 +40,8 @@ nicht mehr. `node werkzeug/silben-pruefen.js` meldet Wörter ohne Eintrag.
 ## Fakten und Quellen
 
 Die Kapitel 1–12 stützen sich auf den Steckbrief von [tierchenwelt.de](https://www.tierchenwelt.de) und
-mindestens eine zweite Quelle, die Kapitel 13–17 vor allem auf WWF Junior, das Kinderlexikon Klexikon, das
-Tierlexikon des Tierparks Hagenbeck und Wikipedia (abgerufen im Dezember 2026). Die Texte sind selbst geschrieben; aus den Quellen stammen nur
+mindestens eine zweite Quelle, die Kapitel 13–20 vor allem auf WWF Junior, das Kinderlexikon Klexikon, das
+Tierlexikon des Tierparks Hagenbeck, Seiten von Zoos und Wikipedia (abgerufen im Dezember 2026). Die Texte sind selbst geschrieben; aus den Quellen stammen nur
 die Fakten. Zahlen sind gerundet und stehen mit „ungefähr“, „bis zu“ oder „mehr als“ im Text, wenn
 die Quellen leicht voneinander abweichen.
 
@@ -256,6 +256,50 @@ Wand, Decke und Glas; sehr schnell; Millionen feiner Haare statt Klebstoff, auf 
 Halt; werfen den Schwanz ab, er zappelt weiter und wächst nach; viele Arten nachtaktiv, sehen im Dunkeln sehr gut;
 fressen Insekten; die meisten haben keine beweglichen Lider und putzen die Augen mit der Zunge; der Name Tokeh kommt vom Ruf.
 
+### Kapitel 18 „Der Kugelfisch“ (Japan)
+
+Quellen: [wissen.de – Kugelfische](https://www.wissen.de/lexikon/kugelfische) · [Wikipedia (englisch): Tetraodontidae](https://en.wikipedia.org/wiki/Tetraodontidae) ·
+[zooplus Magazin – Kugelfisch](https://www.zooplus.de/magazin/aquaristik/fischarten-portraits/kugelfisch) ·
+[Natural History Museum – Pufferfish beak](https://www.nhm.ac.uk/discover/news/2017/may/pufferfish-beak-originates-from-stem-cell-tweak.html) ·
+[zwp online, 2013 – Kugelfisch-Schnäbel](https://www.zwp-online.info/zwpnews/dental-news/wissenschaft-und-forschung/haben-menschen-bald-kugelfisch-schnaebel) ·
+[Kawase, Okata und Ito 2013, Scientific Reports](https://www.nature.com/articles/srep02106) ·
+[NRDC – Meet the fish that builds works of love](https://www.nrdc.org/stories/meet-fish-builds-works-love-seafloor)
+
+Belegt: etwa 200 Arten, die meisten in warmen Meeren, etwa 35 nur im Süßwasser; kleine Flossen, langsam; schluckt bei
+Gefahr Wasser und wird fast kugelrund, dabei stehen die Stacheln ab; vier Zahnplatten wie ein Schnabel, die lebenslang
+nachwachsen und sich an harten Schalen abnutzen; frisst Muscheln, Schnecken und Krebse; sehr starkes Gift, unter anderem in
+Leber und Haut; in Japan dürfen ihn nur eigens ausgebildete Köche zubereiten; Weißpunkt-Kugelfisch vor der Insel
+Amami-Ōshima: Männchen etwa 12 cm, Kreis etwa 2 m, Bauzeit 7–9 Tage, das Weibchen legt die Eier in die Mitte; Kreise 1995
+entdeckt, erst 2011 beim Bauen beobachtet.
+
+### Kapitel 19 „Das Glühwürmchen“ (Deutschland)
+
+Quellen: [WWF Junior: Glühwürmchen](https://www.wwf.de/junior/tiere/tiere-entdecken/gluehwuermchen) · [WWF Junior: Käfer](https://www.wwf.de/junior/tiere/tiere-entdecken/kaefer) · [Wikipedia: Großer Leuchtkäfer](https://de.wikipedia.org/wiki/Gro%C3%9Fer_Leuchtk%C3%A4fer) ·
+[SRF – Tier des Jahres 2019](https://www.srf.ch/news/panorama/tier-des-jahres-2019-das-gluehwuermchen-soll-die-lage-der-insekten-in-den-fokus-ruecken) ·
+[Utopia mit Angaben des NABU](https://utopia.de/ratgeber/gluehwuermchen-warum-sie-leuchten-und-wie-du-sie-finden-kannst_279976/)
+
+Belegt: Käfer, kein Wurm; weltweit etwa 2.000 Arten, drei in Deutschland; etwa 1 cm; Leuchtorgan unten am Hinterleib,
+zwei Stoffe (Luziferin und Luziferase) und Sauerstoff, kaltes, gelbgrünes Licht, etwa ein Tausendstel einer Kerze; das Licht
+bringt Weibchen und Männchen zusammen; die Weibchen unserer Arten können nicht fliegen und sehen aus wie ein Wurm; die
+Larven fressen Schnecken, auch viel größere, ihr Biss ist giftig; zwei bis drei Jahre als Larve; Mitte Juni bis Anfang
+Juli, warme Nächte, Waldrand, Park, am Wasser; helles Licht und Schneckengift schaden, hohes Gras und Laubhaufen helfen.
+Zur Nahrung gibt WWF Junior „Schnecken“ an; das gilt für die Larven, die fertigen Käfer fressen nichts mehr (Wikipedia,
+NABU, SRF). Sie leben meist nur einige Tage (NABU: fünf bis zehn), manche etwas länger – darum im Text „oft“.
+
+### Kapitel 20 „Der Ameisenbär“ (Brasilien)
+
+Quellen: [Planet Wissen – Ameisenbären](https://www.planet-wissen.de/natur/wildtiere/ameisenbaer/index.html) ·
+[Zoo Dortmund – Ameisenbären](https://www.dortmund.de/dortmund-erleben/freizeit-und-kultur/zoo-dortmund/tiere-im-zoo/ausgewaehlte-tierarten/ameisenbaeren/) ·
+[Zoo Leipzig – Giant anteater](https://zoo-leipzig.de/en/animal/giant-anteater) · [Los Angeles Zoo – Giant anteater](https://lazoo.org/explore-your-zoo/our-animals/mammals/giant-anteater/) ·
+[Wikipedia: Großer Ameisenbär](https://de.wikipedia.org/wiki/Gro%C3%9Fer_Ameisenb%C3%A4r)
+
+Belegt: kein Bär, verwandt mit Faultier und Gürteltier; Süd- und Mittelamerika; mit Schwanz etwa 2 m; keine Zähne,
+klebrige Zunge bis 60 cm, etwa 30.000 Ameisen und Termiten am Tag; reißt Hügel mit den Krallen auf, frisst dort nur kurz und
+geht weiter, damit der Bau erhalten bleibt; läuft mit eingeklappten Krallen, so bleiben sie scharf; schläft in einer Mulde, der
+buschige Schwanz ist die Decke; sieht schlecht, riecht sehr gut; ein Junges, das viele Monate auf dem Rücken der Mutter
+reitet, das Fellmuster geht ineinander über und tarnt es; stellt sich bei Gefahr (Puma, Jaguar) auf die Hinterbeine; der
+Straßenverkehr ist eine große Gefahr.
+
 ### Stempel-Stationen ohne Kapitel
 
 - Giraffe (Tansania): [tierchenwelt.de – Giraffe](https://www.tierchenwelt.de/huftiere/73-giraffe.html) ·
@@ -293,7 +337,7 @@ Hirschziegenantilope, der Winterschlaf des Marderhunds und die Größe eines neu
 | 2 | Australien | Schnabeltier | [Klexikon: Schnabeltier](https://klexikon.zum.de/wiki/Schnabeltier) · [Wikipedia (englisch): Platypus](https://en.wikipedia.org/wiki/Platypus) |
 | 2 | Neuseeland | Kakapo | [Wikipedia: Kakapo](https://de.wikipedia.org/wiki/Kakapo) · [Wikipedia (englisch): Kākāpō](https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D) |
 | 2 | Antarktis | Seeleopard | [Wikipedia: Seeleopard](https://de.wikipedia.org/wiki/Seeleopard) · [Wikipedia (englisch): Leopard seal](https://en.wikipedia.org/wiki/Leopard_seal) |
-| 2 | Brasilien | Großer Ameisenbär | [Wikipedia: Großer Ameisenbär](https://de.wikipedia.org/wiki/Gro%C3%9Fer_Ameisenb%C3%A4r) · [Wikipedia (englisch): Giant anteater](https://en.wikipedia.org/wiki/Giant_anteater) |
+| 2 | Brasilien | Großer Ameisenbär | siehe Kapitel 20 · [Wikipedia (englisch): Giant anteater](https://en.wikipedia.org/wiki/Giant_anteater) |
 | 2 | Peru | Kaiserschnurrbart-Tamarin | [Hagenbeck: Kaiserschnurrbart-Tamarin](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Tamarin_Kaiserschnurrbart.php) · [Wikipedia (englisch): Emperor tamarin](https://en.wikipedia.org/wiki/Emperor_tamarin) |
 | 2 | Kanada | Sternmull | [Wikipedia: Sternmull](https://de.wikipedia.org/wiki/Sternmull) · [PBS Nature – Star-nosed mole](https://www.pbs.org/wnet/nature/star-nosed-mole-fact-sheet/466/) |
 | 2 | Grönland | Narwal | [WWF Junior: Wale](https://www.wwf.de/junior/tiere/tiere-entdecken/wale) · [Wikipedia: Narwal](https://de.wikipedia.org/wiki/Narwal) · [Wikipedia (englisch): Narwhal](https://en.wikipedia.org/wiki/Narwhal) |
@@ -317,9 +361,10 @@ Hirschziegenantilope, der Winterschlaf des Marderhunds und die Größe eines neu
 
 - **Zeichnungen** (`daten/zeichnungen.js`, `daten/bilder.js`): Umriss und Farbflächen der meisten Tiere sind nach echten
   Naturfotos gezeichnet, Farben, Augen und Umgebung sind von Hand ergänzt. Ganz von Hand gezeichnet sind zum Beispiel
-  das springende Känguru, das Schuppentier, der Hai und das laufende Krokodil. Stark vereinfachte Darstellungen
+  das springende Känguru, das Schuppentier, der Hai, das laufende Krokodil, der Kugelfisch, die leuchtenden Glühwürmchen
+  und der aufrecht stehende Ameisenbär. Der kleine Kugelfisch am Sandkreis ist größer gezeichnet, als er ist. Stark vereinfachte Darstellungen
   (Fenster in Schnabel und Biberburg, Lupen bei Eisbär und Gecko, gelbe Bögen beim Hai) erklären, was der Text sagt.
-- **Naturfotos** (`bilder/`): 48 Fotos, alle gemeinfrei, CC0 oder CC BY. Fotografen, Quellen und Lizenzen – auch die der
+- **Naturfotos** (`bilder/`): 50 Fotos, alle gemeinfrei, CC0 oder CC BY. Fotografen, Quellen und Lizenzen – auch die der
   Zeichenvorlagen – stehen in `daten/fotos.js` und in der App unter ⚙️ › Bildnachweise.
 - Das Foto des Schuppentiers zeigt eine afrikanische Art, das des Kranichs wurde in Japan und das des Schlammspringers in
   Hongkong gemacht. Darauf weist die App beim Foto hin.

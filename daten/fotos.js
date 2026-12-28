@@ -42,7 +42,7 @@ LESE_MEISTER.fotos = {
     "schnabeltier": { datei: "bilder/schnabeltier.jpg", tier: "Schnabeltier", von: "garywwilson", quelle: "https://www.inaturalist.org/observations/67233845", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     "kakapo": { datei: "bilder/kakapo.jpg", tier: "Kakapo", von: "M Rutherford", quelle: "https://www.inaturalist.org/observations/92977963", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     "seeleopard": { datei: "bilder/seeleopard.jpg", tier: "Seeleopard", von: "Sebastián Saiter V.", quelle: "https://www.inaturalist.org/observations/211960154", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
-    "ameisenbaer": { datei: "bilder/ameisenbaer.jpg", tier: "Großer Ameisenbär mit Jungtier", von: "djcooker", quelle: "https://www.inaturalist.org/observations/196473595", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    "ameisenbaer": { datei: "bilder/ameisenbaer.jpg", tier: "Großer Ameisenbär mit Jungtier", von: "NINA WENÓLI", quelle: "https://www.inaturalist.org/observations/186902529", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     "tamarin": { datei: "bilder/tamarin.jpg", tier: "Kaiserschnurrbart-Tamarin", von: "NINA WENÓLI", quelle: "https://www.inaturalist.org/observations/317412935", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     "sternmull": { datei: "bilder/sternmull.jpg", tier: "Sternmull", von: "US National Park Service", quelle: "https://www.pbs.org/wnet/nature/star-nosed-mole-fact-sheet/466/", lizenz: "gemeinfrei", lizenzUrl: "" },
     "narwal": { datei: "bilder/narwal.jpg", tier: "Narwal", von: "steve b", quelle: "https://www.inaturalist.org/observations/313224281", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
@@ -63,12 +63,16 @@ LESE_MEISTER.fotos = {
     "groenlandhai": { datei: "bilder/groenlandhai.jpg", tier: "Grönlandhai", von: "NOAA Okeanos Explorer Program, 2013", quelle: "https://www.noaa.gov/digital-library", lizenz: "gemeinfrei", lizenzUrl: "" },
     "hai": { datei: "bilder/hai.jpg", tier: "Weißer Hai", von: "brendanboyd", quelle: "https://www.inaturalist.org/observations/252279056", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     "krokodil": { datei: "bilder/krokodil.jpg", tier: "Nilkrokodil", von: "Tony King", quelle: "https://www.inaturalist.org/observations/341574883", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
-    "gecko": { datei: "bilder/gecko.jpg", tier: "Tokehs", von: "Kseniia Marianna Prondzynska", quelle: "https://www.inaturalist.org/observations/246462327", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" }
+    "gecko": { datei: "bilder/gecko.jpg", tier: "Tokehs", von: "Kseniia Marianna Prondzynska", quelle: "https://www.inaturalist.org/observations/246462327", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    "kugelfisch": { datei: "bilder/kugelfisch.jpg", tier: "Kugelfisch, aufgeblasen", von: "Jean-Paul Boerekamps", quelle: "https://www.inaturalist.org/observations/191657525", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+    "gluehwuermchen": { datei: "bilder/gluehwuermchen.jpg", tier: "Glühwürmchen, Weibchen", von: "Edward Bell", quelle: "https://www.inaturalist.org/observations/38087489", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" }
 };
 
 // Vorlagen der Zeichnungen: Nach diesen Fotos wurden Umrisse und Farbflächen der Tiere in
 // daten/zeichnungen.js gezeichnet. Auch hier gilt: nur CC0, CC BY oder gemeinfrei.
 LESE_MEISTER.vorlagen = [
+    { tier: "Ameisenbär", von: "João Vitor Oliveira de Souza", quelle: "https://www.inaturalist.org/observations/133105924", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    { tier: "Ameisenbär", von: "Vincent Vignon", quelle: "https://www.inaturalist.org/observations/201105322", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Biber", von: "Agustin Aga", quelle: "https://www.inaturalist.org/observations/337321454", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Biber", von: "Nicolás Tamargo", quelle: "https://www.inaturalist.org/observations/73873038", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     { tier: "Chamäleon", von: "Marius Burger", quelle: "https://www.inaturalist.org/observations/111698001", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
@@ -85,6 +89,9 @@ LESE_MEISTER.vorlagen = [
     { tier: "Faultier", von: "Charlotte Kirchner", quelle: "https://www.inaturalist.org/observations/336925506", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Faultier", von: "Luis Garrido", quelle: "https://www.inaturalist.org/observations/272832026", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Faultier", von: "Steven Perez", quelle: "https://www.inaturalist.org/observations/306897754", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    { tier: "Glühwürmchen", von: "Edward Bell", quelle: "https://www.inaturalist.org/observations/38087489", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    { tier: "Glühwürmchen", von: "Tim Johnson", quelle: "https://www.inaturalist.org/observations/381930242", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    { tier: "Glühwürmchen (Larve)", von: "Andrew Cunnington", quelle: "https://www.inaturalist.org/observations/228855090", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     { tier: "Großer Panda", von: "Bob (bobglen)", quelle: "https://www.inaturalist.org/observations/420066460", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Großer Panda", von: "Jay Pruett", quelle: "https://www.inaturalist.org/observations/197106034", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Großer Panda", von: "Jonathan Maitrot", quelle: "https://www.inaturalist.org/observations/256212558", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
@@ -99,6 +106,8 @@ LESE_MEISTER.vorlagen = [
     { tier: "Kaiserpinguine", von: "John Barkla", quelle: "https://www.inaturalist.org/observations/2606935", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Kaiserpinguine", von: "Julien Renoult", quelle: "https://www.inaturalist.org/observations/203033037", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     { tier: "Kiwi", von: "Carey Knox, Southern Scales", quelle: "https://www.inaturalist.org/observations/258806913", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+    { tier: "Kugelfisch", von: "Jean-Paul Boerekamps", quelle: "https://www.inaturalist.org/observations/191657525", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+    { tier: "Kugelfisch", von: "portioid", quelle: "https://www.inaturalist.org/observations/155741271", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Känguru", von: "Dennis White", quelle: "https://www.inaturalist.org/observations/20286737", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     { tier: "Känguru", von: "Joshua S. Martin", quelle: "https://www.inaturalist.org/observations/242660457", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     { tier: "Känguru", von: "avocat", quelle: "https://www.inaturalist.org/observations/250230032", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
@@ -107,6 +116,7 @@ LESE_MEISTER.vorlagen = [
     { tier: "Nilkrokodil", von: "Paulo Mascaretti", quelle: "https://www.inaturalist.org/observations/314228951", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     { tier: "Nilkrokodil", von: "Tony King", quelle: "https://www.inaturalist.org/observations/341574883", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Nilkrokodil", von: "eyrezer", quelle: "https://www.inaturalist.org/observations/49393135", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    { tier: "Puma", von: "Colin Croft", quelle: "https://www.inaturalist.org/observations/399598702", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Riesentukan", von: "Millie Basden", quelle: "https://www.inaturalist.org/observations/31077774", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Riesentukan", von: "Pablo (pablo_jusim)", quelle: "https://www.inaturalist.org/observations/229404380", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Schlange", von: "Marius Burger", quelle: "https://www.inaturalist.org/observations/110475047", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
@@ -125,11 +135,13 @@ LESE_MEISTER.vorlagen = [
     { tier: "Tokeh", von: "Gerard Chartier", quelle: "https://www.inaturalist.org/observations/41157104", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Tokeh", von: "Ioannis Magouras", quelle: "https://www.inaturalist.org/observations/258183689", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Tokeh", von: "Kseniia Marianna Prondzynska", quelle: "https://www.inaturalist.org/observations/337944345", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
+    { tier: "Weinbergschnecke", von: "Antoine MARNAT", quelle: "https://www.inaturalist.org/observations/193502260", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Wolf", von: "Desiree L. Narango", quelle: "https://www.inaturalist.org/observations/4126404", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Wolf", von: "James Telford", quelle: "https://www.inaturalist.org/observations/168328453", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Wolf", von: "Rob Foster", quelle: "https://www.inaturalist.org/observations/79770024", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Wolf", von: "Rob Foster", quelle: "https://www.inaturalist.org/observations/79770024", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Wolf", von: "Robbie Hannawacker", quelle: "https://www.inaturalist.org/observations/5165451", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
     { tier: "Wolf", von: "Thierry Arbault", quelle: "https://www.inaturalist.org/observations/193135752", lizenz: "CC0 1.0", lizenzUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+    { tier: "Zackenbarsch", von: "Fábio Olmos", quelle: "https://www.inaturalist.org/observations/47162116", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" },
     { tier: "Zwergchamäleon", von: "Ryan van Huyssteen", quelle: "https://www.inaturalist.org/observations/201256804", lizenz: "CC BY 4.0", lizenzUrl: "https://creativecommons.org/licenses/by/4.0/" }
 ];

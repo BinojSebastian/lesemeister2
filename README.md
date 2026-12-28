@@ -4,7 +4,7 @@ Lesetrainer für die 2. Klasse im Dschungel-Layout. Papagei Kiko begleitet durch
 
 - **Sichtwörter** – häufige Wörter auf einen Blick lesen
 - **Silben** – Wörter in Sprechsilben lesen (blau und rot wie in der Silbenfibel)
-- **Tiere** – 17 Sachtexte über Tiere aus aller Welt, je etwa 200–250 Wörter, mit Lesequiz
+- **Tiere** – 20 Sachtexte über Tiere aus aller Welt, je etwa 200–250 Wörter, mit Lesequiz
 - **Tier-Quiz** – zehn Fragen aus allen Kapiteln, ohne Zeitdruck, wahlweise nur zu einem Tier
 
 ## So läuft ein Kapitel
@@ -51,12 +51,12 @@ Die alte Weltall-App bleibt unberührt; beide Apps speichern ihre Daten getrennt
 | `sw.js` | Service Worker: hält App, Symbol, alle Daten (auch die Stimme) und die Fotos für den Offline-Start auf dem Gerät |
 | `daten/sichtwoerter.js` | Wortlisten für das Sichtwörter-Spiel |
 | `daten/silben.js` | Wortlisten für das Silben-Spiel |
-| `daten/tier-texte.js` | die 17 Kapitel mit je acht Quizfragen |
+| `daten/tier-texte.js` | die 20 Kapitel mit je acht Quizfragen |
 | `daten/silben-texte.js` | geprüfte Silben für jedes Wort der Kapitel |
 | `daten/reisen.js` | Länder, Tiere und Fakten der drei Weltreisen |
-| `daten/bilder.js` | die 103 Szenen zu den Seiten (Himmel, Landschaft, wo welches Tier steht) |
+| `daten/bilder.js` | die 121 Szenen zu den Seiten (Himmel, Landschaft, wo welches Tier steht) |
 | `daten/zeichnungen.js` | die gezeichneten Tiere als Formen (nicht von Hand ändern) |
-| `daten/fotos.js`, `bilder/` | 48 Naturfotos mit Bildnachweisen; `bilder/klein/` = Stempelbilder |
+| `daten/fotos.js`, `bilder/` | 50 Naturfotos mit Bildnachweisen; `bilder/klein/` = Stempelbilder |
 | `daten/stimmen.json`, `daten/stimme-eva.bin` | vorab aufgenommene Stimme „Eva“ |
 | `LERNINHALTE.md` | Regeln, Schwierigkeit und alle Quellen der Fakten |
 | `werkzeug/` | Hilfsskripte (Silben prüfen, Stimme aufnehmen) |
