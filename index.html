@@ -1270,6 +1270,9 @@
 			.phase.scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
 			#text-reading { display: flex; flex-direction: column; position: relative; }
 			.read-area { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; --pic: 1; --fs: 1; }
+			/* Kein Rollbalken neben dem Text: Der grüne Knopf zeigt „▼ Weiterlesen“, wenn unten noch etwas kommt */
+			.read-area, .read-area .col-b { scrollbar-width: none; }
+			.read-area::-webkit-scrollbar, .read-area .col-b::-webkit-scrollbar { display: none; }
 			.read-area .col-a, .read-area .col-b { display: contents; }
 			.read-area > * > * { flex: 0 0 auto; }
 			.read-area .page-title { order: 1; }
