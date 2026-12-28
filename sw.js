@@ -10,7 +10,7 @@
 //     die gespeicherte Fassung.
 //   - Stimme (4 MB): aus dem Speicher. Eine neue Aufnahme hat in stimmen.json eine neue
 //     Versionsnummer und wird dann einmal neu geladen; die alte wird gelöscht.
-//   - Naturfotos (3 MB): Nach dem ersten Start holt er alle Fotos aus daten/fotos.js im
+//   - Naturfotos (4 MB): Nach dem ersten Start holt er alle Fotos aus daten/fotos.js im
 //     Hintergrund. Danach kommen sie aus dem Speicher; online wird nebenbei geprüft, ob es
 //     ein neues Foto gibt (erscheint dann beim nächsten Mal).
 //
@@ -19,7 +19,7 @@
 'use strict';
 
 const PREFIX = 'lese-meister-tiere-';
-const CACHE = PREFIX + 'v2';
+const CACHE = PREFIX + 'v3';
 const NETZ_WARTEZEIT = 4000;   // ms – danach die gespeicherte Fassung zeigen
 const APP_DATEIEN = [
     'index.html',
@@ -68,7 +68,8 @@ async function stimmenSpeichern(cache, manifestAntwort) {
         const url = adresse('daten/' + encodeURIComponent(stimme.datei) + '?v=' + encodeURIComponent(stimme.version || ''));
         try {
             if (!(await cache.match(url))) {
-                const res = await fetch(url);
+                // Liegt die Aufnahme noch im Speicher einer älteren Fassung? Dann muss sie nicht neu geladen werden.
+                const res = await caches.match(url) || await fetch(url);
                 if (!res.ok) continue;
                 await cache.put(url, res);
             }

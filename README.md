@@ -4,17 +4,17 @@ Lesetrainer für die 2. Klasse im Dschungel-Layout. Papagei Kiko begleitet durch
 
 - **Sichtwörter** – häufige Wörter auf einen Blick lesen
 - **Silben** – Wörter in Sprechsilben lesen (blau und rot wie in der Silbenfibel)
-- **Tiere** – 17 Sachtexte über Tiere aus aller Welt, jeder in zwei Längen („Kurz“ und „Ganz“), mit Lesequiz
+- **Tiere** – 17 Sachtexte über Tiere aus aller Welt, je etwa 200–250 Wörter, mit Lesequiz
 - **Tier-Quiz** – zehn Fragen aus allen Kapiteln, ohne Zeitdruck, wahlweise nur zu einem Tier
 
 ## So läuft ein Kapitel
 
-1. **Stufe wählen**: „Kurz“ (90–110 Wörter) oder „Ganz“ (etwa 200–250 Wörter).
-2. **Schwere Wörter**: bis zu sechs lange Wörter in Silben vorher lesen (überspringbar).
-3. **Lesen**: Ein angetipptes Wort wird vorgelesen und als Lese-Knackwort gemerkt.
-4. **Lesequiz**: vier von acht Fragen. Nach einem Fehlversuch öffnet „Im Text nachschauen“ die Seite mit der Antwort.
-5. **Knackwörter**: bis zu drei gemerkte Wörter noch einmal lesen. Nach drei richtigen Malen in Folge verschwindet ein Wort.
-6. **Belohnung**: Feuer für den Ballon und eine Pfote 🐾 (höchstens eine am Tag je Kapitel, Goldrand ab drei).
+1. **Schwere Wörter**: bis zu sechs lange Wörter in Silben vorher lesen (überspringbar).
+2. **Lesen**: Ein angetipptes Wort wird vorgelesen und als Lese-Knackwort gemerkt. Auf der letzten Seite liegt ein
+   echtes Foto – antippen zeigt es groß.
+3. **Lesequiz**: vier von acht Fragen. Nach einem Fehlversuch öffnet „Im Text nachschauen“ die Seite mit der Antwort.
+4. **Knackwörter**: bis zu drei gemerkte Wörter noch einmal lesen. Nach drei richtigen Malen in Folge verschwindet ein Wort.
+5. **Belohnung**: Feuer für den Ballon und eine Pfote 🐾 (höchstens eine am Tag je Kapitel, Goldrand ab drei).
 
 | Feuer 🔥 | wofür |
 |---|---|
@@ -51,7 +51,7 @@ Die alte Weltall-App bleibt unberührt; beide Apps speichern ihre Daten getrennt
 | `sw.js` | Service Worker: hält App, Symbol, alle Daten (auch die Stimme) und die Fotos für den Offline-Start auf dem Gerät |
 | `daten/sichtwoerter.js` | Wortlisten für das Sichtwörter-Spiel |
 | `daten/silben.js` | Wortlisten für das Silben-Spiel |
-| `daten/tier-texte.js` | die 17 Kapitel („Ganz“ und „Kurz“) mit je acht Quizfragen |
+| `daten/tier-texte.js` | die 17 Kapitel mit je acht Quizfragen |
 | `daten/silben-texte.js` | geprüfte Silben für jedes Wort der Kapitel |
 | `daten/reisen.js` | Länder, Tiere und Fakten der drei Weltreisen |
 | `daten/bilder.js` | die 103 Szenen zu den Seiten (Himmel, Landschaft, wo welches Tier steht) |
@@ -69,8 +69,8 @@ Die alte Weltall-App bleibt unberührt; beide Apps speichern ihre Daten getrennt
   unter ⚙️ › Bibliothek › Texte an; `node werkzeug/silben-pruefen.js` listet sie ebenfalls.
 - **Quiz**: Jede Frage braucht die Seite mit der Antwort (`seite`) und den Satz, der sie belegt (`satz`).
 - **Weltreise**: Tiere und Fakten in `daten/reisen.js`. Reihenfolge und Anzahl der Länder nicht ändern.
-- **Fotos**: nur gemeinfreie, CC0- oder CC-BY-Fotos. JPG in `bilder/` legen (dazu ein quadratisches, 170 Punkte
-  großes in `bilder/klein/` mit gleichem Namen) und in `daten/fotos.js` mit Fotograf und Lizenz eintragen.
+- **Fotos**: nur gemeinfreie, CC0- oder CC-BY-Fotos. JPG im Format 3:2 (bis 1280 Punkte breit) in `bilder/` legen, dazu ein
+  quadratisches mit 170 Punkten und gleichem Namen in `bilder/klein/`, und in `daten/fotos.js` mit Fotograf und Lizenz eintragen.
 - **Fakten**: nur Belegtes aufnehmen und die Quellen in `LERNINHALTE.md` eintragen.
 - **Stimme**: Nach Änderungen an Wörtern oder Texten `werkzeug/stimmen-aufnehmen.py` laufen lassen
   (Anleitung oben in der Datei). Wörter ohne Aufnahme liest solange die Stimme des Geräts – zurzeit die neuen

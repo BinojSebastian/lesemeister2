@@ -2,7 +2,7 @@
 
 ## Grundsatz: nichts erfunden
 
-Alles, was im Lesetext („Ganz“ und „Kurz“), im Bildtext, im „Hast du gewusst …?“-Kasten, im Quiz und
+Alles, was im Lesetext, im Bildtext, im „Hast du gewusst …?“-Kasten, im Quiz und
 im Tier-Fenster des Reisepasses steht, ist belegt. Die Quelle steht unten in der Tabelle. Wenn zwei Quellen
 sich widersprechen, wird die Angabe vorsichtig formuliert oder weggelassen.
 Die Sprechblasen von Ben, Lina und Papagei Kiko sind nur Ausrufe und Fragen – sie enthalten
@@ -11,15 +11,13 @@ keine neuen Behauptungen über Tiere. Die Ballon-Reise selbst ist der Spielrahme
 ## Stil und Schwierigkeit (Klasse 2)
 
 - **Sachtexte** mit Überschrift auf jeder Seite, Bild mit Bildtext, Zeilen nach Sinnschritten.
-- **Zwei Längen** je Kapitel: „Ganz“ mit etwa 200–250 Wörtern einschließlich „Hast du gewusst …?“ (5–7 Minuten) und
-  „Kurz“ mit 90–110 Wörtern: Sätze mit höchstens 6 Wörtern, Wörter mit höchstens 3 Silben (außer Tiernamen und
-  Ländern). „Kurz“ enthält keine Aussage, die nicht auch durch die Quellen des Kapitels gedeckt ist. Vergleich: Übungstexte für das
+- **Etwa 200–250 Wörter** pro Kapitel einschließlich „Hast du gewusst …?“ (5–7 Minuten). Vergleich: Übungstexte für das
   chorische Lesen in Klasse 2 haben auf der leichten Stufe 230–260 Wörter mit kurzen,
   einfachen Sätzen ([Leseroute Vorarlberg, Fördermaterial Leseflüssigkeit](https://sprachelesen.vobs.at/fileadmin/material/leseroute/foerdermaterial/2_Lesefluessigkeit.pdf)).
 - **Kurze Sätze**: im Schnitt etwa 7 Wörter pro Satz, fast nur Hauptsätze.
 - **Lesbarkeit**: Für jedes Kapitel wird der Lesbarkeitsindex LIX berechnet
   (Wörter pro Satz + Anteil der Wörter mit mehr als 6 Buchstaben). Ziel: höchstens etwa 30
-  (sehr leichte Texte, Kinderbücher). Die 17 Kapitel liegen in „Ganz“ zwischen 18 und 29, in „Kurz“ zwischen 10 und 24.
+  (sehr leichte Texte, Kinderbücher). Die 17 Kapitel liegen zwischen 18 und 29.
 - Fachwörter nur, wenn sie im Text erklärt werden.
 - **Eine Seite = ein Thema.**
 
@@ -28,7 +26,7 @@ keine neuen Behauptungen über Tiere. Die Ballon-Reise selbst ist der Spielrahme
 Zu jedem Kapitel gibt es acht Fragen, vier davon kommen je Lesequiz dran. Es gibt fünf Arten: Auswahl, „Stimmt das?“,
 Satz zu Ende lesen, Reihenfolge und „Wer bin ich?“. Von den drei Antworten ist eine richtig, eine klingt möglich
 und eine ist witzig. Zu jeder Frage steht in `daten/tier-texte.js` die Seite mit der Antwort (`seite`) und der Satz,
-der sie belegt (`satz`). Fragen, deren Antwort nur in „Ganz“ steht (`nurGanz`), kommen nach „Kurz“ nicht dran.
+der sie belegt (`satz`).
 
 ## Silben
 
