@@ -1,9 +1,9 @@
-# Lerninhalte – Lese-Meister Tiere (Version 2)
+# Lerninhalte – Lese-Meister Tiere (Version 3)
 
 ## Grundsatz: nichts erfunden
 
-Alles, was im Lesetext, im Bildtext, im „Hast du gewusst …?“-Kasten, im Lesequiz und im
-Länder-Fenster steht, ist belegt. Die Quelle steht unten in der Tabelle. Wenn zwei Quellen
+Alles, was im Lesetext („Ganz“ und „Kurz“), im Bildtext, im „Hast du gewusst …?“-Kasten, im Quiz und
+im Tier-Fenster des Reisepasses steht, ist belegt. Die Quelle steht unten in der Tabelle. Wenn zwei Quellen
 sich widersprechen, wird die Angabe vorsichtig formuliert oder weggelassen.
 Die Sprechblasen von Ben, Lina und Papagei Kiko sind nur Ausrufe und Fragen – sie enthalten
 keine neuen Behauptungen über Tiere. Die Ballon-Reise selbst ist der Spielrahmen.
@@ -11,14 +11,24 @@ keine neuen Behauptungen über Tiere. Die Ballon-Reise selbst ist der Spielrahme
 ## Stil und Schwierigkeit (Klasse 2)
 
 - **Sachtexte** mit Überschrift auf jeder Seite, Bild mit Bildtext, Zeilen nach Sinnschritten.
-- **Etwa 200–240 Wörter** pro Kapitel einschließlich „Hast du gewusst …?“ (5–7 Minuten). Vergleich: Übungstexte für das
+- **Zwei Längen** je Kapitel: „Ganz“ mit etwa 200–250 Wörtern einschließlich „Hast du gewusst …?“ (5–7 Minuten) und
+  „Kurz“ mit 90–110 Wörtern: Sätze mit höchstens 6 Wörtern, Wörter mit höchstens 3 Silben (außer Tiernamen und
+  Ländern). „Kurz“ enthält keine Aussage, die nicht auch durch die Quellen des Kapitels gedeckt ist. Vergleich: Übungstexte für das
   chorische Lesen in Klasse 2 haben auf der leichten Stufe 230–260 Wörter mit kurzen,
   einfachen Sätzen ([Leseroute Vorarlberg, Fördermaterial Leseflüssigkeit](https://sprachelesen.vobs.at/fileadmin/material/leseroute/foerdermaterial/2_Lesefluessigkeit.pdf)).
 - **Kurze Sätze**: im Schnitt etwa 7 Wörter pro Satz, fast nur Hauptsätze.
 - **Lesbarkeit**: Für jedes Kapitel wird der Lesbarkeitsindex LIX berechnet
   (Wörter pro Satz + Anteil der Wörter mit mehr als 6 Buchstaben). Ziel: höchstens etwa 30
-  (sehr leichte Texte, Kinderbücher). Die zwölf Kapitel liegen zwischen 20 und 31.
+  (sehr leichte Texte, Kinderbücher). Die 17 Kapitel liegen in „Ganz“ zwischen 18 und 29, in „Kurz“ zwischen 10 und 24.
 - Fachwörter nur, wenn sie im Text erklärt werden.
+- **Eine Seite = ein Thema.**
+
+## Quizfragen
+
+Zu jedem Kapitel gibt es acht Fragen, vier davon kommen je Lesequiz dran. Es gibt fünf Arten: Auswahl, „Stimmt das?“,
+Satz zu Ende lesen, Reihenfolge und „Wer bin ich?“. Von den drei Antworten ist eine richtig, eine klingt möglich
+und eine ist witzig. Zu jeder Frage steht in `daten/tier-texte.js` die Seite mit der Antwort (`seite`) und der Satz,
+der sie belegt (`satz`). Fragen, deren Antwort nur in „Ganz“ steht (`nurGanz`), kommen nach „Kurz“ nicht dran.
 
 ## Silben
 
@@ -31,8 +41,9 @@ nicht mehr. `node werkzeug/silben-pruefen.js` meldet Wörter ohne Eintrag.
 
 ## Fakten und Quellen
 
-Jedes Kapitel stützt sich auf den Steckbrief von [tierchenwelt.de](https://www.tierchenwelt.de)
-und mindestens eine zweite Quelle. Die Texte sind selbst geschrieben; aus den Quellen stammen nur
+Die Kapitel 1–12 stützen sich auf den Steckbrief von [tierchenwelt.de](https://www.tierchenwelt.de) und
+mindestens eine zweite Quelle, die Kapitel 13–17 vor allem auf WWF Junior, das Kinderlexikon Klexikon, das
+Tierlexikon des Tierparks Hagenbeck und Wikipedia (abgerufen im Dezember 2026). Die Texte sind selbst geschrieben; aus den Quellen stammen nur
 die Fakten. Zahlen sind gerundet und stehen mit „ungefähr“, „bis zu“ oder „mehr als“ im Text, wenn
 die Quellen leicht voneinander abweichen.
 
@@ -72,6 +83,8 @@ Verständigung (wütend = dunkel, Balz = bunt), Tarnung nur am Rande; Augen unab
 länger als der Körper; fressen Insekten; größte Arten fast 70 cm; die meisten legen Eier; stellen sich bei Gefahr
 tot; Feinde Schlangen und Vögel; kleinste Art etwa 2 cm (Brookesia nana, Madagaskar).
 
+**Neu in Version 3:** eigene Seite über Feinde. Chamäleons bewegen sich langsam (schwankender Gang, Quellen oben; [Wikipedia (englisch): Cape dwarf chameleon](https://en.wikipedia.org/wiki/Cape_dwarf_chameleon)).
+
 ### Kapitel 4 „Der Tiger“ (Indien)
 
 Quellen: [tierchenwelt.de – Tiger](https://www.tierchenwelt.de/raubtiere/115-tiger.html) ·
@@ -93,6 +106,8 @@ nahrhaft, frisst fast den ganzen Tag, etwa 20 kg; gelegentlich Gras und Früchte
 Handwurzelknochen zum Greifen; klettert und schwimmt gut; Einzelgänger; dämmerungs- und nachtaktiv; mindestens
 11 Laute; Neugeborenes rosa, nackt, blind, etwa 100 g; nach einem Jahr etwa 45 kg; bleibt mindestens 1,5 Jahre bei
 der Mutter; etwa 1.800 Tiere in freier Wildbahn, Bestand erholt sich.
+
+**Neu in Version 3:** Das Schwimmen wird jetzt erklärt: 2022 wurde in China ein wilder Panda beim Durchschwimmen eines Flusses gefilmt (CGTN, 23.02.2022). Junge Pandas warten im Baum auf die Mutter, Kratzspuren und Duft markieren das Revier ([San Diego Zoo Wildlife Alliance – Giant Panda, Behavior](https://ielc.libguides.com/sdzg/factsheets/giantpanda/behavior), [WWF Junior: Großer Panda](https://www.wwf.de/junior/tiere/tiere-entdecken/grosser-panda)).
 
 ### Kapitel 6 „Der Schneeaffe“ (Japan)
 
@@ -116,6 +131,8 @@ Belegt: größtes Beuteltier; Männchen deutlich größer und rötlich; heiße, 
 Schwanz für Gleichgewicht und als Stütze; nur Weibchen haben einen Beutel; Neugeborenes etwa 2,5 cm; verlässt den
 Beutel erstmals nach etwa 190 Tagen, endgültig mit etwa 235 Tagen; ruht tagsüber im Schatten, abends und nachts
 aktiv; Gras, Blätter, Rinde; Männchen boxen und treten; Tempo 55 km/h (Zoo Berlin: bis 90) – im Text „mehr als 50“.
+
+**Neu in Version 3:** Männchen boxen, um zu zeigen, wer stärker ist ([Wikipedia (englisch): Red kangaroo](https://en.wikipedia.org/wiki/Red_kangaroo)).
 
 ### Kapitel 8 „Der Kiwi“ (Neuseeland)
 
@@ -150,6 +167,8 @@ Männchen 63–92 Tage; eingeschleppte Hunde und Katzen sind gefährlich; gesch�
 eher an Waldrändern und in offenen Landschaften mit Palmen (die Quellen sind sich hier nicht einig).
 Die Nestlingszeit wird nicht genannt (Quellen: 6–7 Wochen bzw. 8–9 Wochen).
 
+**Neu in Version 3:** kleine Flügel, die Vögel hüpfen in kleinen Gruppen von Ast zu Ast ([Wikipedia (englisch): Toco toucan](https://en.wikipedia.org/wiki/Toco_toucan) und die Quellen oben).
+
 ### Kapitel 10 „Das Faultier“ (Peru)
 
 Quellen: [tierchenwelt.de – Faultier](https://www.tierchenwelt.de/nebengelenktiere/723-faultier-schlafen.html) ·
@@ -161,6 +180,8 @@ langsamstes Säugetier, 1,8–2,4 m pro Minute, 100 m in 42–55 Minuten; Zweifi
 vor allem Blätter, wenige Lieblingsbäume; Verdauung 7–28 Tage; etwa alle 5–7 Tage zum Boden; Algen färben das
 Fell grünlich und tarnen; Motten im Fell; wilde Faultiere schlafen 8–10 Stunden (ältere Angaben: 15–20 Stunden,
 aus Zoos); gute Schwimmer, kraulen mit den Vorderarmen; Kopf bis 270° drehbar, zusätzliche Halswirbel.
+
+**Neu in Version 3:** Blätter geben wenig Kraft, darum ist das Faultier so langsam ([Wikipedia (englisch): Sloth](https://en.wikipedia.org/wiki/Sloth) und die Quellen oben).
 
 ### Kapitel 11 „Der Biber“ (Kanada)
 
@@ -174,6 +195,8 @@ innen trocken; Schwimmhäute hinten; Schwanz als Antrieb und Ruder; taucht bis 1
 reiner Pflanzenfresser, im Winter Rinde; Paare bleiben zusammen, 2–4 Junge, bleiben zwei Jahre; längster Damm
 850 m, Kanada, 2007 entdeckt.
 
+**Neu in Version 3:** viele Dämme in Kanada sind 10–100 m lang, der längste 850 m ([phys.org, 05/2010](https://phys.org/news/2010-05-world-biggest-beaver-northern-canada.html), [Guinness World Records](https://www.guinnessworldrecords.com/world-records/longest-beaver-dam)); im Teich leben Fische, Frösche und Enten ([Wikipedia (englisch): Beaver dam](https://en.wikipedia.org/wiki/Beaver_dam), [Wikipedia (englisch): Environmental impacts of beavers](https://en.wikipedia.org/wiki/Environmental_impacts_of_beavers)).
+
 ### Kapitel 12 „Der Eisbär“ (Grönland)
 
 Quellen: [tierchenwelt.de – Eisbär](https://www.tierchenwelt.de/raubtiere/112-eisbaer.html) ·
@@ -184,6 +207,56 @@ Haut schwarz; Fettschicht etwa 10 cm; vor allem Robben; lauert stundenlang am At
 einen Kilometer; Tatzen bis 30 cm, sinkt im Schnee nicht ein; Schwimmhäute; paddelt mit den Vorderbeinen; Mutter
 gräbt im Winter eine Schneehöhle, meist zwei Junge, blind und taub, 600–700 g, verlassen die Höhle im Frühling;
 Klimawandel lässt das Meereis schmelzen, damit fehlt die Jagdfläche.
+
+### Kapitel 13 „Der Pinguin“ (Antarktis)
+
+Quellen: [WWF Junior: Pinguine](https://www.wwf.de/junior/tiere/tiere-entdecken/pinguine) · [Klexikon: Pinguine](https://klexikon.zum.de/wiki/Pinguine) · [Wikipedia (englisch): Penguin](https://en.wikipedia.org/wiki/Penguin)
+
+Belegt: Vogel, der nicht fliegt; Flügel wie Flossen; 18 Arten, fast alle auf der Südhalbkugel; Eselspinguin bis etwa
+30 km/h; fressen Fische, Krebse, Tintenfische; springen zum Luftholen aus dem Wasser; Fettschicht 2–3 cm, dichte
+Federn; Kaiserpinguine stehen bei Kälte eng zusammen und wechseln sich ab; das Männchen trägt das Ei etwa zwei Monate
+auf den Füßen unter einer Hautfalte; andere Arten bauen Nester aus Steinen; Eltern wechseln sich beim Füttern ab;
+Küken stehen in „Kindergärten“; rutschen auf dem Bauch.
+
+### Kapitel 14 „Das Schuppentier“ (Thailand)
+
+Quellen: [WWF Junior: Schuppentiere](https://www.wwf.de/junior/tiere/tiere-entdecken/schuppentiere) · [Wikipedia: Schuppentiere](https://de.wikipedia.org/wiki/Schuppentiere) · [Wikipedia (englisch): Pangolin](https://en.wikipedia.org/wiki/Pangolin) · [Wikipedia (englisch): White-bellied pangolin](https://en.wikipedia.org/wiki/White-bellied_pangolin)
+
+Belegt: Afrika und Asien; nachtaktiv, schläft in Höhlen oder hohlen Bäumen; einziges Säugetier mit Hornschuppen,
+dachziegelartig; frisst Ameisen und Termiten, reißt Nester mit den Krallen auf; klebrige Zunge bis 30 cm; keine Zähne;
+rollt sich zur Kugel; meist ein Junges, Schuppen anfangs weich; Junges reitet auf dem Schwanz; nach 3–6 Monaten
+selbstständig; alle Arten bedroht, Handel verboten, Wälder schwinden.
+
+### Kapitel 15 „Der Weiße Hai“ (Südafrika)
+
+Quellen: [WWF Junior: Haie](https://www.wwf.de/junior/tiere/tiere-entdecken/haie) · [Klexikon: Haie](https://klexikon.zum.de/wiki/Haie) · [Wikipedia: Weißer Hai](https://de.wikipedia.org/wiki/Wei%C3%9Fer_Hai) · [Wikipedia (englisch): Great white shark](https://en.wikipedia.org/wiki/Great_white_shark)
+
+Belegt: größter Raubfisch, über 6 m möglich; fast alle Meere außer an den Polen; weißer Bauch; Zähne in mehreren Reihen,
+wachsen lebenslang nach, dreieckig, gezackt, bis etwa 7 cm; riecht und hört sehr gut, spürt schwache Ströme; Jungtiere
+fressen Fische, große auch Robben, Angriff von unten, bis 60 km/h, springt aus dem Wasser; Menschen gehören nicht zur
+Beute, 2022 weltweit weniger als 60 Unfälle mit Haien; Verwechslung mit Robben ist eine Vermutung (im Text „vielleicht“);
+viele sterben in Fischernetzen; in manchen Ländern geschützt.
+
+### Kapitel 16 „Das Krokodil“ (Afrika)
+
+Quellen: [Hagenbeck: Nilkrokodil](https://www.hagenbeck.de/de/tropen-aquarium/tiere/Steckbriefe/nilkrokodil.php) · [Klexikon: Krokodile](https://klexikon.zum.de/wiki/Krokodile) · [Wikipedia: Nilkrokodil](https://de.wikipedia.org/wiki/Nilkrokodil) · [Wikipedia (englisch): Nile crocodile](https://en.wikipedia.org/wiki/Nile_crocodile) ·
+[Wikipedia: Krokodile](https://de.wikipedia.org/wiki/Krokodile) · [Wikipedia (englisch): Crocodylia](https://en.wikipedia.org/wiki/Crocodylia) · [wissen.de – Reptilien](https://www.wissen.de/reptilien-erfolgreiche-eroberer)
+
+Belegt: Nilkrokodil in Afrika an Flüssen, Seen und Sümpfen, etwa 4 m; Krokodile gab es schon zur Zeit der Dinosaurier;
+Lauerjäger, nur Augen und Nase über Wasser; vor allem Fische, große Tiere auch Zebras; hält Beute mit den Zähnen,
+kann nicht kauen und schluckt Stücke ganz; Reptil, wärmt sich in der Sonne; Eier im Sand, Mutter bewacht das Nest etwa
+drei Monate, Junge rufen im Ei, Mutter trägt sie im Maul; Vögel sind die nächsten lebenden Verwandten der Krokodile.
+
+### Kapitel 17 „Der Gecko“ (Indonesien)
+
+Quellen: [Klexikon: Geckos](https://klexikon.zum.de/wiki/Geckos) · [Wikipedia: Tokeh](https://de.wikipedia.org/wiki/Tokeh) · [Wikipedia (englisch): Gecko](https://en.wikipedia.org/wiki/Gecko) · [Zoo Leipzig – Tokeh](https://www.zoo-leipzig.de/en/animal/tokeh/) ·
+[wissen.de – Wieso haften Geckos an der Decke?](https://www.wissen.de/wieso-haften-geckos-der-decke) ·
+[Spektrum.de, 2008 – Geckos](https://www.spektrum.de/news/gierende-geckos/946950)
+
+Belegt: Echsen, mögen Wärme, leben in Wald, Wüste und Häusern; kleinste Arten etwa 2 cm, Tokeh bis 35 cm, Asien; laufen an
+Wand, Decke und Glas; 15 Körperlängen in der Sekunde; Millionen feiner Haare statt Klebstoff, auf nasser Fläche schlechter
+Halt; werfen den Schwanz ab, er zappelt weiter und wächst nach; viele Arten nachtaktiv, sehen im Dunkeln sehr gut;
+fressen Insekten; die meisten haben keine beweglichen Lider und putzen die Augen mit der Zunge; der Name Tokeh kommt vom Ruf.
 
 ### Stempel-Stationen ohne Kapitel
 
@@ -201,7 +274,57 @@ Klimawandel lässt das Meereis schmelzen, damit fehlt die Jagdfläche.
   Schwinghangeln über bis zu 15 m (WWF Österreich) – im Text vorsichtig „über zehn Meter“; Paare singen jeden Morgen
   und Abend im Duett und markieren so ihr Revier (Tierpark Berlin; WWF Österreich: früh morgens im Duett).
 
-Die kurzen Fakten im Länder-Fenster stammen aus denselben Quellen wie das jeweilige Kapitel.
+Die Fakten der ersten Weltreise im Tier-Fenster stammen aus denselben Quellen wie das jeweilige Kapitel.
+
+### Tiere der zweiten und dritten Weltreise
+
+Die Fakten stehen in `daten/reisen.js`. Jede Aussage steht in mindestens zwei der genannten Quellen (abgerufen im
+Dezember 2026). Angaben, die nur in einer Quelle standen, wurden weggelassen – zum Beispiel das Tempo der
+Hirschziegenantilope, der Winterschlaf des Marderhunds und die Größe eines neugeborenen Blauwals.
+
+| Reise | Land | Tier | Quellen |
+|---|---|---|---|
+| 2 | Deutschland | Eisvogel | [WWF Junior: Eisvogel](https://www.wwf.de/junior/tiere/tiere-entdecken/eisvogel) · [Wikipedia: Eisvogel](https://de.wikipedia.org/wiki/Eisvogel) · [Wikipedia (englisch): Common kingfisher](https://en.wikipedia.org/wiki/Common_kingfisher) |
+| 2 | Kenia | Nacktmull | [Wikipedia: Nacktmull](https://de.wikipedia.org/wiki/Nacktmull) · [Wikipedia (englisch): Naked mole-rat](https://en.wikipedia.org/wiki/Naked_mole-rat) |
+| 2 | Tansania | Schuhschnabel | [Wikipedia: Schuhschnabel](https://de.wikipedia.org/wiki/Schuhschnabel) · [Wikipedia (englisch): Shoebill](https://en.wikipedia.org/wiki/Shoebill) |
+| 2 | Madagaskar | Fingertier | [Wikipedia: Fingertier](https://de.wikipedia.org/wiki/Fingertier) · [Wikipedia (englisch): Aye-aye](https://en.wikipedia.org/wiki/Aye-aye) |
+| 2 | Indien | Gangesgavial | [Klexikon: Krokodile](https://klexikon.zum.de/wiki/Krokodile) · [Wikipedia: Gangesgavial](https://de.wikipedia.org/wiki/Gangesgavial) · [Wikipedia (englisch): Gharial](https://en.wikipedia.org/wiki/Gharial) |
+| 2 | China | Roter Panda | [WWF Junior: Roter Panda](https://www.wwf.de/junior/tiere/tiere-entdecken/roter-panda) · [Wikipedia: Kleine Pandas](https://de.wikipedia.org/wiki/Kleine_Pandas) |
+| 2 | Japan | Marderhund | [Wikipedia: Marderhund](https://de.wikipedia.org/wiki/Marderhund) · [Wikipedia (englisch): Japanese raccoon dog](https://en.wikipedia.org/wiki/Japanese_raccoon_dog) |
+| 2 | Thailand | Schuppentier | siehe Kapitel 14 |
+| 2 | Australien | Schnabeltier | [Klexikon: Schnabeltier](https://klexikon.zum.de/wiki/Schnabeltier) · [Wikipedia (englisch): Platypus](https://en.wikipedia.org/wiki/Platypus) |
+| 2 | Neuseeland | Kakapo | [Wikipedia: Kakapo](https://de.wikipedia.org/wiki/Kakapo) · [Wikipedia (englisch): Kākāpō](https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D) |
+| 2 | Antarktis | Seeleopard | [Wikipedia: Seeleopard](https://de.wikipedia.org/wiki/Seeleopard) · [Wikipedia (englisch): Leopard seal](https://en.wikipedia.org/wiki/Leopard_seal) |
+| 2 | Brasilien | Großer Ameisenbär | [Wikipedia: Großer Ameisenbär](https://de.wikipedia.org/wiki/Gro%C3%9Fer_Ameisenb%C3%A4r) · [Wikipedia (englisch): Giant anteater](https://en.wikipedia.org/wiki/Giant_anteater) |
+| 2 | Peru | Kaiserschnurrbart-Tamarin | [Hagenbeck: Kaiserschnurrbart-Tamarin](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Tamarin_Kaiserschnurrbart.php) · [Wikipedia (englisch): Emperor tamarin](https://en.wikipedia.org/wiki/Emperor_tamarin) |
+| 2 | Kanada | Sternmull | [Wikipedia: Sternmull](https://de.wikipedia.org/wiki/Sternmull) · [PBS Nature – Star-nosed mole](https://www.pbs.org/wnet/nature/star-nosed-mole-fact-sheet/466/) |
+| 2 | Grönland | Narwal | [WWF Junior: Wale](https://www.wwf.de/junior/tiere/tiere-entdecken/wale) · [Wikipedia: Narwal](https://de.wikipedia.org/wiki/Narwal) · [Wikipedia (englisch): Narwhal](https://en.wikipedia.org/wiki/Narwhal) |
+| 3 | Deutschland | Feldhamster | [WWF Junior: Hamster](https://www.wwf.de/junior/tiere/tiere-entdecken/hamster) · [Klexikon: Hamster](https://klexikon.zum.de/wiki/Hamster) |
+| 3 | Kenia | Von-der-Decken-Toko | [Hagenbeck: Toko](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Toko.php) · [Wikipedia: Von-der-Decken-Toko](https://de.wikipedia.org/wiki/Von-der-Decken-Toko) · [Wikipedia (englisch): Von der Decken's hornbill](https://en.wikipedia.org/wiki/Von_der_Decken%27s_hornbill) |
+| 3 | Tansania | Warzenschwein | [Hagenbeck: Warzenschwein](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Warzenschwein.php) · volksstimme.de (Zoo Magdeburg) · waldwissen.net · [Wikipedia (englisch): Common warthog](https://en.wikipedia.org/wiki/Common_warthog) |
+| 3 | Madagaskar | Katta | [Hagenbeck: Katta](https://www.hagenbeck.de/de/tropen-aquarium/tiere/Steckbriefe/katta.php) · [Wikipedia: Katta](https://de.wikipedia.org/wiki/Katta) · [Klexikon: Lemuren](https://klexikon.zum.de/wiki/Lemuren) |
+| 3 | Indien | Hirschziegenantilope | [Hagenbeck: Hirschziegenantilope](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Antilope_Hirschziegen.php) · [Wikipedia (englisch): Blackbuck](https://en.wikipedia.org/wiki/Blackbuck) |
+| 3 | China | Mandschurenkranich | [Hagenbeck: Mandschurenkranich](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Mandschurenkranich.php) · [Wikipedia: Mandschurenkranich](https://de.wikipedia.org/wiki/Mandschurenkranich) · [Wikipedia (englisch): Red-crowned crane](https://en.wikipedia.org/wiki/Red-crowned_crane) |
+| 3 | Japan | Japanischer Riesensalamander | [Wikipedia: Japanischer Riesensalamander](https://de.wikipedia.org/wiki/Japanischer_Riesensalamander) · [Wikipedia (englisch): Japanese giant salamander](https://en.wikipedia.org/wiki/Japanese_giant_salamander) |
+| 3 | Thailand | Schlammspringer | [Wikipedia: Schlammspringer](https://de.wikipedia.org/wiki/Schlammspringer) · [Wikipedia (englisch): Mudskipper](https://en.wikipedia.org/wiki/Mudskipper) |
+| 3 | Australien | Dornteufel | [Wikipedia: Dornteufel](https://de.wikipedia.org/wiki/Dornteufel) · [Wikipedia (englisch): Thorny devil](https://en.wikipedia.org/wiki/Thorny_devil) |
+| 3 | Neuseeland | Brückenechse | [Wikipedia: Brückenechse](https://de.wikipedia.org/wiki/Br%C3%BCckenechse) · [Wikipedia (englisch): Tuatara](https://en.wikipedia.org/wiki/Tuatara) |
+| 3 | Antarktis | Blauwal | [WWF Junior: Wale](https://www.wwf.de/junior/tiere/tiere-entdecken/wale) · [Klexikon: Blauwal](https://klexikon.zum.de/wiki/Blauwal) |
+| 3 | Brasilien | Riesenotter | [Hagenbeck: Riesenotter](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Riesenotter.php) · [Wikipedia: Riesenotter](https://de.wikipedia.org/wiki/Riesenotter) · [Wikipedia (englisch): Giant otter](https://en.wikipedia.org/wiki/Giant_otter) |
+| 3 | Peru | Brillenbär | [Wikipedia: Brillenbär](https://de.wikipedia.org/wiki/Brillenb%C3%A4r) · [Wikipedia (englisch): Spectacled bear](https://en.wikipedia.org/wiki/Spectacled_bear) |
+| 3 | Kanada | Baumstachler | [Hagenbeck: Baumstachler](https://www.hagenbeck.de/de/tierpark/tiere/steckbriefe/Baumstachler.php) · [Wikipedia: Urson](https://de.wikipedia.org/wiki/Urson) · [Wikipedia (englisch): North American porcupine](https://en.wikipedia.org/wiki/North_American_porcupine) |
+| 3 | Grönland | Grönlandhai | [NOAA – How long do Greenland sharks live?](https://oceanservice.noaa.gov/facts/greenland-shark.html) · [Wikipedia: Grönlandhai](https://de.wikipedia.org/wiki/Gr%C3%B6nlandhai) · [Wikipedia (englisch): Greenland shark](https://en.wikipedia.org/wiki/Greenland_shark) |
+
+## Bilder
+
+- **Zeichnungen** (`daten/zeichnungen.js`, `daten/bilder.js`): Umriss und Farbflächen der meisten Tiere sind nach echten
+  Naturfotos gezeichnet, Farben, Augen und Umgebung sind von Hand ergänzt. Ganz von Hand gezeichnet sind zum Beispiel
+  das springende Känguru, das Schuppentier, der Hai und das laufende Krokodil. Stark vereinfachte Darstellungen
+  (Fenster in Schnabel und Biberburg, Lupen bei Eisbär und Gecko, gelbe Bögen beim Hai) erklären, was der Text sagt.
+- **Naturfotos** (`bilder/`): 48 Fotos, alle gemeinfrei, CC0 oder CC BY. Fotografen, Quellen und Lizenzen – auch die der
+  Zeichenvorlagen – stehen in `daten/fotos.js` und in der App unter ⚙️ › Bildnachweise.
+- Das Foto des Schuppentiers zeigt eine afrikanische Art, das des Kranichs wurde in Japan und das des Schlammspringers in
+  Hongkong gemacht. Darauf weist die App beim Foto hin.
 
 ## Sichtwörter (`daten/sichtwoerter.js`)
 
