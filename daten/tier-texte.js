@@ -2384,10 +2384,9 @@ LESE_MEISTER.tierTexte = [
                 bild: "Hai im Dunkeln",
                 bildtext: "Der Hai findet seine Beute auch im Dunkeln.",
                 text: [
-                    "Der Hai riecht seine Beute",
-                    "aus 100 Metern.",
-                    "Er hört sehr gut",
-                    "und sieht auch im Dunkeln.",
+                    "Der Hai riecht sehr gut.",
+                    "Er hört auch sehr gut",
+                    "und sieht im Dunkeln.",
                     "",
                     "Und er kann etwas,",
                     "das du nicht kannst:",
@@ -2690,10 +2689,7 @@ LESE_MEISTER.tierTexte = [
                     "Auch an einer Glasscheibe",
                     "fällt er nicht herunter.",
                     "",
-                    "Dabei ist er sehr schnell.",
-                    "In einer Sekunde läuft er",
-                    "15 Mal so weit,",
-                    "wie er selbst lang ist."
+                    "Dabei ist er sehr schnell."
                 ],
                 kurz: [
                     "Er läuft an der Wand hoch.",

@@ -107,7 +107,7 @@ Handwurzelknochen zum Greifen; klettert und schwimmt gut; Einzelgänger; dämmer
 11 Laute; Neugeborenes rosa, nackt, blind, etwa 100 g; nach einem Jahr etwa 45 kg; bleibt mindestens 1,5 Jahre bei
 der Mutter; etwa 1.800 Tiere in freier Wildbahn, Bestand erholt sich.
 
-**Neu in Version 3:** Das Schwimmen wird jetzt erklärt: 2022 wurde in China ein wilder Panda beim Durchschwimmen eines Flusses gefilmt (CGTN, 23.02.2022). Junge Pandas warten im Baum auf die Mutter, Kratzspuren und Duft markieren das Revier ([San Diego Zoo Wildlife Alliance – Giant Panda, Behavior](https://ielc.libguides.com/sdzg/factsheets/giantpanda/behavior), [WWF Junior: Großer Panda](https://www.wwf.de/junior/tiere/tiere-entdecken/grosser-panda)).
+**Neu in Version 3:** Das Schwimmen wird jetzt erklärt: Dass Pandas schwimmen können, steht in beiden Quellen oben; die Filmaufnahme eines wilden Pandas, der 2022 in China einen Fluss durchschwimmt, ist nur mit einer Quelle belegt (CGTN, 23.02.2022). Junge Pandas warten im Baum auf die Mutter, Kratzspuren und Duft markieren das Revier ([San Diego Zoo Wildlife Alliance – Giant Panda, Behavior](https://ielc.libguides.com/sdzg/factsheets/giantpanda/behavior), [WWF Junior: Großer Panda](https://www.wwf.de/junior/tiere/tiere-entdecken/grosser-panda)).
 
 ### Kapitel 6 „Der Schneeaffe“ (Japan)
 
@@ -234,7 +234,7 @@ Quellen: [WWF Junior: Haie](https://www.wwf.de/junior/tiere/tiere-entdecken/haie
 Belegt: größter Raubfisch, über 6 m möglich; fast alle Meere außer an den Polen; weißer Bauch; Zähne in mehreren Reihen,
 wachsen lebenslang nach, dreieckig, gezackt, bis etwa 7 cm; riecht und hört sehr gut, spürt schwache Ströme; Jungtiere
 fressen Fische, große auch Robben, Angriff von unten, bis 60 km/h, springt aus dem Wasser; Menschen gehören nicht zur
-Beute, 2022 weltweit weniger als 60 Unfälle mit Haien; Verwechslung mit Robben ist eine Vermutung (im Text „vielleicht“);
+Beute, 2022 weltweit weniger als 60 Unfälle mit Haien ([Wikipedia (englisch): Shark attack](https://en.wikipedia.org/wiki/Shark_attack): 57 Bisse ohne Anlass); Verwechslung mit Robben ist eine Vermutung (im Text „vielleicht“);
 viele sterben in Fischernetzen; in manchen Ländern geschützt.
 
 ### Kapitel 16 „Das Krokodil“ (Afrika)
@@ -254,7 +254,7 @@ Quellen: [Klexikon: Geckos](https://klexikon.zum.de/wiki/Geckos) · [Wikipedia: 
 [Spektrum.de, 2008 – Geckos](https://www.spektrum.de/news/gierende-geckos/946950)
 
 Belegt: Echsen, mögen Wärme, leben in Wald, Wüste und Häusern; kleinste Arten etwa 2 cm, Tokeh bis 35 cm, Asien; laufen an
-Wand, Decke und Glas; 15 Körperlängen in der Sekunde; Millionen feiner Haare statt Klebstoff, auf nasser Fläche schlechter
+Wand, Decke und Glas; sehr schnell; Millionen feiner Haare statt Klebstoff, auf nasser Fläche schlechter
 Halt; werfen den Schwanz ab, er zappelt weiter und wächst nach; viele Arten nachtaktiv, sehen im Dunkeln sehr gut;
 fressen Insekten; die meisten haben keine beweglichen Lider und putzen die Augen mit der Zunge; der Name Tokeh kommt vom Ruf.
 
