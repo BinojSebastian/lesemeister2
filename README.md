@@ -66,7 +66,7 @@ Die alte Weltall-App bleibt unberührt; beide Apps speichern ihre Daten getrennt
 | `daten/stimme-bastian-<kapitel>.bin` | Stimme „Bastian“: die sechs oder sieben Seiten eines Kapitels |
 | `daten/stimme-eva.bin` | bisherige Stimme „Eva“, wählbar unter ⚙️ und Ersatz für fehlende Wörter |
 | `LERNINHALTE.md` | Regeln, Schwierigkeit und alle Quellen der Fakten |
-| `werkzeug/` | Hilfsskripte (Silben prüfen, Texte für die Aufnahme sammeln, Stimmen einbauen) |
+| `werkzeug/` | Hilfsskripte (Silben prüfen, Texte für die Aufnahme sammeln, Stimmen einbauen); `aufnahme-paket/` nimmt unter Windows mit ElevenLabs auf |
 
 ## Inhalte ändern
 
@@ -81,8 +81,11 @@ Die alte Weltall-App bleibt unberührt; beide Apps speichern ihre Daten getrennt
 - **Fakten**: nur Belegtes aufnehmen und die Quellen in `LERNINHALTE.md` eintragen.
 - **Vorlesestimme „Bastian“** (ElevenLabs): Wird der Text einer Seite geändert, passt ihre Aufnahme nicht mehr. Die App
   merkt das an einer Prüfsumme und zeigt dort den Knopf 👂 nicht, bis die Seite neu aufgenommen ist. `node
-  werkzeug/aufnahme-texte.js` sammelt alle Texte zum Aufnehmen, `werkzeug/stimme-einbauen.py` baut die Aufnahmen ein
-  (Anleitung oben in den Dateien).
+  werkzeug/aufnahme-texte.js > werkzeug/aufnahme-paket/texte.json` sammelt alle Texte, `START.bat` im selben Ordner nimmt
+  sie auf, `werkzeug/stimme-einbauen.py` baut die Aufnahmen ein (Anleitung oben in den Dateien).
+- **Einzelne Wörter abhören**: ElevenLabs liest Wörter, die es auch auf Englisch gibt, allein stehend manchmal englisch
+  (Tiger, Wind, Rose). In ganzen Sätzen passiert das nicht. Solche Wörter besser in einem deutschen Satz aufnehmen und
+  herausschneiden.
 - **Stimme „Eva“**: `werkzeug/stimmen-aufnehmen.py` (Anleitung oben in der Datei). Wörter ohne Bastian-Aufnahme liest
   Eva, Wörter ohne jede Aufnahme die Stimme des Geräts.
   Schon vorhandene Aufnahmen bleiben erhalten. `--pruefen` hört alle Aufnahmen ab und listet

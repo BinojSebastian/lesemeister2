@@ -1,0 +1,29 @@
+﻿LESE-MEISTER TIERE: VORLESESTIMME MIT ELEVENLABS AUFNEHMEN (WINDOWS)
+
+Stimme: Bastian
+
+Aufgenommen werden alle 121 Leseseiten (Kapitel 1 bis 20) und 1.490 einzelne
+Wörter, zusammen rund 46.000 Zeichen. Quizfragen sind nicht dabei.
+
+VORHER IN ELEVENLABS
+1. Tarif Starter oder höher. Im Gratis-Tarif gehen Bibliotheksstimmen nicht.
+2. Bastian muss in deinen Stimmen sein: "Voices", "Voice Library", diese ID
+   ins Suchfeld einfügen und mit + zu "My Voices" hinzufügen.
+     l1MmkbjOiSIpNzsgSH4R
+3. "MCP and API", "API Keys": Schlüssel anlegen, nur "Text to Speech" erlauben.
+   Er beginnt mit sk_
+
+AUFNEHMEN
+4. Diese ZIP-Datei entpacken: Rechtsklick, "Alle extrahieren".
+5. START.bat doppelklicken.
+6. Den Schlüssel mit der rechten Maustaste einfügen (bleibt unsichtbar), Enter.
+7. Die Hörprobe öffnet sich im Browser: Bastian liest eine Seite einmal
+   normal und einmal ruhig. Den besseren Ton auswählen (1 oder 2).
+8. Mit j starten. Das Fenster darf zwischendurch geschlossen werden: Beim
+   nächsten Start geht es an derselben Stelle weiter.
+9. Alle Dateien lese-meister-aufnahmen-1.zip, -2.zip ... in den Chat mit
+   Claude laden.
+
+Den Schlüssel nie in den Chat schreiben und nie auf GitHub hochladen.
+Doch eine andere Stimme? Bei der Frage nach dem Ton 0 eingeben und ihre
+Voice-ID einfügen. Vorher in ElevenLabs zu "My Voices" hinzufügen.
