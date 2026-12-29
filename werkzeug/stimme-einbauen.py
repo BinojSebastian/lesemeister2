@@ -8,10 +8,11 @@ Ergebnis im Ordner daten/ der App:
                                Zeiten, zu denen jede Zeile gesprochen wird (für die gelb leuchtende Zeile)
 
 Aufruf (Python 3 mit numpy, dazu ffmpeg):
-  python3 werkzeug/stimme-einbauen.py --id anna --name Anna AUFNAHMEN.zip [weitere.zip …] [--app .] [--nur-pruefen]
+  python3 werkzeug/stimme-einbauen.py --id bastian --name Bastian AUFNAHMEN.zip [weitere.zip …] [--app .] [--nur-pruefen]
       [--erkennung <Ordner sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8>]   hört jede Aufnahme mit Spracherkennung ab
                                                        (braucht sherpa-onnx; Modell: GitHub k2-fsa/sherpa-onnx, asr-models)
       [--ohne w0012,wolf-3]                            lässt schlechte Aufnahmen weg (dann liest die bisherige Stimme)
+      [--aus-seite w0260=krokodil-1@19.86-20.32]       nimmt ein Wort stattdessen aus einer Seite (Sekunden in deren Aufnahme)
 
 Die Spracherkennung springt auch ein, wenn der Anbieter keine Zeitmarken mitgeschickt hat.
 Was mit jeder Aufnahme passiert: Stille am Anfang und Ende kürzen, alle gleich laut machen, als MP3 speichern.
@@ -186,6 +187,7 @@ def main():
     p.add_argument("--app", default=".")
     p.add_argument("--erkennung")
     p.add_argument("--ohne", default="")
+    p.add_argument("--aus-seite", default="")
     p.add_argument("--nur-pruefen", action="store_true")
     a = p.parse_args()
     if not re.fullmatch(r"[a-z0-9]+", a.id):
@@ -215,7 +217,12 @@ def main():
         rund = lambda zeiten, ab: [[round(min(ende, max(0, t - ab)), 2) for t in z] for z in zeiten]
         return s, y, rund(zeilenzeiten(s, info["marken"]), weg) if info.get("marken") else None
 
+    schnitte = {k: re.fullmatch(r"([a-z]+-\d+)@([\d.]+)-([\d.]+)", v).groups() for k, v in (x.split("=") for x in a.aus_seite.split(",") if x)}
+
     def ein_wort(w):
+        if w["id"] in schnitte:
+            seite, von, bis = schnitte[w["id"]]
+            return w, zuschneiden(lies_ton(os.path.join(tmp, "seiten", seite + ".mp3"))[int(float(von) * SR):int(float(bis) * SR)])[0]
         return w, zuschneiden(lies_ton(os.path.join(tmp, "woerter", w["id"] + ".mp3")))[0]
 
     with ThreadPoolExecutor(os.cpu_count() or 2) as pool:

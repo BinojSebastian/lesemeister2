@@ -1,12 +1,21 @@
-Lese-Meister – aufgenommene Stimme
-==================================
+Lese-Meister – aufgenommene Stimmen
+===================================
 
-Die Datei daten/stimme-eva.bin enthält Aufnahmen einzelner Wörter, die mit einem
-freien Sprachmodell offline erzeugt wurden (Werkzeug: sherpa-onnx,
-Skript: werkzeug/stimmen-aufnehmen.py). Sie sind für die private,
-nicht-kommerzielle Nutzung in dieser Lern-App gedacht.
+Bastian (Deutsch, männlich)
+  Dateien: daten/stimme-bastian.bin (einzelne Wörter) und
+           daten/stimme-bastian-<kapitel>.bin (Leseseiten)
+  Erzeugt: am 29. Dezember 2026 mit ElevenLabs (https://elevenlabs.io),
+           Modell eleven_v4, Voice-ID l1MmkbjOiSIpNzsgSH4R
+  Rechte:  Sie richten sich nach dem Tarif, mit dem die Aufnahmen erzeugt wurden.
+           Bezahlte Tarife enthalten eine kommerzielle Lizenz. Im kostenlosen Tarif
+           ist nur private Nutzung erlaubt, und ElevenLabs muss genannt werden.
+  Bedingungen: https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform.md
 
 Eva (Deutsch, weiblich)
+  Dateien: daten/stimme-eva.bin (einzelne Wörter), offline mit einem freien
+           Sprachmodell erzeugt (Werkzeug: sherpa-onnx, Skript:
+           werkzeug/stimmen-aufnehmen.py). Für die private, nicht-kommerzielle
+           Nutzung in dieser Lern-App gedacht.
   Modell: Piper-Stimme de_DE-eva_k-x_low (Rhasspy/Piper)
   Daten:  The M-AILABS Speech Dataset, Copyright (c) 2017–2019 M-AILABS,
           https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/
