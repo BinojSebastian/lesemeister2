@@ -37,7 +37,7 @@ for (const [spiel, quelle] of [['sichtwoerter', 'Sichtwörter'], ['silben', 'Sil
     Object.keys(stufen).forEach(stufe => (stufen[stufe] || []).forEach(w => merke(w, quelle)));
 }
 
-const OHNE = new Set(['id', 'bild', 'wer', 'land']);
+const OHNE = new Set(['id', 'bild', 'foto', 'wer', 'land', 'art']);     // Kennungen, kein Lesetext
 function durchlaufe(wert, quelle) {
     if (typeof wert === 'string') zerlege(wert, quelle);
     else if (Array.isArray(wert)) wert.forEach(x => durchlaufe(x, quelle));

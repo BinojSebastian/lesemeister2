@@ -2,14 +2,15 @@
 //
 // Was im Speicher des Geräts liegt:
 //   index.html, icon-180.png, alle Dateien im Ordner daten/ (Wörter, Texte, Silben, Zeichnungen,
-//   Weltreisen, stimmen.json und die Stimme stimme-eva.bin) und die Naturfotos im Ordner bilder/.
+//   Weltreisen, stimmen.json und die Stimmen stimme-….bin) und die Naturfotos im Ordner bilder/.
 //
 // Wie er arbeitet:
 //   - App und Daten: zuerst aus dem Internet (so kommen Änderungen auf GitHub wie bisher nach
 //     1–2 Minuten an). Antwortet das Netz nicht innerhalb von 4 Sekunden oder gar nicht, kommt
 //     die gespeicherte Fassung.
-//   - Stimme (4 MB): aus dem Speicher. Eine neue Aufnahme hat in stimmen.json eine neue
-//     Versionsnummer und wird dann einmal neu geladen; die alte wird gelöscht.
+//   - Stimmen (einzelne Wörter, dazu je Kapitel eine Datei mit den vorgelesenen Seiten): aus dem
+//     Speicher. Nach dem Start holt er sie im Hintergrund. Eine neue Aufnahme hat in stimmen.json
+//     eine neue Versionsnummer und wird dann einmal neu geladen; die alte wird gelöscht.
 //   - Naturfotos (4 MB): Nach dem ersten Start holt er alle Fotos aus daten/fotos.js im
 //     Hintergrund. Danach kommen sie aus dem Speicher; online wird nebenbei geprüft, ob es
 //     ein neues Foto gibt (erscheint dann beim nächsten Mal).
@@ -63,8 +64,11 @@ async function stimmenSpeichern(cache, manifestAntwort) {
     let manifest;
     try { manifest = await manifestAntwort.json(); } catch (e) { return; }
     const stimmen = manifest && Array.isArray(manifest.stimmen) ? manifest.stimmen : [];
-    for (const stimme of stimmen) {
+    const vorlesen = manifest && manifest.vorlesen && manifest.vorlesen.kapitel ? Object.values(manifest.vorlesen.kapitel) : [];
+    const gebraucht = new Set();
+    for (const stimme of stimmen.concat(vorlesen)) {
         if (!stimme || typeof stimme.datei !== 'string') continue;
+        gebraucht.add(new URL(adresse('daten/' + encodeURIComponent(stimme.datei))).pathname);
         const url = adresse('daten/' + encodeURIComponent(stimme.datei) + '?v=' + encodeURIComponent(stimme.version || ''));
         try {
             if (!(await cache.match(url))) {
@@ -76,6 +80,19 @@ async function stimmenSpeichern(cache, manifestAntwort) {
             await alteFassungenLoeschen(cache, url);
         } catch (e) { /* offline – beim nächsten Mal */ }
     }
+    // Stimmdateien, die es nicht mehr gibt, machen den Speicher frei
+    if (!gebraucht.size) return;
+    for (const req of await cache.keys()) {
+        const pfad = new URL(req.url).pathname;
+        if (/\/daten\/stimme-[^/]+\.bin$/.test(pfad) && !gebraucht.has(pfad)) await cache.delete(req);
+    }
+}
+let stimmenLaufen = null;
+function stimmenHolen() {
+    stimmenLaufen = stimmenLaufen || caches.open(CACHE)
+        .then(async cache => stimmenSpeichern(cache, (await cache.match(adresse('daten/stimmen.json')) || await holeUndSpeichere(cache, 'daten/stimmen.json')).clone()))
+        .catch(() => {}).then(() => { stimmenLaufen = null; });
+    return stimmenLaufen;
 }
 async function alteFassungenLoeschen(cache, url) {
     const neu = new URL(url);
@@ -105,7 +122,7 @@ function fotosSpeichern() {
     return fotosLaufen;
 }
 self.addEventListener('message', event => {
-    if (event.data === 'fotos-speichern') nebenbei(event, fotosSpeichern());
+    if (event.data === 'fotos-speichern') nebenbei(event, stimmenHolen().then(fotosSpeichern));
 });
 
 self.addEventListener('install', event => {
@@ -113,7 +130,7 @@ self.addEventListener('install', event => {
         const cache = await caches.open(CACHE);
         // Einzeln laden: Fehlt eine Datei, sollen die anderen trotzdem gespeichert werden
         await Promise.all(APP_DATEIEN.map(pfad => holeUndSpeichere(cache, pfad).catch(() => null)));
-        await stimmenSpeichern(cache, await cache.match(adresse('daten/stimmen.json')));
+        // Stimmen und Fotos kommen erst danach im Hintergrund (Nachricht der App), damit der Start nicht wartet
         await self.skipWaiting();
     })());
 });

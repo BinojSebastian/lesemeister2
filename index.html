@@ -11,7 +11,7 @@
 		<!-- Sicherheit: Die App lädt nur eigene Dateien und baut keine Verbindungen zu fremden Servern auf -->
 		<meta
 			http-equiv="Content-Security-Policy"
-			content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+			content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
 		/>
 		<meta name="referrer" content="no-referrer" />
 		<meta name="apple-mobile-web-app-title" content="Lese-Meister 2" />
@@ -1293,6 +1293,16 @@
 			.text-nav { position: static; margin-top: 0; padding: 8px 0 8px; }
 			/* Feste Höhe: ▶, ▼ und 🧩 kommen aus verschiedenen Schriften. Ohne sie würde die Knopfzeile beim Wechsel höher oder niedriger. */
 			#text-reading .text-nav .main-btn { height: 58px; padding-top: 0; padding-bottom: 0; line-height: 1.2; }
+			/* Zuhören und Mitlesen: Knöpfe neben „Weiter“, die gesprochene Zeile leuchtet gelb (ohne dass sich etwas verschiebt) */
+			.nav-voice {
+			    flex: 0 0 auto; width: 62px; padding: 0; border: 2.5px solid var(--sonne); border-radius: 16px; background: #fff6dc; font-size: 1.55em; line-height: 1;
+			    cursor: pointer; transition: background-color 0.15s; box-sizing: border-box;
+			}
+			.nav-voice.on { background: var(--sonne); }
+			.nav-voice:active { transform: scale(0.95); }
+			.liest { background-color: #ffe98f !important; box-shadow: 0 0 0 5px #ffe98f; border-radius: 6px; }
+			.text-line.liest, .page-title.liest { width: fit-content; }
+			.fact-tab.liest { color: #a03c00; }
 			.pic-frame { width: calc(100% * var(--pic, 1)); }
 			/* Letzte Seite: links die Zeichnung, rechts das echte Foto als Abzug mit weißem Rand – antippen macht es groß */
 			.pic-pair { display: flex; gap: 14px; align-items: center; justify-content: center; box-sizing: border-box; padding: 2px 6px; }     /* Platz für das schräge Foto */
@@ -1455,6 +1465,7 @@
 			    .text-nav { padding: 4px 0 9px; }
 			    .text-nav .main-btn { padding: 10px; }
 			    #text-reading .text-nav .main-btn { height: 46px; }
+			    .nav-voice { width: 50px; font-size: 1.35em; }
 			    .page-title { margin-bottom: 4px; line-height: 1.18; }
 			    .pic-caption { padding: 2px 11px 3px; line-height: 1.25; }
 			    .text-pic.with-caption { margin-bottom: 8px; }
@@ -1803,6 +1814,8 @@
 				</div>
 				<div class="text-nav">
 					<button class="nav-back" id="btn-page-back" onclick="prevPage()" aria-label="Seite zurück">◀</button>
+					<button class="nav-voice hidden" id="btn-voice" onclick="toggleVoice()" aria-label="Seite vorlesen lassen">👂</button>
+					<button class="nav-voice hidden" id="btn-tempo" onclick="toggleTempo()" aria-label="Langsam vorlesen" aria-pressed="false">🐢</button>
 					<button class="main-btn" id="btn-page-next" onclick="nextPage()">Weiter ▶</button>
 				</div>
 			</div>
@@ -1939,7 +1952,7 @@
 			// =====================================================================
 			// EINSTELLUNGEN & KONSTANTEN
 			// =====================================================================
-			const APP_VERSION = 'Version 3.3 · 29. Dezember 2026';
+			const APP_VERSION = 'Version 3.4 · Dezember 2026';
 			const ALL_LEVELS = ['leicht', 'mittel', 'schwer', 'profi'];  // Profi gibt es nur bei Silben
 			const WORDS_PER_ROUND = 10;
 			const MIN_WORDS = 10;                  // so viele Wörter braucht jede Stufe mindestens
@@ -2217,14 +2230,15 @@
 			    // sound = Töne, listen = Spracherkennung, autoWrong = Falsch automatisch, tts = Vorlesen bei Falsch,
 			    // sylColors = Silben in den Tier-Texten blau/rot, textSize = Schriftgröße der Texte (m/l/xl),
 			    // tapRead = Wort in den Texten antippen = vorlesen, stimme = aufgenommene Stimme (z. B. 'eva')
-			    // oder 'geraet' (Stimme des iPads)
+			    // oder 'geraet' (Stimme des iPads), vorlesen = Knopf 👂 beim Lesen, langsam = Vorlesen im langsamen Tempo,
+			    // stimmeStand = zuletzt übernommene Standardstimme
 			    // (Schrift & Farbe wechseln bei Sichtwörtern jetzt immer – die alte Option "variety" wird ignoriert)
 			    const saved = readJSON(KEYS.options, {});
 			    options = Object.assign(
-			        { sound: true, listen: false, autoWrong: true, tts: true, sylColors: true, sylSingle: true, textSize: 'm', tapRead: true, stimme: 'eva' },
+			        { sound: true, listen: false, autoWrong: true, tts: true, sylColors: true, sylSingle: true, textSize: 'm', tapRead: true, stimme: 'eva', vorlesen: true, langsam: false },
 			        isPlainObject(saved) ? saved : {}
 			    );
-			    ['sound', 'listen', 'autoWrong', 'tts', 'sylColors', 'sylSingle', 'tapRead'].forEach(key => { options[key] = options[key] === true; });
+			    ['sound', 'listen', 'autoWrong', 'tts', 'sylColors', 'sylSingle', 'tapRead', 'vorlesen', 'langsam'].forEach(key => { options[key] = options[key] === true; });
 			    if (!own(TEXT_SIZES, options.textSize)) options.textSize = 'm';
 			    if (typeof options.stimme !== 'string' || !/^[a-z0-9-]{1,30}$/.test(options.stimme)) options.stimme = 'eva';
 			}
@@ -2789,6 +2803,7 @@
 			        <h3>🔈 Vorlesen</h3>
 			        ${switchHTML('tg-tts', '🔈 Vorlesen bei Falsch', 'Sichtwörter und Silben: Das Wort wird einmal richtig vorgesprochen', options.tts, 'toggleTts()')}
 			        ${switchHTML('tg-tapread', '👆 Wort antippen = vorlesen', 'Tier-Texte: Ein angetipptes Wort wird vorgelesen', options.tapRead, 'toggleTapRead()')}
+			        ${switchHTML('tg-vorlesen', '👂 Seite vorlesen lassen', 'Tier-Texte: Knopf 👂 neben „Weiter“. Die Zeile, die gerade dran ist, leuchtet gelb', options.vorlesen, 'toggleVorlesen()')}
 			        <div class="set-row">
 			            <span class="label">🗣️ Stimme</span>
 			            <span class="segmented" id="seg-voice"></span>
@@ -3726,7 +3741,17 @@
 			                const ok = m && Array.isArray(m.stimmen) && m.stimmen.filter(v =>
 			                    v && typeof v.id === 'string' && typeof v.datei === 'string' && isPlainObject(v.eintraege));
 			                voicePacks.manifest = ok && ok.length ? { probe: String(m.probe || ''), stimmen: ok } : { probe: '', stimmen: [] };
+			                voicePacks.manifest.vorlesen = m && isPlainObject(m.vorlesen) && isPlainObject(m.vorlesen.kapitel) ? m.vorlesen : null;
+			                // Neue Standardstimme einmal übernehmen. Wer danach bewusst eine andere wählt, behält sie.
+			                const standard = m && typeof m.standard === 'string' ? m.standard : '';
+			                if (standard && options.stimmeStand !== standard && voicePacks.manifest.stimmen.some(v => v.id === standard)) {
+			                    if (options.stimme !== DEVICE_VOICE) options.stimme = standard;
+			                    options.stimmeStand = standard;
+			                    saveOptions();
+			                }
 			                updateVoicePicker();
+			                updateVoiceUI();
+			                if (reader.active) { loadChapterVoice(); updateVoiceButtons(); }
 			                return voicePacks.manifest;
 			            })
 			            .catch(() => { voicePacks.manifestLoad = null; return null; });   // später nochmal versuchen
@@ -3770,14 +3795,22 @@
 			}
 			// Spielt die Aufnahme ab. Antwortet mit false, wenn es keine gibt (dann liest das Gerät).
 			async function playRecorded(word, token, onEnd) {
-			    const voice = recordedVoice();
+			    let voice = recordedVoice();
+			    if (!voice) return false;
+			    // Fehlt das Wort bei der gewählten Stimme, springt eine andere aufgenommene Stimme ein
+			    if (!clipKey(voice, word)) voice = voicePacks.manifest.stimmen.find(v => clipKey(v, word));
 			    if (!voice) return false;
 			    const key = clipKey(voice, word);
-			    if (!key) return false;
-			    const pack = voicePacks.packs[voice.id];
-			    if (!pack || !pack.data) { loadPack(voice); return false; }   // noch nicht geladen
-			    initAudio();
+			    initAudio();   // gleich beim Antippen, sonst bleibt das iPad stumm
 			    if (!audioCtx) return false;
+			    let pack = voicePacks.packs[voice.id];
+			    if (!pack || !pack.data) {
+			        // noch nicht geladen: kurz warten (aus dem Speicher geht es schnell), sonst liest dieses Mal das Gerät
+			        const data = await Promise.race([loadPack(voice), new Promise(r => setTimeout(r, 700, null))]);
+			        if (token !== speechToken) return true;
+			        if (!data) return false;
+			        pack = voicePacks.packs[voice.id];
+			    }
 			    if (audioCtx.state !== 'running') {
 			        // nach Mikrofon oder Sperrbildschirm braucht Safari einen Moment
 			        await Promise.race([audioCtx.resume().catch(() => {}), new Promise(r => setTimeout(r, 400))]);
@@ -3919,6 +3952,8 @@
 			    $('tg-autowrong').classList.toggle('hidden', !(options.listen && speechSupported()));
 			    setSwitch('tg-tts', options.tts && canSpeak(), !canSpeak());
 			    setSwitch('tg-tapread', options.tapRead && canSpeak(), !canSpeak());
+			    setSwitch('tg-vorlesen', options.vorlesen, false);
+			    $('tg-vorlesen').classList.toggle('hidden', !(voicePacks.manifest && voicePacks.manifest.vorlesen));
 			    updateVoicePicker();
 			    let hint = voiceMessage;
 			    if (!hint && homeScreenSpeechBlocked) {
@@ -4989,6 +5024,7 @@
 			        items: [], i: 0, tries: 0, first: 0, order: 0, busy: false, tier: false, only: null, getippt: [], knack: [], k: 0
 			    });
 			    // Echtes Foto der letzten Seite schon jetzt laden: Beim Umblättern ist es dann sofort da und blitzt nicht auf
+			    pageVoice.heard.clear();
 			    reader.fotos = (text ? text.seiten : []).filter(page => photo(page.foto))
 			        .map(page => Object.assign(new Image(), { src: photo(page.foto).datei }));
 			    requestPersistentStorage();
@@ -4999,6 +5035,7 @@
 			    keepScreenOn();
 			}
 			function showPhase(phase) {
+			    stopVoice();
 			    reader.phase = phase;
 			    const section = PHASE_SECTION[phase];
 			    ['text-panel', 'text-reading', 'text-quiz'].forEach(id => $(id).classList.toggle('hidden', id !== section));
@@ -5124,6 +5161,7 @@
 			function openPhoto(btn, event) {
 			    const f = photo(btn.dataset.foto);
 			    if (!f || modalOpen || photoOpen) return;
+			    pauseVoice();
 			    cancelSpeech();
 			    $('foto-gross').innerHTML = photoHTML(btn.dataset.foto);
 			    $('foto-name').textContent = str(f.tier);
@@ -5167,6 +5205,8 @@
 			    $('read-area').scrollTop = 0;
 			    $('read-text').scrollTop = 0;
 			    fitPage();
+			    loadChapterVoice();
+			    updateVoiceButtons();
 			    if (!lookup) {
 			        reader.offen.add(index);
 			        reader.sperre = Date.now() + 700;      // schützt vor Doppeltippen: sonst wäre eine Seite übersprungen
@@ -5233,6 +5273,9 @@
 			    if (!more) reader.unten = true;
 			    return more;
 			}
+			// Nur schreiben, was sich wirklich ändert: Das läuft bei jedem Rollen mit, und jede Änderung kann das Bild unruhig machen
+			function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+			function setAttr(el, name, value) { if (el.getAttribute(name) !== value) el.setAttribute(name, value); }
 			function updateNextButton() {
 			    if (PHASE_SECTION[reader.phase] !== 'text-reading') return;
 			    const lookup = reader.phase === 'lookup';
@@ -5240,16 +5283,13 @@
 			    const next = $('btn-page-next');
 			    const back = $('btn-page-back');
 			    const last = reader.page === reader.text.seiten.length - 1;
-			    // Läuft bei jedem Rollen mit: Geschrieben wird nur, was sich wirklich ändert
-			    const write = (el, text) => { if (el.textContent !== text) el.textContent = text; };
 			    next.classList.toggle('nav-more', more && !lookup);
-			    write(next, lookup ? '◀ Zurück zur Frage'
+			    setText(next, lookup ? '◀ Zurück zur Frage'
 			        : more ? '▼ Weiterlesen'
 			        : !last ? 'Weiter ▶'
 			        : reader.text.raetsel.length ? '🧩 Zum Lesequiz' : '✓ Fertig gelesen');
-			    write(back, lookup ? '▼' : '◀');
-			    const label = lookup ? 'Weiter nach unten' : 'Seite zurück';
-			    if (back.getAttribute('aria-label') !== label) back.setAttribute('aria-label', label);
+			    setText(back, lookup ? '▼' : '◀');
+			    setAttr(back, 'aria-label', lookup ? 'Weiter nach unten' : 'Seite zurück');
 			    back.classList.toggle('invisible', lookup ? !more : reader.page === 0);
 			}
 			// Nach dem Drehen sofort neu einpassen. Bewegt sich nur eine Leiste von Safari, wird gewartet, bis Ruhe ist,
@@ -5302,11 +5342,13 @@
 			    if (PHASE_SECTION[reader.phase] === 'text-reading') rememberWord(el.dataset.w);
 			    if (!canSpeak()) return;
 			    if (!options.sound) { toast('🔇 Die Töne sind aus'); return; }
+			    pauseVoice();
 			    speakWord(el.dataset.w, () => {});
 			}
 			function askLeaveText() {
 			    if (!reader.active) { goToMenu(); return; }
 			    if (modalOpen) return;
+			    pauseVoice();
 			    cancelSpeech();
 			    const phase = reader.phase;
 			    if (phase === 'words') { stopReading(); goToMenu(); return; }
@@ -5321,6 +5363,7 @@
 			    );
 			}
 			function stopReading() {
+			    stopVoice();
 			    clearReaderTimers();
 			    reader.active = false;
 			    allowScreenOff();
@@ -5667,8 +5710,14 @@
 			    if (!total) return 0;
 			    return first >= total ? FUEL_QUIZ_ALL : (first * 2 >= total ? FUEL_QUIZ_HALF : 0);
 			}
-			function finishText() {
+			// selfRead: Antwort auf „selbst gelesen?“ – gefragt wird nur, wenn die Stimme mehr als die Hälfte der Seiten vorgelesen hat
+			function finishText(selfRead = null) {
 			    const t = reader.text;
+			    if (selfRead === null && pageVoice.heard.size * 2 > t.seiten.length) {
+			        showConfirm('Hast du dieses Kapitel auch selbst gelesen?', 'Ja, selbst gelesen 🐾', 'Nein, nur zugehört 👂',
+			            () => finishText(true), () => finishText(false));
+			        return;
+			    }
 			    stopReading();
 			    storage.remove(KEYS.bookmark);
 			    const total = reader.items.length;
@@ -5677,11 +5726,12 @@
 			    const allOpen = t.seiten.every((_, i) => reader.offen.has(i));
 			    const progress = readTextProgress();
 			    const before = own(progress, t.id) ? progress[t.id] : { gelesen: 0, sterne: 0, pfoten: 0, pfoteAm: '' };
-			    const newPaw = allOpen && before.pfoteAm !== todayKey();
+			    const listened = selfRead === false;
+			    const newPaw = allOpen && !listened && before.pfoteAm !== todayKey();
 			    const paws = before.pfoten + (newPaw ? 1 : 0);
-			    if (allOpen || own(progress, t.id)) {
+			    if ((allOpen && !listened) || own(progress, t.id)) {
 			        progress[t.id] = {
-			            gelesen: before.gelesen + (allOpen ? 1 : 0),
+			            gelesen: before.gelesen + (allOpen && !listened ? 1 : 0),
 			            sterne: Math.max(before.sterne, first),
 			            pfoten: paws,
 			            pfoteAm: newPaw ? todayKey() : before.pfoteAm,
@@ -5689,11 +5739,12 @@
 			        };
 			        writeJSON(KEYS.textProgress, progress);
 			    }
-			    const readFuel = allOpen ? FUEL_READ : 0;
+			    const readFuel = allOpen && !listened ? FUEL_READ : 0;
 			    const quizFuel = fuelForQuiz(first, total);
 
 			    let message;
 			    if (newPaw && paws === PAWS_GOLD) message = 'Drei Pfoten! Dieses Kapitel hat jetzt einen goldenen Rand!';
+			    else if (listened) message = 'Gut zugehört! Beim nächsten Mal liest du selbst.';
 			    else if (!total) message = 'Du hast das ganze Kapitel gelesen!';
 			    else if (first === total) message = 'Super gelesen – und alle Quizfragen beim ersten Mal gewusst!';
 			    else if (first > 0) message = 'Toll gelesen! Das Lesequiz hast du geschafft.';
@@ -5703,6 +5754,7 @@
 			    const lines = [`📖 Kapitel ${t.nr}: <strong>${escapeHTML(t.titel)}</strong>`];
 			    lines.push(newPaw
 			        ? `🐾 ${paws === 1 ? 'Deine erste Pfote' : `Pfote Nummer ${paws}`} für dieses Kapitel!`
+			        : listened ? '👂 Heute hast du zugehört. Eine Pfote gibt es, wenn du selbst liest.'
 			        : '🐾 Für heute hast du die Pfote schon. Morgen gibt es die nächste.');
 			    if (total) lines.push(`🧩 Lesequiz: ${first} von ${total} Fragen beim ersten Versuch richtig`);
 			    lines.push(`🔥 ${readFuel + quizFuel} Feuer für den Ballon: ${readFuel} fürs Lesen${total ? `, ${quizFuel} fürs Quiz` : ''}`);
@@ -5853,6 +5905,184 @@
 			    planetOpen = false;
 			    planetFromPass = false;
 			}
+
+			// ---------- Zuhören und Mitlesen ----------
+			// Das Kind liest selbst. Auf Wunsch (Knopf 👂 neben „Weiter“) liest eine aufgenommene Stimme die Seite vor,
+			// die Zeile, die gerade dran ist, leuchtet gelb. 🐢 spielt dieselbe Aufnahme langsamer, zum Mitlesen.
+			// daten/stimmen.json, Abschnitt "vorlesen": je Kapitel eine Datei und je Seite [Position, Länge, Prüfsumme,
+			// [Anfang, Ende, Anfang, Ende …]] – ein Zeitpaar je Zeile. Erzeugt von werkzeug/stimme-einbauen.py.
+			// Gibt es für eine Seite keine Aufnahme oder wurde ihr Text seitdem geändert, erscheint der Knopf nicht.
+			const SLOW = 0.8;
+			const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+			const pageVoice = { audio: null, url: '', chapter: '', load: null, data: null, state: 'aus', lines: [], times: [], line: -1, raf: 0, token: 0, heard: new Set() };
+			// Prüfsumme über alles, was auf der Seite steht (gleiche Rechnung in werkzeug/aufnahme-texte.js)
+			function pageChecksum(page) {
+			    const all = [page.ueberschrift, page.bildtext].concat(page.lines, '|', page.box, page.blase ? page.blase.text : '').join('\n');
+			    let h = 0x811c9dc5;
+			    for (let i = 0; i < all.length; i++) h = Math.imul(h ^ all.charCodeAt(i), 0x01000193);
+			    return (h >>> 0).toString(36);
+			}
+			function chapterVoice(text) {
+			    const v = voicePacks.manifest && voicePacks.manifest.vorlesen;
+			    return v && text && own(v.kapitel, text.id) ? v.kapitel[text.id] : null;
+			}
+			// Aufnahme der aufgeschlagenen Seite: [Position, Länge, Prüfsumme, Zeiten] oder null
+			function pageRecording() {
+			    if (!reader.active || reader.phase !== 'read' || !options.sound || !options.vorlesen || !window.Audio) return null;
+			    const chapter = chapterVoice(reader.text);
+			    const key = String(reader.page + 1);
+			    const rec = chapter && own(chapter.seiten, key) ? chapter.seiten[key] : null;
+			    return Array.isArray(rec) && Array.isArray(rec[3]) && rec[2] === pageChecksum(reader.text.seiten[reader.page]) ? rec : null;
+			}
+			// Datei des Kapitels laden – schon beim Aufschlagen, damit der Knopf sofort reagiert
+			function loadChapterVoice() {
+			    const chapter = chapterVoice(reader.text);
+			    if (!chapter) return Promise.resolve(null);
+			    if (pageVoice.chapter === reader.text.id && pageVoice.load) return pageVoice.load;
+			    const id = pageVoice.chapter = reader.text.id;
+			    pageVoice.data = null;
+			    pageVoice.load = fetch('daten/' + encodeURIComponent(chapter.datei) + '?v=' + encodeURIComponent(chapter.version || ''))
+			        .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+			        .then(buf => { if (pageVoice.chapter === id) pageVoice.data = buf; return buf; })
+			        .catch(() => { if (pageVoice.chapter === id) pageVoice.load = null; return null; });
+			    return pageVoice.load;
+			}
+			// Alle Zeilen der Seite in der Reihenfolge, in der sie gesprochen werden
+			function spokenLines() {
+			    const page = reader.text.seiten[reader.page];
+			    const body = $('text-body');
+			    const box = body.querySelector('.fact-box');
+			    return [
+			        page.ueberschrift && $('page-title'),
+			        page.bildtext && $('text-pic').querySelector('.pic-caption'),
+			        ...[...body.children].filter(el => el.classList.contains('text-line')),
+			        box && box.querySelector('.fact-tab'), ...(box ? box.querySelectorAll('.text-line') : []),
+			        page.blase && $('text-bubble').querySelector('.bubble')
+			    ].filter(Boolean);
+			}
+			function updateVoiceButtons() {
+			    const there = !!pageRecording();
+			    const { state } = pageVoice;
+			    const btn = $('btn-voice');
+			    const slow = $('btn-tempo');
+			    btn.classList.toggle('hidden', !there);
+			    slow.classList.toggle('hidden', !there || state === 'aus');
+			    btn.classList.toggle('on', state === 'an');
+			    setText(btn, state === 'an' ? '⏸' : state === 'pause' ? '▶' : state === 'laedt' ? '⏳' : '👂');
+			    setAttr(btn, 'aria-label', state === 'an' ? 'Vorlesen anhalten' : state === 'pause' ? 'Weiter vorlesen' : 'Seite vorlesen lassen');
+			    slow.classList.toggle('on', options.langsam);
+			    setAttr(slow, 'aria-pressed', options.langsam ? 'true' : 'false');
+			}
+			function markLine(index) {
+			    if (index === pageVoice.line) return;
+			    const old = pageVoice.lines[pageVoice.line];
+			    const el = pageVoice.lines[index];
+			    if (old) old.classList.remove('liest');
+			    pageVoice.line = index;
+			    if (!el) return;
+			    el.classList.add('liest');
+			    // Lange Seite auf dem Handy: die gelbe Zeile bleibt im Bild
+			    const box = scrollBox();
+			    if ($('read-area').classList.contains('passt') || !box.contains(el)) return;
+			    const b = box.getBoundingClientRect();
+			    const r = el.getBoundingClientRect();
+			    if (r.bottom > b.bottom - 8 || r.top < b.top + 8) box.scrollBy({ top: r.top - b.top - b.height * 0.3, behavior: 'smooth' });
+			}
+			function followVoice() {
+			    cancelAnimationFrame(pageVoice.raf);
+			    if (pageVoice.state !== 'an') return;
+			    const t = pageVoice.audio.currentTime + 0.06;       // das Auge darf ein wenig voraus sein
+			    let line = -1;
+			    for (let i = 0; i < pageVoice.lines.length && pageVoice.times[2 * i] <= t; i++) line = i;
+			    markLine(line);
+			    pageVoice.raf = requestAnimationFrame(followVoice);
+			}
+			function setTempo() {
+			    const a = pageVoice.audio;
+			    a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = true;      // langsamer, aber nicht tiefer
+			    a.defaultPlaybackRate = a.playbackRate = options.langsam ? SLOW : 1;
+			}
+			function toggleTempo() {
+			    options.langsam = !options.langsam;
+			    saveOptions();
+			    if (pageVoice.audio) setTempo();
+			    updateVoiceButtons();
+			}
+			function toggleVoice() {
+			    if (modalOpen || photoOpen || pageVoice.state === 'laedt') return;
+			    if (pageVoice.state === 'an') { pauseVoice(); return; }
+			    if (pageVoice.state === 'pause') { resumeVoice(); return; }
+			    const rec = pageRecording();
+			    if (!rec) return;
+			    cancelSpeech();
+			    if (!pageVoice.audio) {
+			        pageVoice.audio = new Audio();
+			        pageVoice.audio.addEventListener('ended', voiceEnded);
+			    }
+			    const token = ++pageVoice.token;
+			    if (pageVoice.data && pageVoice.chapter === reader.text.id) { startVoice(rec, token); return; }
+			    // Noch nicht geladen: Das iPad erlaubt Ton nur direkt beim Antippen, deshalb gleich etwas Stilles abspielen
+			    pageVoice.state = 'laedt';
+			    updateVoiceButtons();
+			    pageVoice.audio.src = SILENCE;
+			    pageVoice.audio.play().catch(() => {});
+			    loadChapterVoice().then(data => {
+			        if (token !== pageVoice.token) return;
+			        if (data) { startVoice(rec, token); return; }
+			        stopVoice();
+			        toast('📶 Die Stimme braucht einmal Internet');
+			    });
+			}
+			function startVoice(rec, token) {
+			    const a = pageVoice.audio;
+			    pageVoice.lines = spokenLines();
+			    pageVoice.times = rec[3];
+			    if (pageVoice.times.length !== pageVoice.lines.length * 2) { stopVoice(); return; }
+			    if (pageVoice.url) URL.revokeObjectURL(pageVoice.url);
+			    pageVoice.url = URL.createObjectURL(new Blob([pageVoice.data.slice(rec[0], rec[0] + rec[1])], { type: 'audio/mpeg' }));
+			    a.src = pageVoice.url;
+			    setTempo();
+			    pageVoice.state = 'an';
+			    updateVoiceButtons();
+			    a.play().then(() => { if (token === pageVoice.token) followVoice(); }, () => { if (token === pageVoice.token) stopVoice(); });
+			}
+			function pauseVoice() {
+			    if (pageVoice.state !== 'an') return;
+			    pageVoice.audio.pause();
+			    pageVoice.state = 'pause';
+			    updateVoiceButtons();
+			}
+			// Nach einer Pause beginnt die Stimme wieder am Anfang der gelben Zeile
+			function resumeVoice() {
+			    const a = pageVoice.audio;
+			    const token = pageVoice.token;
+			    cancelSpeech();
+			    if (pageVoice.line >= 0) a.currentTime = Math.max(0, pageVoice.times[2 * pageVoice.line] - 0.05);
+			    setTempo();
+			    pageVoice.state = 'an';
+			    updateVoiceButtons();
+			    a.play().then(() => { if (token === pageVoice.token) followVoice(); }, () => { if (token === pageVoice.token) stopVoice(); });
+			}
+			function voiceEnded() {
+			    if (pageVoice.state !== 'an') return;
+			    if (!options.langsam) pageVoice.heard.add(reader.page);       // langsam = mitgelesen
+			    stopVoice();
+			}
+			function stopVoice() {
+			    pageVoice.token++;
+			    cancelAnimationFrame(pageVoice.raf);
+			    if (pageVoice.audio && !pageVoice.audio.paused) pageVoice.audio.pause();
+			    markLine(-1);
+			    pageVoice.lines = [];
+			    pageVoice.state = 'aus';
+			    updateVoiceButtons();
+			}
+			function toggleVorlesen() {
+			    options.vorlesen = !options.vorlesen;
+			    saveOptions();
+			    updateVoiceUI();
+			}
+			document.addEventListener('visibilitychange', () => { if (document.hidden) pauseVoice(); });
 
 			// =====================================================================
 			// FAHRZEUG-ANIMATION & KONFETTI
