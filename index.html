@@ -1268,11 +1268,22 @@
 			#screen-text.reading { height: 1180px; }          /* gleich hoch auf jeder Seite: der Knopf springt nicht (max-height begrenzt) */
 			#screen-text.reading > .phase { flex: 1 1 auto; }
 			.phase.scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
+			/* ---------- Ruhiges Bild ----------
+			   svh = Bildschirmhöhe mit eingeblendeten Safari-Leisten. Mit dvh wurde die Karte jedes Mal größer oder kleiner,
+			   wenn sich eine Leiste bewegte. Ältere Geräte ohne svh nehmen weiter die Werte von oben. */
+			body { min-height: 100svh; background-attachment: scroll; background-repeat: no-repeat, repeat; }
+			html, body { overscroll-behavior: none; }
+			.container { max-height: calc(100svh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-x: hidden; overscroll-behavior: contain; }
+			.phase.scroll, .read-area, .read-area .col-b { overflow-x: hidden; overscroll-behavior: none; }
+			/* Die Karte steht im ganzen Kapitel oben fest. Vorher saß sie mittig und sprang bei jeder Frage und jeder falschen Antwort. */
+			#screen-text { align-self: flex-start; margin-top: 12px; margin-top: max(12px, (100svh - 1180px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2); }
 			#text-reading { display: flex; flex-direction: column; position: relative; }
 			.read-area { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; --pic: 1; --fs: 1; }
 			/* Kein Rollbalken neben dem Text: Der grüne Knopf zeigt „▼ Weiterlesen“, wenn unten noch etwas kommt */
 			.read-area, .read-area .col-b { scrollbar-width: none; }
 			.read-area::-webkit-scrollbar, .read-area .col-b::-webkit-scrollbar { display: none; }
+			/* Passt die Seite ganz auf den Bildschirm, lässt sich nichts rollen und nichts federt (siehe fitPage) */
+			.read-area.passt, .read-area.passt .col-b { overflow: hidden; }
 			.read-area .col-a, .read-area .col-b { display: contents; }
 			.read-area > * > * { flex: 0 0 auto; }
 			.read-area .page-title { order: 1; }
@@ -1280,6 +1291,8 @@
 			.read-area .text-body { order: 3; }
 			.read-area .text-bubble { order: 4; margin-top: auto; padding-bottom: 14px; }      /* Platz für den Namen unter der Figur */
 			.text-nav { position: static; margin-top: 0; padding: 8px 0 8px; }
+			/* Feste Höhe: ▶, ▼ und 🧩 kommen aus verschiedenen Schriften. Ohne sie würde die Knopfzeile beim Wechsel höher oder niedriger. */
+			#text-reading .text-nav .main-btn { height: 58px; padding-top: 0; padding-bottom: 0; line-height: 1.2; }
 			.pic-frame { width: calc(100% * var(--pic, 1)); }
 			/* Letzte Seite: links die Zeichnung, rechts das echte Foto als Abzug mit weißem Rand – antippen macht es groß */
 			.pic-pair { display: flex; gap: 14px; align-items: center; justify-content: center; box-sizing: border-box; padding: 2px 6px; }     /* Platz für das schräge Foto */
@@ -1430,6 +1443,7 @@
 			    #screen-text {
 			        width: calc(100% - 10px); padding: 8px 13px 4px; border-radius: 20px;
 			        max-height: calc(100vh - 10px); max-height: calc(100dvh - 10px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+			        max-height: calc(100svh - 10px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin-top: 5px;
 			    }
 			    #screen-text .pill-btn { padding-top: 7px; padding-bottom: 7px; }
 			    #screen-text.reading .page-count { font-size: 0.85em; }
@@ -1440,6 +1454,7 @@
 			    #screen-text.reading .kap-nr, #screen-text.reading .tap-hint { display: none; }
 			    .text-nav { padding: 4px 0 9px; }
 			    .text-nav .main-btn { padding: 10px; }
+			    #text-reading .text-nav .main-btn { height: 46px; }
 			    .page-title { margin-bottom: 4px; line-height: 1.18; }
 			    .pic-caption { padding: 2px 11px 3px; line-height: 1.25; }
 			    .text-pic.with-caption { margin-bottom: 8px; }
@@ -1477,7 +1492,7 @@
 			    .text-body.size-m { font-size: calc(27px * var(--fs, 1)); }
 			    .text-body.size-l { font-size: calc(31px * var(--fs, 1)); }
 			    .text-body.size-xl { font-size: calc(36px * var(--fs, 1)); }
-			    #screen-text.reading .text-nav .main-btn { padding: 13px 10px; }
+			    #text-reading .text-nav .main-btn { height: 52px; }
 			    #screen-text.reading .page-title { margin-bottom: 6px; }
 			    #screen-text.reading .fact-box { margin-top: 18px; }
 			    .word-chips { flex-direction: row; flex-wrap: wrap; justify-content: center; }
@@ -1490,7 +1505,7 @@
 			    .text-body.size-l { font-size: calc(24px * var(--fs, 1)); }
 			    .text-body.size-xl { font-size: calc(27px * var(--fs, 1)); }
 			    .page-title { font-size: 21px; margin-bottom: 2px; }
-			    #screen-text.reading .text-nav .main-btn { padding: 8px; font-size: 1.1em; }
+			    #text-reading .text-nav .main-btn { height: 40px; font-size: 1.1em; }
 			    .word-chips { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
 			    .word-chip { min-width: 0; font-size: 23px; padding: 5px 14px; }
 			    .words-head .ch-pic { display: none; }
@@ -1924,7 +1939,7 @@
 			// =====================================================================
 			// EINSTELLUNGEN & KONSTANTEN
 			// =====================================================================
-			const APP_VERSION = 'Version 3.2 · 28. Dezember 2026';
+			const APP_VERSION = 'Version 3.3 · 29. Dezember 2026';
 			const ALL_LEVELS = ['leicht', 'mittel', 'schwer', 'profi'];  // Profi gibt es nur bei Silben
 			const WORDS_PER_ROUND = 10;
 			const MIN_WORDS = 10;                  // so viele Wörter braucht jede Stufe mindestens
@@ -4937,7 +4952,7 @@
 			const reader = {
 			    active: false, phase: 'read', text: null, page: 0, offen: new Set(), sperre: 0,
 			    items: [], i: 0, tries: 0, first: 0, order: 0, busy: false, tier: false, only: null,
-			    getippt: [], knack: [], k: 0, timers: []
+			    getippt: [], knack: [], k: 0, timers: [], unten: false, fotos: []
 			};
 			const PHASE_SECTION = { read: 'text-reading', lookup: 'text-reading', quiz: 'text-quiz', words: 'text-panel', knack: 'text-panel' };
 			// Querformat auf dem iPad: Bild links, Text rechts (gleiche Bedingung wie im CSS)
@@ -4973,6 +4988,9 @@
 			        active: true, text, page: 0, offen: new Set(offen), sperre: 0,
 			        items: [], i: 0, tries: 0, first: 0, order: 0, busy: false, tier: false, only: null, getippt: [], knack: [], k: 0
 			    });
+			    // Echtes Foto der letzten Seite schon jetzt laden: Beim Umblättern ist es dann sofort da und blitzt nicht auf
+			    reader.fotos = (text ? text.seiten : []).filter(page => photo(page.foto))
+			        .map(page => Object.assign(new Image(), { src: photo(page.foto).datei }));
 			    requestPersistentStorage();
 			    initAudio();
 			    preloadVoice();
@@ -5086,7 +5104,7 @@
 			function photo(key) { return own(FOTOS, key) && isPlainObject(FOTOS[key]) && str(FOTOS[key].datei) ? FOTOS[key] : null; }
 			function photoHTML(key) {
 			    const f = photo(key);
-			    return f ? `<img src="${escapeHTML(f.datei)}" alt="Foto: ${escapeHTML(str(f.tier))}" decoding="async" onerror="photoMissing(this)">` : '';
+			    return f ? `<img src="${escapeHTML(f.datei)}" alt="Foto: ${escapeHTML(str(f.tier))}" decoding="sync" onerror="photoMissing(this)">` : '';
 			}
 			function photoMissing(img) {
 			    const box = img.closest('.foto');
@@ -5158,38 +5176,62 @@
 			// Alles soll ohne Scrollen passen. Platz entsteht in dieser Reihenfolge: Bild kleiner, Schrift etwas kleiner,
 			// Zeilen enger, Bild noch kleiner. Bleibt danach etwas frei, wächst das Bild wieder. Reicht alles nicht
 			// (große Schrift, kleines Gerät), blättert der grüne Knopf innerhalb der Seite.
+			// Passt die Seite, wird das Rollen ganz abgeschaltet (Klasse „passt“). Schon ein einziger Pixel zu viel
+			// genügte sonst, damit Safari den Text federn ließ – dabei sprang der Knopf zwischen Orange und Grün hin und her.
 			function scrollBox() { return WIDE_LAYOUT.matches ? $('read-text') : $('read-area'); }
+			let fittedSpace = '';         // Platz (Breite x Höhe), für den die Seite gerade eingepasst ist
+			function readSpace() { const area = $('read-area'); return `${area.clientWidth}x${area.clientHeight}`; }
 			function fitPage() {
 			    const area = $('read-area');
 			    if (PHASE_SECTION[reader.phase] !== 'text-reading' || $('screen-text').classList.contains('hidden')) return;
 			    const wide = WIDE_LAYOUT.matches;
 			    const phone = window.innerWidth < 600;
 			    const pair = !!area.querySelector('.foto');      // Zeichnung und Foto nebeneinander sind schon halb so breit
-			    const overflows = el => el.scrollHeight > el.clientHeight + 1;
-			    const tooLong = () => overflows(scrollBox());
-			    let pic;
+			    const box = scrollBox();
+			    const tooLong = () => box.scrollHeight > box.clientHeight;
+			    const sideTooLong = () => $('read-side').scrollHeight > $('read-side').clientHeight;
+			    const picMin = phone ? (pair ? 0.8 : 0.6) : (pair ? 0.7 : 0.45);
+			    const fontMin = phone ? 0.87 : 0.8;
+			    let pic, font;
 			    const setPic = size => { pic = size; area.style.setProperty('--pic', size.toFixed(2)); };
-			    const setFont = size => area.style.setProperty('--fs', size.toFixed(2));
+			    const setFont = size => { font = size; area.style.setProperty('--fs', size.toFixed(2)); };
 			    const shrinkPic = (smallest, needed) => { while (pic > smallest + 0.01 && needed()) setPic(pic - 0.05); };
+			    const shrinkFont = smallest => { while (font - 0.03 > smallest - 0.001 && tooLong()) setFont(font - 0.03); };
 			    setPic(1);
 			    setFont(1);
-			    area.classList.remove('eng');
-			    if (wide) shrinkPic(0.5, () => overflows($('read-side')));
+			    area.classList.remove('eng', 'passt');
+			    if (wide) shrinkPic(0.5, sideTooLong);
 			    else shrinkPic(pair ? 0.85 : phone ? 0.65 : 0.5, tooLong);
-			    for (let size = 0.97; size >= (phone ? 0.87 : 0.8) && tooLong(); size -= 0.03) setFont(size);
+			    shrinkFont(fontMin);
 			    if (tooLong()) area.classList.add('eng');
+			    if (!wide) shrinkPic(picMin, tooLong);
+			    if (tooLong()) {
+			        // Fehlt nur noch wenig, geht es ein kleines Stück weiter. Reicht auch das nicht, bleibt es, wie es war.
+			        const before = [pic, font];
+			        if (wide) shrinkFont(fontMin - 0.03);
+			        else shrinkPic(picMin - 0.1, tooLong);
+			        if (tooLong()) { setPic(before[0]); setFont(before[1]); }
+			    }
 			    if (!wide) {
-			        shrinkPic(phone ? (pair ? 0.8 : 0.6) : (pair ? 0.7 : 0.45), tooLong);
 			        while (pic < 0.99 && !tooLong()) {
 			            setPic(pic + 0.05);
 			            if (tooLong()) { setPic(pic - 0.05); break; }
 			        }
 			    }
+			    area.classList.toggle('passt', !tooLong());
+			    fittedSpace = readSpace();
+			    reader.unten = false;
 			    updateNextButton();
 			}
+			// Kommt unten noch etwas? Wer einmal unten war, behält den orangen Knopf, auch wenn er wieder nach oben schiebt.
+			// Beim Federn meldet Safari Werte unter 0 oder über dem Ende – die zählen nicht.
 			function moreBelow() {
+			    if (reader.unten) return false;
 			    const box = scrollBox();
-			    return box.scrollHeight - box.clientHeight - box.scrollTop > 10;
+			    const rest = box.scrollHeight - box.clientHeight;
+			    const more = rest - Math.min(rest, Math.max(0, box.scrollTop)) > 10;
+			    if (!more) reader.unten = true;
+			    return more;
 			}
 			function updateNextButton() {
 			    if (PHASE_SECTION[reader.phase] !== 'text-reading') return;
@@ -5198,14 +5240,29 @@
 			    const next = $('btn-page-next');
 			    const back = $('btn-page-back');
 			    const last = reader.page === reader.text.seiten.length - 1;
+			    // Läuft bei jedem Rollen mit: Geschrieben wird nur, was sich wirklich ändert
+			    const write = (el, text) => { if (el.textContent !== text) el.textContent = text; };
 			    next.classList.toggle('nav-more', more && !lookup);
-			    next.textContent = lookup ? '◀ Zurück zur Frage'
+			    write(next, lookup ? '◀ Zurück zur Frage'
 			        : more ? '▼ Weiterlesen'
 			        : !last ? 'Weiter ▶'
-			        : reader.text.raetsel.length ? '🧩 Zum Lesequiz' : '✓ Fertig gelesen';
-			    back.textContent = lookup ? '▼' : '◀';
-			    back.setAttribute('aria-label', lookup ? 'Weiter nach unten' : 'Seite zurück');
+			        : reader.text.raetsel.length ? '🧩 Zum Lesequiz' : '✓ Fertig gelesen');
+			    write(back, lookup ? '▼' : '◀');
+			    const label = lookup ? 'Weiter nach unten' : 'Seite zurück';
+			    if (back.getAttribute('aria-label') !== label) back.setAttribute('aria-label', label);
 			    back.classList.toggle('invisible', lookup ? !more : reader.page === 0);
+			}
+			// Nach dem Drehen sofort neu einpassen. Bewegt sich nur eine Leiste von Safari, wird gewartet, bis Ruhe ist,
+			// und nur dann neu eingepasst, wenn die Seite wirklich mehr oder weniger Platz hat.
+			let fitTimer = null;
+			let fitWidth = window.innerWidth;
+			function onReaderResize() {
+			    const turned = window.innerWidth !== fitWidth;
+			    fitWidth = window.innerWidth;
+			    clearTimeout(fitTimer);
+			    if (!reader.active) return;
+			    if (turned) fitPage();
+			    fitTimer = setTimeout(() => { if (reader.active && readSpace() !== fittedSpace) fitPage(); }, 150);
 			}
 			function scrollPage() {
 			    const box = scrollBox();
@@ -6024,7 +6081,7 @@
 			$('screen-text').addEventListener('click', onTextTap);
 			// Steht noch Text weiter unten, blättert der Knopf erst innerhalb der Seite
 			['read-area', 'read-text'].forEach(id => $(id).addEventListener('scroll', updateNextButton, { passive: true }));
-			window.addEventListener('resize', () => { if (reader.active) fitPage(); });
+			window.addEventListener('resize', onReaderResize);
 			createJourneyPanel($('journey-start'), true);
 			createJourneyPanel($('journey-end'));
 			goToMenu();
